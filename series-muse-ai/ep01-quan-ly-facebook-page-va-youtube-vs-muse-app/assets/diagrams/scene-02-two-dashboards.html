@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Scene 02 — Two Dashboards → Agent → Human</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    margin: 0; background: #000;
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1920px; height: 1080px;
+    background: #0a0a1a;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    display: flex; align-items: center; justify-content: center;
+    transform-origin: center center;
+    position: relative;
+    background-image:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(24, 119, 242, 0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 255, 65, 0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(189, 147, 249, 0.06) 0%, transparent 70%);
+  }
+  .watermark {
+    position: absolute;
+    top: 24px; left: 0; right: 0;
+    text-align: center;
+    font-size: 14px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.12);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    z-index: 100; pointer-events: none;
+  }
+
+  /* Layout */
+  .flow-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+    padding: 0 100px;
+    position: relative;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Platform blocks */
+  .platform-block {
+    width: 340px;
+    padding: 32px 36px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .platform-block.fb {
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 0.5s;
+    border-color: rgba(24, 119, 242, 0.25);
+    box-shadow: 0 0 30px rgba(24, 119, 242, 0.08);
+  }
+  .platform-block.yt {
+    margin-top: 24px;
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 1.0s;
+    border-color: rgba(255, 0, 0, 0.25);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.08);
+  }
+
+  .platform-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .fb .platform-icon {
+    background: rgba(24, 119, 242, 0.15);
+    color: #1877F2;
+    border: 1px solid rgba(24, 119, 242, 0.3);
+  }
+  .yt .platform-icon {
+    background: rgba(255, 0, 0, 0.15);
+    color: #FF0000;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+  }
+
+  .platform-label {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .fb .platform-label { color: #5aa8ff; }
+  .yt .platform-label { color: #ff6666; }
+
+  .platform-sub {
+    font-size: 15px;
+    color: #8888aa;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Arrows */
+  .arrows-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    width: 140px;
+    flex-shrink: 0;
+  }
+
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+  }
+
+  .arrow-left {
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 2.0s;
+  }
+  .arrow-right {
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 4.0s;
+  }
+
+  .arrow svg {
+    width: 100px; height: 24px;
+  }
+
+  .arrow-path {
+    stroke-dasharray: 80;
+    stroke-dashoffset: 80;
+  }
+  .arrow-left .arrow-path {
+    animation: drawArrow 0.8s ease forwards;
+    animation-delay: 2.0s;
+  }
+  .arrow-right .arrow-path {
+    animation: drawArrow 0.8s ease forwards;
+    animation-delay: 4.0s;
+  }
+
+  .arrow-head {
+    opacity: 0;
+  }
+  .arrow-left .arrow-head {
+    animation: fadeIn 0.3s ease forwards;
+    animation-delay: 2.6s;
+  }
+  .arrow-right .arrow-head {
+    animation: fadeIn 0.3s ease forwards;
+    animation-delay: 4.6s;
+  }
+
+  /* Pulse dots on arrows */
+  .arrow-dot {
+    opacity: 0;
+  }
+  .arrow-left .arrow-dot {
+    animation: fadeIn 0.3s ease forwards, pulseDot 1.8s ease-in-out infinite;
+    animation-delay: 2.8s, 2.8s;
+  }
+  .arrow-right .arrow-dot {
+    animation: fadeIn 0.3s ease forwards, pulseDot 1.8s ease-in-out infinite;
+    animation-delay: 4.8s, 4.8s;
+  }
+
+  /* Agent block */
+  .agent-block {
+    width: 340px;
+    padding: 40px 36px;
+    border-radius: 20px;
+    background: rgba(0, 255, 65, 0.04);
+    border: 2px solid rgba(0, 255, 65, 0.3);
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.1), inset 0 0 30px rgba(0, 255, 65, 0.03);
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: popIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: 2.5s;
+  }
+
+  .agent-icon {
+    font-size: 44px;
+    margin-bottom: 12px;
+  }
+
+  .agent-label {
+    font-size: 36px;
+    font-weight: 800;
+    color: #00FF41;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+  }
+
+  .agent-sub {
+    font-size: 16px;
+    color: #8888aa;
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* Human block */
+  .human-block {
+    width: 340px;
+    padding: 40px 36px;
+    border-radius: 20px;
+    background: rgba(189, 147, 249, 0.04);
+    border: 2px solid rgba(189, 147, 249, 0.25);
+    box-shadow: 0 0 30px rgba(189, 147, 249, 0.08);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 4.5s;
+  }
+
+  .human-icon {
+    font-size: 44px;
+    margin-bottom: 12px;
+  }
+
+  .human-label {
+    font-size: 36px;
+    font-weight: 800;
+    color: #BD93F9;
+    letter-spacing: 1px;
+  }
+
+  .human-badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #BD93F9;
+    background: rgba(189, 147, 249, 0.1);
+    border: 1px solid rgba(189, 147, 249, 0.25);
+    letter-spacing: 0.5px;
+  }
+
+  /* Bottom label */
+  .bottom-label {
+    position: absolute;
+    bottom: 100px;
+    left: 0; right: 0;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+    animation-delay: 6.0s;
+    transform: translateY(40px);
+  }
+
+  .bottom-label-text {
+    display: inline-block;
+    font-size: 32px;
+    font-weight: 600;
+    color: #ccccdd;
+    padding: 16px 48px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    letter-spacing: 1px;
+  }
+  .bottom-label-text .hl-green {
+    color: #00FF41;
+    text-shadow: 0 0 12px rgba(0, 255, 65, 0.3);
+  }
+  .bottom-label-text .hl-purple {
+    color: #BD93F9;
+    text-shadow: 0 0 12px rgba(189, 147, 249, 0.3);
+  }
+
+  /* Keyframes */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes popIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes drawArrow {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="watermark">Lập trình là cuộc sống</div>
+
+  <div class="flow-container">
+    <!-- LEFT: Platform dashboards -->
+    <div class="column">
+      <div class="platform-block fb">
+        <div class="platform-icon">f</div>
+        <div>
+          <div class="platform-label">Facebook</div>
+          <div class="platform-sub">Dashboard</div>
+        </div>
+      </div>
+      <div class="platform-block yt">
+        <div class="platform-icon">▶</div>
+        <div>
+          <div class="platform-label">YouTube</div>
+          <div class="platform-sub">Dashboard</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARROWS LEFT -->
+    <div class="arrows-col">
+      <div class="arrow arrow-left">
+        <svg viewBox="0 0 100 24">
+          <line class="arrow-path" x1="0" y1="12" x2="80" y2="12" stroke="#00FF41" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon class="arrow-head" points="76,5 90,12 76,19" fill="#00FF41"/>
+          <circle class="arrow-dot" cx="40" cy="12" r="3" fill="#00FF41"/>
+        </svg>
+      </div>
+      <div class="arrow arrow-left" style="animation-delay: 2.15s;">
+        <svg viewBox="0 0 100 24">
+          <line class="arrow-path" x1="0" y1="12" x2="80" y2="12" stroke="#00FF41" stroke-width="2.5" stroke-linecap="round" style="animation-delay: 2.15s;"/>
+          <polygon class="arrow-head" points="76,5 90,12 76,19" fill="#00FF41" style="animation-delay: 2.75s;"/>
+          <circle class="arrow-dot" cx="40" cy="12" r="3" fill="#00FF41" style="animation-delay: 2.95s;"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CENTER: Agent -->
+    <div class="column">
+      <div class="agent-block">
+        <div class="agent-icon">🤖</div>
+        <div class="agent-label">Muse AI</div>
+        <div class="agent-sub">Agent</div>
+      </div>
+    </div>
+
+    <!-- ARROW RIGHT -->
+    <div class="arrows-col">
+      <div class="arrow arrow-right">
+        <svg viewBox="0 0 100 24">
+          <line class="arrow-path" x1="0" y1="12" x2="80" y2="12" stroke="#BD93F9" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon class="arrow-head" points="76,5 90,12 76,19" fill="#BD93F9"/>
+          <circle class="arrow-dot" cx="40" cy="12" r="3" fill="#BD93F9"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- RIGHT: Human -->
+    <div class="column">
+      <div class="human-block">
+        <div class="human-icon">👤</div>
+        <div class="human-label">Human</div>
+        <div class="human-badges">
+          <span class="badge">Review</span>
+          <span class="badge">Approve</span>
+          <span class="badge">Verify</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom label -->
+  <div class="bottom-label">
+    <div class="bottom-label-text">
+      <span class="hl-green">AI làm phần lặp lại</span> — <span class="hl-purple">Người giữ quyền duyệt</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function scale() {
+  const c = document.querySelector('.canvas');
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  c.style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', scale);
+scale();
+</script>
+</body>
+</html>

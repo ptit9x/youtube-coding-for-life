@@ -19,7 +19,7 @@ Series hướng dẫn dùng Muse như một AI agent có kiểm soát. Mỗi t�
 
 | Tập | Trạng thái | Chủ đề | Outcome chính | Cầu nối |
 |---|---|---|---|---|
-| EP01 | Sẵn sàng dựng | Quản lý Facebook Page và YouTube với Muse | Đọc số liệu, tạo draft, upload Short và comment; người giữ quyền publish | Muse làm được việc trên nhiều nền tảng. Nhưng có cần ngồi trước máy không? |
+| EP01 | ✅ Đã đăng 2026-11-01 | Quản lý Facebook Page và YouTube với Muse | Đọc số liệu, tạo draft, upload Short và comment; người giữ quyền publish | Muse làm được việc trên nhiều nền tảng. Nhưng có cần ngồi trước máy không? |
 | EP02 | Kịch bản mới | Điều khiển Muse từ điện thoại | Giao việc trên điện thoại, tiếp tục trên Mac/WhatsApp, theo dõi task chạy nền và kiểm chứng | Khi workflow không còn phụ thuộc thiết bị, Muse có thể đồng hành với một project code không? |
 | EP03 | Kịch bản mới | Vibe coding với Muse Spark | Build một status dashboard nhỏ theo workflow plan → review → implement → test | Muse Spark làm được project nhỏ. Tập sau đánh giá toàn bộ hệ sinh thái sau thời gian sử dụng. |
 | EP04 | Tạm hoãn theo yêu cầu host | Tổng hợp những gì đang làm với Muse app | Code review, schedule, TTS, media và API | Chỉ sửa sau khi host hoàn tất footage và chốt scope. |

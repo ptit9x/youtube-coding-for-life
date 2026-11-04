@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "losslesscut": {
+      "source": "alivirgo/major-ai-skills",
+      "sourceType": "github",
+      "skillPath": "skills/losslesscut/SKILL.md",
+      "computedHash": "6c5c622673fe4f4dcc8d7f96868df9f449323c3c497d31d3638095c126a9cdac"
+    }
+  }
+}

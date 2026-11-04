@@ -8,15 +8,17 @@ Bạn đang chạy Claude Code. Một task phức tạp — refactor cả module
 
 Nếu bạn đã xem tập trước, bạn biết 9Router giải quyết vấn đề này. Hôm nay mình setup cụ thể cho Claude Code — và cả Claude Cowork. Hai tool, một gateway, không tốn thêm đồng nào.
 
-Bắt đầu với Claude Cowork. Mở dashboard 9Router, vào tab Công cụ. Bạn thấy danh sách tool — chọn Claude Cowork. Trang config hiện ra bốn mục. Select Endpoint — trỏ về localhost một-hai-bảy-không-không-một hai-không-một-hai-tám slash v1. Khóa API — copy key từ tab Điểm cuối. Models — bấm nút Combo, chọn combo "FreeModels" đã tạo ở tập trước.
+Bắt đầu với Claude Cowork. Mở dashboard 9Router, vào tab Công cụ. Bạn thấy danh sách tool — Claude Code đã kết nối, Open Claw, OpenAI Codex, OpenCode, Claude Cowork, Hermes Agent, Factory Droid, Cursor, Cline, Kilo Code, Roo, Continue, Amp CLI, Qwen Code, DeepSeek TUI, và nhiều cái nữa. Chọn Claude Cowork.
 
-Phần hay — MCP và Tools. 9Router cho bạn gắn MCP server thẳng vào Cowork từ đây. Ví dụ Tavily cho web search, hoặc Exa cho Web Search & Fetch. Bạn cũng bật được Browser Control nếu muốn Cowork điều khiển Chrome. Config xong, bấm Áp dụng.
+Trang config hiện ra. Select Endpoint — trỏ về localhost hai-không-một-hai-tám slash v1. Khóa API — copy key từ tab Endpoint and Key. Models — bấm nút Combo. Dialog Create Cowork Combo hiện ra, tên auto-prefix là "claude-" — bạn đặt thêm phía sau. Thêm model, chọn chiến lược.
 
-Mở Claude Desktop app. Góc dưới bên trái — bạn thấy "richard · Gateway". Nghĩa là đang chạy qua 9Router. Model dropdown hiện "claude-free-models" — đó là combo của bạn. Miễn phí.
+Phần hay — MCP và Tools. 9Router cho bạn gắn MCP server thẳng vào Cowork từ đây. Ví dụ Tavily cho web search, hoặc Exa cho Web Search and Fetch. Bạn cũng bật được Browser Control nếu muốn Cowork điều khiển Chrome. Config xong, bấm Áp dụng.
 
-Demo thật. Mình mở project vibe-tube-atlas trong Cowork. Gõ "Review code and make a plan fix". Cowork bắt đầu — searched bốn patterns, read bốn files, ran hai commands. Rồi nó viết ra plan — Severity Summary với chín issues. Bốn HIGH, năm MED. Mỗi issue có file, mô tả, code snippet.
+Mở Claude Desktop app. Bạn thấy hai tab trên cùng — Cowork và Code. Góc dưới bên trái — "richard · Gateway". Nghĩa là đang chạy qua 9Router. Model dropdown hiện "claude-free-models" — đó là combo của bạn. Miễn phí.
 
-Tiếp. Mình bảo "Fix HIGH issue". Cowork bắt đầu fix từng task. Task một — fix analyzeKeyword dùng real totalResults. Task hai — Trending dùng videos.chart=mostPopular thay vì broken empty-keyword search. Nó thêm helper, rewrite component, verify, tự commit.
+Demo thật. Mình mở project vibe-tube-atlas trong Cowork. Gõ "Review source code and create plan fix". Cowork bắt đầu — đọc main.tsx, supabase client, hooks, migrations, types, constants, layouts. Rồi nó phát hiện issues — found multiple bugs, need check remaining hooks.
+
+Tiếp. Cowork viết ra plan fix chi tiết. Mình bảo fix. Nó bắt đầu fix từng task. Edit files, thêm helper, update component, verify, tự commit và push.
 
 Chuyện ở đây — toàn bộ process này chạy trên free model qua 9Router. Nếu model hiện tại hết quota, 9Router tự nhảy sang model tiếp theo trong combo. Cowork không biết. Workflow không gián đoạn.
 
@@ -32,7 +34,7 @@ Rồi mình dùng /model để chuyển sang glm/glm-năm-chấm-một — model
 
 Một tính năng nữa — Claude Code plugins. Trong 9Router terminal, bạn thấy Plugins tab. Discover, install plugin như context7 — MCP server của Upstash cho documentation lookup. Install cho repo cụ thể, local scope. Xong.
 
-Quay lại dashboard 9Router. Tab Thống kê — bạn thấy tổng usage. Hai trăm năm mươi lăm requests, mười hai triệu rưỡi input tokens, chi phí ước tính mười tám đô bảy mươi sáu cent. Nhưng phần lớn chạy trên free tier — Kiro AI, OpenCode Free, GLM Coding. Chi phí thực tế? Gần bằng không.
+Quay lại dashboard 9Router. Tab Thống kê — bạn thấy tổng usage. Hai trăm năm mươi lăm requests, mười hai triệu rưỡi input tokens, chi phí ước tính mười tám đô bảy mươi sáu cent. Nhưng phần lớn chạy trên free tier — Kiro AI, OpenCode Free, MiMo Code Free, GLM Coding. Chi phí thực tế? Gần bằng không.
 
 Setup mất khoảng năm phút. Nhưng nó thay đổi cách bạn làm việc. Claude Cowork review và fix code với free model. Claude Code init project, viết CLAUDE.md, coding — cũng free model. 9Router xử lý routing, fallback, token saving. Bạn chỉ cần tập trung vào thứ quan trọng nhất — code.
 
@@ -42,33 +44,37 @@ Setup mất khoảng năm phút. Nhưng nó thay đổi cách bạn làm việc.
 
 **Tổng thời lượng mục tiêu: ~7–8 phút**
 
-**Cài đặt chung:** Dark terminal (iTerm2), Claude Desktop app dark mode, 9Router dashboard. Font ≥18px.
+**Cài đặt chung:** Dark terminal (iTerm2), Claude Desktop app, 9Router dashboard (light theme — footage đã quay). Font ≥18px.
 
 | # | Thời lượng | Loại | Narration tương ứng | Footage | Ghi chú cắt ghép |
 |---|-----------|------|---------------------|---------|-----------------|
 | 1 | 10s | **[TERM]** | "Bạn đang chạy Claude Code...Rate limit." | Staged hoặc b-roll | Terminal hiện 429 error |
 | 2 | 5s | — | "Nếu bạn đã xem tập trước..." | Cut nhanh | Dashboard 9Router flash |
-| 3 | 25s | **[BROWSER]** | "Mở dashboard 9Router...bấm Áp dụng." | **003_connect_claude01.mov** ~0:00–1:30 | Tab Công cụ → Claude Cowork config: endpoint, API key, models (+Combo), MCP (Tavily), Tools (Exa, Browser Control) |
-| 4 | 8s | **[BROWSER]** | "Mở Claude Desktop app...'richard · Gateway'." | **003_use_with_claude_app.mov** ~0:00–0:15 | Claude Desktop: Cowork tab, bottom left "richard · Gateway", model "claude-free-models" |
-| 5 | 20s | **[BROWSER]** | "Demo thật...Severity Summary với chín issues." | **003_use_with_claude_app.mov** ~0:15–2:00 | Cowork: "Review code and make a plan fix" → "Working on it..." → plan output |
-| 6 | 20s | **[BROWSER]** | "Tiếp...bảo 'Fix HIGH issue'." | **003_use_with_claude_app002.mov** ~0:00–2:00 | Cowork: Severity Summary table (9 issues), "Fix HIGH issue" prompt, plan document open |
-| 7 | 30s | **[BROWSER]** | "Cowork bắt đầu fix...tự commit." | **003_use_with_claude_app002.mov** ~3:00–7:00 | Cowork fixing tasks: edit files, add helpers, update components, commit + push. Cắt highlights |
-| 8 | 8s | — | "Toàn bộ process...không gián đoạn." | Dashboard 9Router | Flash Usage tab — show requests flowing |
-| 9 | 15s | **[BROWSER]** | "Giờ Claude Code...config tương tự." | **003_connect_claude01.mov** ~1:30–1:51 | 9Router Công cụ → Claude Code config (hoặc env vars) |
-| 10 | 15s | **[TERM]** | "Mở terminal...source lại." + warning ANTHROPIC_AUTH_TOKEN | **003_use_with_claude_code.mov** ~0:00–0:30 | Claude Code launch, warning yellow text, /model set |
-| 11 | 25s | **[TERM]** | "Gõ claude...Model hiện 'FreeModels'." + "/init...CLAUDE.md" | **003_use_with_claude_code.mov** ~0:30–5:00 | Claude Code: Welcome back, FreeModels, /init → analyze codebase → Write 64 lines CLAUDE.md. Cắt highlights |
-| 12 | 15s | **[TERM]** | "/model chuyển sang glm-5.1...update CLAUDE.md." | **003_use_with_claude_code.mov** ~5:00–9:00 | /model → glm/glm-5.1 → update CLAUDE.md → proof. Cắt highlights |
-| 13 | 10s | **[TERM]** | "Claude Code plugins...context7." | **003_install_plugin.mov** ~0:00–1:19 | 9Router CLI → Claude Code Plugins → Discover → context7 → install local scope |
-| 14 | 15s | **[BROWSER]** | "Tab Thống kê...gần bằng không." | **002-9router_multi_task.mov** | Usage: 255 requests, 12.5M tokens, $18.76. Provider graph. Highlight free providers |
-| 15 | 8s | **[B-ROLL]** | "Setup mất khoảng năm phút...code." | Tay gõ bàn phím, fade out | |
+| 3 | 20s | **[BROWSER]** | "Mở dashboard 9Router...Chọn Claude Cowork." | **003_connect_claude01.mov** ~0:00–0:15 | Tab Công cụ v0.5.50: hiện grid tools — Claude Code (Đã kết nối), Open Claw, OpenAI Codex CLI/App, OpenCode, Claude Cowork (Not configured), Hermes Agent, Factory Droid, Cursor, Cline, Kilo Code, Roo, Continue, Amp CLI, Qwen Code, DeepSeek TUI, jcode, Grok Build, Devin CLI, OpenDesign + MITM Tools bên dưới |
+| 4 | 15s | **[BROWSER]** | "Trang config...bấm Áp dụng." | **003_connect_claude01.mov** ~0:15–0:45 | Claude Cowork config: Select Endpoint, Khóa API, Models (Create Cowork Combo dialog — auto-prefix "claude-"), MCP, Tools |
+| 5 | 8s | **[BROWSER]** | "Mở Claude Desktop app...Cowork và Code." | **003_use_with_claude_app.mov** ~0:00–0:15 | Claude Desktop: tab Cowork / Code trên cùng, "You're here!" welcome, model "claude-free-models", bottom left "richard · Gateway" |
+| 6 | 20s | **[BROWSER]** | "Demo thật...found multiple bugs." | **003_use_with_claude_app.mov** ~0:15–2:00 | Cowork: "Review source code and create plan fix" → reading files (main.tsx, supabase, hooks, migrations, types, constants, layouts) → found issues |
+| 7 | 20s | **[BROWSER]** | "Cowork viết ra plan fix...push." | **003_use_with_claude_app002.mov** ~0:00–3:00 | Cowork: Plan fix document, "Fix HIGH issue" prompt. Cắt highlights |
+| 8 | 25s | **[BROWSER]** | "Nó bắt đầu fix...tự commit." | **003_use_with_claude_app002.mov** ~3:00–7:00 | Cowork fixing tasks: edit files, add helpers, update components, commit + push. Cắt highlights |
+| 9 | 8s | — | "Toàn bộ process...không gián đoạn." | Dashboard 9Router | Flash Usage tab — 19 requests, 546K input, $0.50 |
+| 10 | 15s | **[BROWSER]** | "Giờ Claude Code...config tương tự." | **003_connect_claude01.mov** ~1:30–1:51 | 9Router Công cụ → Claude Code config. Hoặc terminal env vars |
+| 11 | 15s | **[TERM]** | "Mở terminal...warning ANTHROPIC_AUTH_TOKEN" | **003_use_with_claude_code.mov** ~0:00–0:30 | Terminal: cd vibe-coding/vibe-tube-atlas, Cl(aude) launch, warning nếu có |
+| 12 | 25s | **[TERM]** | "Gõ claude...Model hiện 'FreeModels'." + "/init...CLAUDE.md" | **003_use_with_claude_code.mov** ~0:30–5:00 | Claude Code: Welcome back, FreeModels, /init → analyze codebase → Write 64 lines CLAUDE.md. Cắt highlights |
+| 13 | 15s | **[TERM]** | "/model chuyển sang glm-5.1...update CLAUDE.md." | **003_use_with_claude_code.mov** ~5:00–9:00 | /model → glm/glm-5.1 → update CLAUDE.md → proof. Cắt highlights |
+| 14 | 10s | **[TERM]** | "Claude Code plugins...context7." | **003_use_with_claude_code_install_plugin.mov** ~0:00–1:19 | 9Router CLI → Claude Code Plugins → Discover → context7 → install local scope |
+| 15 | 15s | **[BROWSER]** | "Tab Thống kê...gần bằng không." | **002-9router_multi_task.mov** | Usage v0.5.55: 255 requests, 12,574,630 input, 8,975,872 cached, 189,351 output, $18.76. Provider graph. Recent Requests: gpt-5.6-sol, glm-5.3 xen kẽ. LƯU Ý: sidebar tiếng Anh (v0.5.55) |
+| 16 | 8s | **[B-ROLL]** | "Setup mất khoảng năm phút...code." | Tay gõ bàn phím, fade out | |
 
-**Tổng: ~229s visuals + pauses ≈ 7–8 phút**
+**Tổng: ~234s visuals + pauses ≈ 7–8 phút**
 
 **Lưu ý cắt ghép:**
 - Video 003_use_with_claude_app và 003_use_with_claude_app002 là 2 phần liên tiếp của cùng session Cowork — cắt nối tự nhiên
-- Claude Code video dài 9:48 — cần cắt nhiều, giữ highlights: /init, Write CLAUDE.md, /model, proof
-- Ẩn sensitive data: email, API keys, project secrets
-- iTerm2 có 2 tab: "9router (tray_darwin_release)" và "Claude Code" — show cả 2 để viewer thấy 9Router chạy background
+- Video 003_use_with_claude_code dài 9:48 — cần cắt nhiều, giữ highlights: cd into project, /init, Write CLAUDE.md, /model, proof
+- Terminal cho Claude Code hiện trong iTerm2 fullscreen (dark background) — khác với Dashboard (browser, light theme). Transition rõ ràng
+- Claude Desktop app mở trên macOS desktop — thấy wallpaper "LẬP...CUỘC SỐNG" phía sau
+- Video 002-9router_multi_task.mov ở v0.5.55 — sidebar tiếng Anh. Khác với các video khác ở v0.5.50 tiếng Việt. Cắt gọn chỉ hiện phần số liệu, tránh hiện sidebar
+- Ẩn sensitive data: email laptrinhlacuocsong@gmail.com, API keys, project secrets
+- Zoo Code (VS Code extension) xuất hiện trong footage 002-9router_cach_dung_co_ban — có thể dùng làm ví dụ "9Router works with any tool" nếu muốn, hoặc skip
 
 ---
 

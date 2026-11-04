@@ -15,7 +15,7 @@ storytelling-driven, không phải tutorial khô khan.
 
 **Số tập:** 2 tập (có thể mở rộng thêm nếu cộng đồng quan tâm)
 
-**Phiên bản 9Router:** v0.5.40–v0.5.50 (footage đã quay)
+**Phiên bản 9Router:** v0.5.40–v0.5.55 (footage đã quay: 001 ở v0.5.40, 002 ở v0.5.50, multi_task ở v0.5.55)
 
 ---
 
@@ -43,13 +43,12 @@ storytelling-driven, không phải tutorial khô khan.
   - Nỗi đau: bị rate limit, tốn tiền subscription
   - 9Router là gì — local AI routing gateway, open source, MIT
   - Cài đặt: `node -v`, `npm install -g 9router`
-  - CLI interface: Web UI / Terminal UI / Hide to Tray
-  - Dashboard (tiếng Việt): Điểm cuối → tạo API Key
-  - Nhà cung cấp: OAuth (Claude Code, Codex, Copilot...), Free (iFlow, Kiro...), API Key (OpenRouter, GLM...)
-  - Kết hợp (Combo): 4 chiến lược — Fallback, Vòng tròn, Fusion, Capacity auto-switch
-  - Vision Adapter — auto-switch model khi cần vision
+  - Dashboard: Endpoint & Key → tạo API Key
+  - Nhà cung cấp: OAuth (Claude Code, Antigravity, Codex, Copilot, Cursor IDE, Kilo Code, Cline, ClinePass, CodeBuddy CN, Kimchi, Kimi, Grok CLI, xAI), Free Tier (MiMo Code Free, OpenCode Free, Gemini CLI, Kiro AI, Qoder...), API Key (OpenRouter, GLM Coding, Anthropic, OpenAI, DeepSeek, Groq...)
+  - Combo & Vision Adapter: 4 chiến lược — Fallback, Vòng tròn, Fusion, Capacity auto-switch + Vision/Audio adapters
   - Thống kê: usage analytics, provider graph, recent requests
-  - Token Saver, Cài đặt (ngôn ngữ, bảo mật)
+  - Token Saver: RTK (tool output 60-90%), Headroom, Caveman (~65% output), Ponytail/Lazy senior dev
+  - Cài đặt (chiến lược định tuyến, OIDC, Mạng)
 - **Variant:** Học bằng LLM
 
 ### EP02 — 9Router + Claude Code & Claude Cowork
@@ -71,5 +70,5 @@ storytelling-driven, không phải tutorial khô khan.
 - **IDE theme:** Monokai / Dracula / One Dark Pro
 - **Font:** JetBrains Mono ≥18px
 - **Terminal:** iTerm2, dark background, clean prompt
-- **Dashboard:** 9Router dashboard tại localhost:20128 (tiếng Việt)
+- **Dashboard:** 9Router dashboard tại localhost:20128 (tiếng Việt, light theme — footage đã quay light)
 - **Color accent:** Neon green #00FF41, cyan #00D4FF, purple #BD93F9

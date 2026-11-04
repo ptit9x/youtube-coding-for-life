@@ -1,5 +1,12 @@
 # EP01 — Quản Lý Facebook Page Và YouTube Với Muse: AI Làm, Người Duyệt
 
+> **Trạng thái:** ✅ Đã đăng
+> **Ngày đăng:** 2026-11-01
+> **Title đã dùng:** Muse quản lý cả Facebook Page lẫn YouTube thế nào? | Lập trình là cuộc sống
+> **URL:** https://www.youtube.com/watch?v=D5NMKNz1Dmc
+> **Kênh:** [@laptrinhlacuocsong](https://youtube.com/@laptrinhlacuocsong)
+> **Thumbnail:** thumbnail-muse-option-1-with-text.jpg (Option 1 — mascot Muse + logo FB/YT)
+
 ---
 
 ## PART 1 — SCRIPT

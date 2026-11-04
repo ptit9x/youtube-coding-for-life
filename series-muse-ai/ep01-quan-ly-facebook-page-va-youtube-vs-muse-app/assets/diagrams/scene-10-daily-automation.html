@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Daily Automation Flow</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    margin: 0; background: #000;
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1920px; height: 1080px;
+    background: #0a0a1a;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    transform-origin: center center;
+    position: relative;
+    background-image:
+      radial-gradient(ellipse at 20% 30%, rgba(0, 212, 255, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 70%, rgba(189, 147, 249, 0.05) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(0, 255, 65, 0.03) 0%, transparent 70%);
+    overflow: hidden;
+  }
+  .watermark {
+    position: absolute;
+    top: 24px; left: 0; right: 0;
+    text-align: center;
+    font-size: 14px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.12);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    z-index: 100; pointer-events: none;
+  }
+
+  /* ── Timeline row ── */
+  .timeline {
+    position: absolute;
+    top: 200px;
+    left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  .step-box {
+    border-radius: 16px;
+    padding: 28px 30px;
+    text-align: center;
+    position: relative;
+    min-width: 220px;
+  }
+
+  .step-icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .step-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: #8888aa;
+    line-height: 1.5;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  /* ── Individual step styles ── */
+  .step-cron .step-box {
+    background: rgba(0, 212, 255, 0.06);
+    border: 1.5px solid rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.08);
+  }
+  .step-cron .step-title { color: #00D4FF; }
+
+  .step-find .step-box {
+    background: rgba(0, 212, 255, 0.06);
+    border: 1.5px solid rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.08);
+  }
+  .step-find .step-title { color: #00D4FF; }
+
+  .step-draft .step-box {
+    background: rgba(0, 255, 65, 0.06);
+    border: 2.5px solid rgba(0, 255, 65, 0.5);
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.12), 0 0 80px rgba(0, 255, 65, 0.05);
+    min-width: 270px;
+    padding: 32px 36px;
+  }
+  .step-draft .step-title {
+    color: #00FF41;
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+  .step-draft .step-desc {
+    color: rgba(0, 255, 65, 0.5);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .step-notify .step-box {
+    background: rgba(189, 147, 249, 0.06);
+    border: 1.5px solid rgba(189, 147, 249, 0.25);
+    box-shadow: 0 0 25px rgba(189, 147, 249, 0.08);
+  }
+  .step-notify .step-title { color: #BD93F9; }
+
+  /* ── Arrows ── */
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  .arrow svg {
+    width: 60px;
+    height: 20px;
+  }
+  .arrow-cyan line, .arrow-cyan polygon { stroke: #00D4FF; fill: #00D4FF; }
+  .arrow-green line, .arrow-green polygon { stroke: #00FF41; fill: #00FF41; }
+  .arrow-purple line, .arrow-purple polygon { stroke: #BD93F9; fill: #BD93F9; }
+
+  /* ── Decision fork ── */
+  .decision-area {
+    position: absolute;
+    top: 560px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+  }
+
+  .decision-connector {
+    width: 2px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.06));
+    margin-bottom: 0;
+  }
+
+  .decision-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 22px 36px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.03);
+  }
+  .decision-icon { font-size: 30px; margin-bottom: 8px; display: block; }
+  .decision-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ccccdd;
+    letter-spacing: 0.5px;
+  }
+
+  .branches {
+    display: flex;
+    gap: 100px;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .branch-line {
+    width: 2px;
+    height: 30px;
+  }
+  .branch-line-green { background: rgba(0, 255, 65, 0.3); }
+  .branch-line-red { background: rgba(255, 68, 68, 0.3); }
+
+  .branch-box {
+    border-radius: 12px;
+    padding: 18px 32px;
+    text-align: center;
+    min-width: 220px;
+  }
+
+  .branch-approve .branch-box {
+    background: rgba(0, 255, 65, 0.06);
+    border: 1.5px solid rgba(0, 255, 65, 0.3);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.06);
+  }
+  .branch-approve .branch-label {
+    color: #00FF41;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .branch-reject .branch-box {
+    background: rgba(255, 68, 68, 0.06);
+    border: 1.5px solid rgba(255, 68, 68, 0.3);
+    box-shadow: 0 0 20px rgba(255, 68, 68, 0.06);
+  }
+  .branch-reject .branch-label {
+    color: #ff6666;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  /* ── Bottom label ── */
+  .bottom-label {
+    position: absolute;
+    bottom: 80px;
+    left: 0; right: 0;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .bottom-label-inner {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    padding: 16px 48px;
+  }
+  .bottom-label .label-auto {
+    color: #00D4FF;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .bottom-label .label-sep {
+    color: rgba(255,255,255,0.2);
+    font-size: 16px;
+    margin: 0 16px;
+  }
+  .bottom-label .label-manual {
+    color: #ff6666;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .step-cron   { animation: fadeUp 0.7s ease-out 0.5s forwards; }
+  .arrow-1     { animation: fadeUp 0.5s ease-out 1.3s forwards; }
+  .step-find   { animation: fadeUp 0.7s ease-out 2.0s forwards; }
+  .arrow-2     { animation: fadeUp 0.5s ease-out 2.8s forwards; }
+  .step-draft  { animation: fadeUp 0.7s ease-out 3.5s forwards; }
+  .arrow-3     { animation: fadeUp 0.5s ease-out 4.3s forwards; }
+  .step-notify { animation: fadeUp 0.7s ease-out 5.0s forwards; }
+
+  .decision-area { animation: fadeIn 0.8s ease-out 6.0s forwards; }
+  .bottom-label  { animation: fadeUp 0.8s ease-out 8.0s forwards; }
+
+  /* Subtle pulse on draft box */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 40px rgba(0, 255, 65, 0.12), 0 0 80px rgba(0, 255, 65, 0.05); }
+    50% { box-shadow: 0 0 55px rgba(0, 255, 65, 0.2), 0 0 100px rgba(0, 255, 65, 0.08); }
+  }
+  .step-draft .step-box {
+    animation: glow-pulse 3s ease-in-out 4.2s infinite;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="watermark">Lập trình là cuộc sống</div>
+
+  <!-- ── Timeline ── -->
+  <div class="timeline">
+    <!-- Step 1: Cron -->
+    <div class="step step-cron">
+      <div class="step-box">
+        <span class="step-icon">⏰</span>
+        <span class="step-title">Cron 8:30</span>
+        <p class="step-desc">Mỗi ngày lúc 8:30</p>
+      </div>
+    </div>
+
+    <!-- Arrow 1 -->
+    <div class="arrow arrow-1 arrow-cyan">
+      <svg viewBox="0 0 60 20">
+        <line x1="0" y1="10" x2="46" y2="10" stroke-width="2" stroke-opacity="0.6"/>
+        <polygon points="46,4 58,10 46,16" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <!-- Step 2: Muse tìm tin -->
+    <div class="step step-find">
+      <div class="step-box">
+        <span class="step-icon">🤖</span>
+        <span class="step-title">Muse tìm tin</span>
+        <p class="step-desc">Tìm tin tech 24h<br>Kiểm tra ≥2 nguồn</p>
+      </div>
+    </div>
+
+    <!-- Arrow 2 -->
+    <div class="arrow arrow-2 arrow-green">
+      <svg viewBox="0 0 60 20">
+        <line x1="0" y1="10" x2="46" y2="10" stroke-width="2" stroke-opacity="0.6"/>
+        <polygon points="46,4 58,10 46,16" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <!-- Step 3: Draft (hero element) -->
+    <div class="step step-draft">
+      <div class="step-box">
+        <span class="step-icon">📝</span>
+        <span class="step-title">CHỈ LƯU DRAFT</span>
+        <p class="step-desc">Không tự publish</p>
+      </div>
+    </div>
+
+    <!-- Arrow 3 -->
+    <div class="arrow arrow-3 arrow-purple">
+      <svg viewBox="0 0 60 20">
+        <line x1="0" y1="10" x2="46" y2="10" stroke-width="2" stroke-opacity="0.6"/>
+        <polygon points="46,4 58,10 46,16" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <!-- Step 4: Notify -->
+    <div class="step step-notify">
+      <div class="step-box">
+        <span class="step-icon">📩</span>
+        <span class="step-title">Báo người duyệt</span>
+        <p class="step-desc">Thông báo<br>draft sẵn sàng</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Decision fork ── -->
+  <div class="decision-area">
+    <div class="decision-connector"></div>
+    <div class="decision-box">
+      <span class="decision-icon">👤</span>
+      <span class="decision-title">Người quản trị review</span>
+    </div>
+
+    <div class="branches">
+      <div class="branch branch-approve">
+        <div class="branch-line branch-line-green"></div>
+        <div class="branch-box">
+          <span class="branch-label">✓ Approve → Publish</span>
+        </div>
+      </div>
+      <div class="branch branch-reject">
+        <div class="branch-line branch-line-red"></div>
+        <div class="branch-box">
+          <span class="branch-label">✕ Reject → Sửa hoặc xóa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Bottom label ── -->
+  <div class="bottom-label">
+    <div class="bottom-label-inner">
+      <span class="label-auto">Tự động hóa phần chuẩn bị</span>
+      <span class="label-sep">—</span>
+      <span class="label-manual">Không tự động hóa quyết định</span>
+    </div>
+  </div>
+</div>
+
+<script>
+function scale() {
+  const c = document.querySelector('.canvas');
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  c.style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', scale);
+scale();
+</script>
+</body>
+</html>

@@ -32,10 +32,10 @@ Canvas cố định 1920×1080 (Full HD) nhưng tự scale bằng JS `transform:
 |---|---|---|
 | `scene-03-three-layers.html` | 3 | Ba tầng context: AGENTS.md → Skill → MCP |
 | `scene-06b-context-window.html` | 6b | Repo lớn vs context window, conditional reading |
-| `scene-14b-convention-drift.html` | 14b | Convention drift: 10 conv không/có AGENTS.md |
-| `scene-14c-prompt-repetition-tax.html` | 14c | 50 conversations × cùng instruction vs 1 file |
-| `scene-16-mcp-usbc.html` | 16 | MCP = USB-C: Agent ↔ MCP ↔ servers |
-| `scene-21b-three-takeaways.html` | 21b | Ba điều đáng nhớ: ≠README, Lost in Middle, Stale=Bug |
+| `scene-13b-convention-drift.html` | 13b | Convention drift: 10 conv không/có AGENTS.md |
+| `scene-13c-prompt-repetition-tax.html` | 13c | 50 conversations × cùng instruction vs 1 file |
+| `scene-15-mcp-usbc.html` | 15 | MCP = USB-C: Agent ↔ MCP ↔ servers |
+| `scene-20b-three-takeaways.html` | 20b | Ba điều đáng nhớ: ≠README, Lost in Middle, Stale=Bug |
 
 ## Color scheme (khớp channel brand)
 

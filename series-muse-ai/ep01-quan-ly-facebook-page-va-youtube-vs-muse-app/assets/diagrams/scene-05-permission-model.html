@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Permission Model — Quyền tối thiểu</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    margin: 0; background: #000;
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1920px; height: 1080px;
+    background: #0a0a1a;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    transform-origin: center center;
+    position: relative;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 25% 50%, rgba(0,255,65,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 900px 500px at 50% 50%, rgba(255,204,0,0.03) 0%, transparent 70%),
+      radial-gradient(ellipse 900px 500px at 75% 50%, rgba(255,68,68,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 1200px 800px at 50% 40%, rgba(0,212,255,0.03) 0%, transparent 70%);
+  }
+  .watermark {
+    position: absolute;
+    top: 24px; left: 0; right: 0;
+    text-align: center;
+    font-size: 14px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.12);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    z-index: 100; pointer-events: none;
+  }
+
+  .title {
+    text-transform: uppercase;
+    font-size: 26px;
+    letter-spacing: 6px;
+    color: #8888aa;
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease-out 0.5s forwards;
+  }
+
+  .columns {
+    display: flex;
+    gap: 60px;
+    align-items: stretch;
+  }
+
+  .column {
+    width: 480px;
+    border-radius: 16px;
+    padding: 36px 32px 32px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .col-green {
+    background: rgba(0, 255, 65, 0.04);
+    border: 1.5px solid rgba(0, 255, 65, 0.25);
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.08), inset 0 0 60px rgba(0, 255, 65, 0.03);
+    animation: fadeUp 0.9s ease-out 1.0s forwards;
+  }
+  .col-yellow {
+    background: rgba(255, 204, 0, 0.04);
+    border: 1.5px solid rgba(255, 180, 0, 0.25);
+    box-shadow: 0 0 40px rgba(255, 204, 0, 0.08), inset 0 0 60px rgba(255, 204, 0, 0.03);
+    animation: fadeUp 0.9s ease-out 3.5s forwards;
+  }
+  .col-red {
+    background: rgba(255, 68, 68, 0.04);
+    border: 1.5px solid rgba(255, 68, 68, 0.25);
+    box-shadow: 0 0 40px rgba(255, 68, 68, 0.08), inset 0 0 60px rgba(255, 68, 68, 0.03);
+    animation: fadeUp 0.9s ease-out 6.0s forwards;
+  }
+
+  .col-header {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .col-green .col-header { color: #00FF41; }
+  .col-yellow .col-header { color: #FFCC00; }
+  .col-red .col-header { color: #FF4444; }
+
+  .items {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 17px;
+    color: #ccccdd;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background 0.3s;
+  }
+
+  .col-green .item .icon {
+    color: #00FF41;
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+  }
+  .col-yellow .item .icon {
+    color: #FFCC00;
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+  }
+  .col-red .item .icon {
+    color: #FF4444;
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+  }
+
+  .badge-wrap {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .col-green .badge {
+    background: rgba(0, 255, 65, 0.1);
+    color: #00FF41;
+    border: 1px solid rgba(0, 255, 65, 0.3);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+  }
+  .col-yellow .badge {
+    background: rgba(255, 204, 0, 0.1);
+    color: #FFCC00;
+    border: 1px solid rgba(255, 204, 0, 0.3);
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.1);
+  }
+  .col-red .badge {
+    background: rgba(255, 68, 68, 0.1);
+    color: #FF4444;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+    box-shadow: 0 0 20px rgba(255, 68, 68, 0.1);
+  }
+
+  /* Decorative corner accents */
+  .column::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 30px; height: 30px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+    border-radius: 16px 0 0 0;
+  }
+  .column::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 30px; height: 30px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+    border-radius: 0 0 16px 0;
+  }
+  .col-green::before, .col-green::after { border-color: rgba(0, 255, 65, 0.5); }
+  .col-yellow::before, .col-yellow::after { border-color: rgba(255, 204, 0, 0.5); }
+  .col-red::before, .col-red::after { border-color: rgba(255, 68, 68, 0.5); }
+
+  /* Subtle scan line overlay */
+  .canvas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="watermark">Lập trình là cuộc sống</div>
+
+  <div class="title">Nguyên tắc quyền tối thiểu</div>
+
+  <div class="columns">
+    <!-- Column 1: AI tự làm -->
+    <div class="column col-green">
+      <div class="col-header">AI tự làm</div>
+      <div class="items">
+        <div class="item">
+          <span class="icon">✓</span>
+          <span>Đọc số liệu Page</span>
+        </div>
+        <div class="item">
+          <span class="icon">✓</span>
+          <span>Đọc thông tin kênh YouTube</span>
+        </div>
+        <div class="item">
+          <span class="icon">✓</span>
+          <span>Tìm tin từ web</span>
+        </div>
+        <div class="item">
+          <span class="icon">✓</span>
+          <span>Soạn draft</span>
+        </div>
+        <div class="item">
+          <span class="icon">✓</span>
+          <span>Đề xuất metadata</span>
+        </div>
+      </div>
+      <div class="badge-wrap">
+        <span class="badge">Không cần approve</span>
+      </div>
+    </div>
+
+    <!-- Column 2: Phải approve -->
+    <div class="column col-yellow">
+      <div class="col-header">Phải approve</div>
+      <div class="items">
+        <div class="item">
+          <span class="icon">⚠</span>
+          <span>Publish bài Facebook</span>
+        </div>
+        <div class="item">
+          <span class="icon">⚠</span>
+          <span>Upload / Publish Short</span>
+        </div>
+        <div class="item">
+          <span class="icon">⚠</span>
+          <span>Đăng comment công khai</span>
+        </div>
+        <div class="item">
+          <span class="icon">⚠</span>
+          <span>Chọn đối tượng người xem</span>
+        </div>
+      </div>
+      <div class="badge-wrap">
+        <span class="badge">Cổng kiểm soát</span>
+      </div>
+    </div>
+
+    <!-- Column 3: AI không được làm -->
+    <div class="column col-red">
+      <div class="col-header">AI không được làm</div>
+      <div class="items">
+        <div class="item">
+          <span class="icon">✕</span>
+          <span>Tự chọn file khác</span>
+        </div>
+        <div class="item">
+          <span class="icon">✕</span>
+          <span>Tự publish không hỏi</span>
+        </div>
+        <div class="item">
+          <span class="icon">✕</span>
+          <span>Xóa nội dung</span>
+        </div>
+        <div class="item">
+          <span class="icon">✕</span>
+          <span>Thay đổi quyền tài khoản</span>
+        </div>
+      </div>
+      <div class="badge-wrap">
+        <span class="badge">Cấm</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function scale() {
+  const c = document.querySelector('.canvas');
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  c.style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', scale);
+scale();
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Scene 4 — Agent Config Comparison</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    margin: 0; background: #000;
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1920px; height: 1080px;
+    background: #0a0a1a;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transform-origin: center center;
+    position: relative;
+    background-image:
+      radial-gradient(ellipse at 30% 30%, rgba(0,255,65,0.03) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 70%, rgba(0,212,255,0.03) 0%, transparent 60%);
+  }
+  .title {
+    font-size: 22px; letter-spacing: 5px; text-transform: uppercase;
+    color: #555577; margin-bottom: 48px; opacity: 0; animation: fadeIn 0.5s 0.3s forwards;
+  }
+  .table-wrap {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+  table {
+    border-collapse: collapse;
+    width: 1400px;
+  }
+  th {
+    padding: 24px 36px;
+    text-align: left;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #555577;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 2px solid rgba(255,255,255,0.08);
+  }
+  td {
+    padding: 22px 36px;
+    font-size: 18px;
+    color: #ccccdd;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr {
+    opacity: 0;
+    animation: rowIn 0.4s forwards;
+  }
+  tbody tr:nth-child(1) { animation-delay: 1.5s; }
+  tbody tr:nth-child(2) { animation-delay: 2.3s; }
+  tbody tr:nth-child(3) { animation-delay: 3.1s; }
+  tbody tr:nth-child(4) { animation-delay: 3.9s; }
+  tbody tr:nth-child(5) { animation-delay: 4.7s; }
+  thead tr { opacity: 1; animation: none; }
+
+  /* Tool name column */
+  td:first-child {
+    font-weight: 700;
+    color: #ffffff;
+  }
+  /* Highlight Antigravity row */
+  tbody tr:nth-child(1) td {
+    background: rgba(0,255,65,0.03);
+  }
+  tbody tr:nth-child(1) td:first-child {
+    color: #00FF41;
+  }
+
+  /* File/Folder column - code style */
+  td:nth-child(2) code {
+    background: rgba(0,212,255,0.08);
+    color: #00D4FF;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 15px;
+  }
+
+  /* AGENTS.md support column */
+  .support-yes {
+    color: #00FF41;
+    font-weight: 600;
+  }
+  .support-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-left: 8px;
+  }
+  .tag-native {
+    background: rgba(0,255,65,0.12);
+    color: #00FF41;
+    border: 1px solid rgba(0,255,65,0.25);
+  }
+  .tag-recognized {
+    background: rgba(0,212,255,0.12);
+    color: #00D4FF;
+    border: 1px solid rgba(0,212,255,0.25);
+  }
+  .tag-supported {
+    background: rgba(189,147,249,0.12);
+    color: #BD93F9;
+    border: 1px solid rgba(189,147,249,0.25);
+  }
+
+  .footnote {
+    margin-top: 36px;
+    font-size: 14px;
+    color: #444466;
+    opacity: 0;
+    animation: fadeIn 0.5s 5.5s forwards;
+  }
+  .footnote code {
+    background: rgba(0,255,65,0.08);
+    color: #00FF41;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes rowIn { to { opacity: 1; } }
+
+  .watermark {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.12);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    z-index: 100;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="watermark">Lập trình là cuộc sống</div>
+  <div class="title">AGENTS.md — Một file, nhiều coding agent</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:240px">Tool</th>
+          <th style="width:520px">Config file / folder</th>
+          <th>AGENTS.md</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Antigravity</td>
+          <td><code>AGENTS.md</code> + <code>.agents/rules/*.md</code></td>
+          <td><span class="support-yes">✅</span><span class="support-tag tag-native">native</span></td>
+        </tr>
+        <tr>
+          <td>Codex</td>
+          <td><code>AGENTS.md</code>, hỗ trợ nested</td>
+          <td><span class="support-yes">✅</span><span class="support-tag tag-native">native</span></td>
+        </tr>
+        <tr>
+          <td>Cursor</td>
+          <td><code>.cursor/rules/*.mdc</code></td>
+          <td><span class="support-yes">✅</span><span class="support-tag tag-recognized">recognized</span></td>
+        </tr>
+        <tr>
+          <td>GitHub Copilot</td>
+          <td><code>.github/copilot-instructions.md</code></td>
+          <td><span class="support-yes">✅</span><span class="support-tag tag-recognized">coding agent</span></td>
+        </tr>
+        <tr>
+          <td>Claude Code</td>
+          <td><code>CLAUDE.md</code> hoặc <code>AGENTS.md</code></td>
+          <td><span class="support-yes">✅</span><span class="support-tag tag-supported">supported</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footnote">Viết 1 file <code>AGENTS.md</code> — mọi agent trong team đều đọc được</div>
+</div>
+<script>
+function scale() {
+  const c = document.querySelector('.canvas');
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  c.style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', scale);
+scale();
+</script>
+</body>
+</html>
+

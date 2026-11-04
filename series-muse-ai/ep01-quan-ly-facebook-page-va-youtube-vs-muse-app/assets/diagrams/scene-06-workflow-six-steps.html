@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>6-Step AI-Driven Development Workflow</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    margin: 0; background: #000;
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1920px; height: 1080px;
+    background: #0a0a1a;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    transform-origin: center center;
+    position: relative;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(0, 255, 65, 0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(189, 147, 249, 0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 30%, rgba(0, 212, 255, 0.03) 0%, transparent 50%);
+  }
+  .watermark {
+    position: absolute;
+    top: 24px; left: 0; right: 0;
+    text-align: center;
+    font-size: 14px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.12);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    z-index: 100; pointer-events: none;
+  }
+
+  /* Title */
+  .title {
+    position: absolute;
+    top: 70px; left: 0; right: 0;
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 0.1s;
+  }
+  .title span {
+    color: #00D4FF;
+  }
+  .subtitle {
+    position: absolute;
+    top: 120px; left: 0; right: 0;
+    text-align: center;
+    font-size: 15px;
+    color: #8888aa;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards 0.3s;
+  }
+
+  /* Grid layout */
+  .workflow-grid {
+    position: absolute;
+    top: 170px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 30px 50px;
+    width: 1560px;
+  }
+
+  /* Step card */
+  .step-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 36px 30px 32px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    min-height: 280px;
+    justify-content: flex-start;
+  }
+  .step-card.green { border-color: rgba(0, 255, 65, 0.15); box-shadow: 0 0 30px rgba(0, 255, 65, 0.06); }
+  .step-card.cyan { border-color: rgba(0, 212, 255, 0.15); box-shadow: 0 0 30px rgba(0, 212, 255, 0.06); }
+  .step-card.purple { border-color: rgba(189, 147, 249, 0.15); box-shadow: 0 0 30px rgba(189, 147, 249, 0.06); }
+
+  .step-number {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0a0a1a;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .step-number.green { background: #00FF41; box-shadow: 0 0 20px rgba(0, 255, 65, 0.35); }
+  .step-number.cyan { background: #00D4FF; box-shadow: 0 0 20px rgba(0, 212, 255, 0.35); }
+  .step-number.purple { background: #BD93F9; box-shadow: 0 0 20px rgba(189, 147, 249, 0.35); }
+
+  .step-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+  .step-name.green { color: #00FF41; }
+  .step-name.cyan { color: #00D4FF; }
+  .step-name.purple { color: #BD93F9; }
+
+  .step-desc {
+    font-size: 15px;
+    color: #8888aa;
+    line-height: 1.6;
+    max-width: 360px;
+  }
+
+  /* Step animation delays */
+  .step-1 { animation: fadeUp 0.7s ease forwards 0.5s; }
+  .step-2 { animation: fadeUp 0.7s ease forwards 1.5s; }
+  .step-3 { animation: fadeUp 0.7s ease forwards 2.5s; }
+  .step-4 { animation: fadeUp 0.7s ease forwards 3.5s; }
+  .step-5 { animation: fadeUp 0.7s ease forwards 4.5s; }
+  .step-6 { animation: fadeUp 0.7s ease forwards 5.5s; }
+
+  /* Arrow connectors via SVG */
+  .connector-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .conn-line {
+    stroke: rgba(255, 255, 255, 0.18);
+    stroke-width: 2.5;
+    fill: none;
+  }
+  .conn-arrow-head {
+    fill: rgba(255, 255, 255, 0.3);
+  }
+
+  .conn-group-1 { opacity: 0; animation: fadeIn 0.4s ease forwards 1.2s; }
+  .conn-group-2 { opacity: 0; animation: fadeIn 0.4s ease forwards 2.2s; }
+  .conn-group-wrap { opacity: 0; animation: fadeIn 0.5s ease forwards 3.2s; }
+  .conn-group-4 { opacity: 0; animation: fadeIn 0.4s ease forwards 4.2s; }
+  .conn-group-5 { opacity: 0; animation: fadeIn 0.4s ease forwards 5.2s; }
+  .conn-group-feedback {
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 7s;
+  }
+  .feedback-line {
+    stroke: rgba(255, 102, 102, 0.4);
+    stroke-width: 2.5;
+    fill: none;
+    stroke-dasharray: 10 7;
+  }
+  .feedback-arrow-head {
+    fill: rgba(255, 102, 102, 0.55);
+  }
+  .feedback-text-svg {
+    fill: #ff6666;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="watermark">Lập trình là cuộc sống</div>
+
+  <div class="title">AI-Driven Development <span>Workflow</span></div>
+  <div class="subtitle">Quy trình 6 bước — áp dụng cho mọi hành động</div>
+
+  <div class="workflow-grid">
+    <!-- Row 1 -->
+    <div class="step-card green step-1">
+      <div class="step-number green">1</div>
+      <div class="step-name green">Yêu cầu</div>
+      <div class="step-desc">Mô tả mục tiêu + context cho AI hiểu bạn muốn gì</div>
+    </div>
+    <div class="step-card cyan step-2">
+      <div class="step-number cyan">2</div>
+      <div class="step-name cyan">AI lên Plan</div>
+      <div class="step-desc">Muse đề xuất cách thực hiện từng bước</div>
+    </div>
+    <div class="step-card purple step-3">
+      <div class="step-number purple">3</div>
+      <div class="step-name purple">Review</div>
+      <div class="step-desc">Đọc plan bằng mắt — hiểu trước khi đồng ý</div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="step-card green step-4">
+      <div class="step-number green">4</div>
+      <div class="step-name green">Approve</div>
+      <div class="step-desc">Xác nhận hoặc sửa plan trước khi AI chạy</div>
+    </div>
+    <div class="step-card cyan step-5">
+      <div class="step-number cyan">5</div>
+      <div class="step-name cyan">AI Thực hiện</div>
+      <div class="step-desc">Muse chạy theo plan đã được duyệt</div>
+    </div>
+    <div class="step-card purple step-6">
+      <div class="step-number purple">6</div>
+      <div class="step-name purple">Kiểm chứng</div>
+      <div class="step-desc">Mở nền tảng thật, xác minh kết quả bằng mắt</div>
+    </div>
+  </div>
+
+  <!-- SVG Connectors -->
+  <svg class="connector-svg" viewBox="0 0 1920 1080">
+    <!-- Grid: left=180, card_w≈487, gap=50 -->
+    <!-- Card right edges: col1=667, col2=1204, col3=1740 -->
+    <!-- Card left edges: col1=180, col2=717, col3=1254 -->
+    <!-- Row 1 vertical center ≈ 310, Row 2 vertical center ≈ 620 -->
+
+    <!-- Arrow 1→2 (right edge card1 → left edge card2) -->
+    <g class="conn-group-1">
+      <line class="conn-line" x1="667" y1="310" x2="707" y2="310" />
+      <polygon class="conn-arrow-head" points="707,305 719,310 707,315" />
+    </g>
+    <!-- Arrow 2→3 -->
+    <g class="conn-group-2">
+      <line class="conn-line" x1="1204" y1="310" x2="1244" y2="310" />
+      <polygon class="conn-arrow-head" points="1244,305 1256,310 1244,315" />
+    </g>
+    <!-- Wrap arrow 3→4 (bottom of card3 → top of card4) -->
+    <g class="conn-group-wrap">
+      <path class="conn-line" d="M 1497,450 L 1497,490 Q 1497,510 1477,510 L 443,510 Q 423,510 423,530 L 423,490" />
+      <polygon class="conn-arrow-head" points="418,530 423,544 428,530" />
+    </g>
+    <!-- Arrow 4→5 -->
+    <g class="conn-group-4">
+      <line class="conn-line" x1="667" y1="620" x2="707" y2="620" />
+      <polygon class="conn-arrow-head" points="707,615 719,620 707,625" />
+    </g>
+    <!-- Arrow 5→6 -->
+    <g class="conn-group-5">
+      <line class="conn-line" x1="1204" y1="620" x2="1244" y2="620" />
+      <polygon class="conn-arrow-head" points="1244,615 1256,620 1244,625" />
+    </g>
+    <!-- Feedback loop: 6 → back to 1 -->
+    <g class="conn-group-feedback">
+      <path class="feedback-line" d="M 1497,760 L 1497,990 Q 1497,1020 1467,1020 L 453,1020 Q 423,1020 423,990 L 423,450" />
+      <polygon class="feedback-arrow-head" points="418,450 423,436 428,450" />
+      <text class="feedback-text-svg" x="960" y="1010" text-anchor="middle">⟲ Nếu sai — quay lại bước 1</text>
+    </g>
+  </svg>
+</div>
+
+<script>
+function scale() {
+  const c = document.querySelector('.canvas');
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  c.style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', scale);
+scale();
+</script>
+</body>
+</html>

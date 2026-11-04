@@ -4,37 +4,35 @@
 
 ## PART 1 — SCRIPT
 
-Hai giờ sáng. Claude Code đang chạy ngon lành — rồi đột ngột dừng. Bốn-hai-chín. Rate limit. Bạn chuyển sang Cursor — cũng hết quota. Mà mới xài có nửa ngày.
+Bạn có hai tài khoản ChatGPT. Hoặc một ChatGPT, một Claude, thêm một GLM. Tài khoản nào cũng có quota riêng — và tài khoản nào cũng hết đúng lúc bạn đang code dở.
 
-Bạn không thiếu tiền trả subscription. Bạn thiếu một thứ khác — một cách để không bao giờ bị dừng lại giữa chừng.
+Không có 9Router, hết là bạn phải tự đổi: đăng xuất tài khoản này, đăng nhập tài khoản kia, hoặc vào settings đổi provider, đổi model. Đứt mạch liên tục.
 
-Thử quản lý thủ công. Bốn, năm API key khác nhau. Mỗi lần hết quota lại vào settings, đổi key, đổi model. Mệt. Mà vẫn bị gián đoạn.
+9Router gom hết đống tài khoản đó vào một gateway chạy ngay trên máy bạn, về một endpoint duy nhất: localhost hai-không-một-hai-tám. Tài khoản này hết quota, nó tự chuyển sang tài khoản kế tiếp — cùng provider cũng được, khác provider cũng được. Bạn vẫn ngồi ở đúng tool đó và code tiếp, không phải đổi bất cứ thứ gì. Open source, miễn phí hoàn toàn.
 
-Rồi bạn tìm thấy 9Router.
+Video này mình cài 9Router từ đầu, tạo một combo toàn model free, rồi test thật trong VS Code để bạn xem nó chuyển tài khoản, chuyển model như thế nào.
 
-9Router là gateway chạy ngay trên máy bạn. Nó ngồi giữa — giữa tất cả AI coding tool và tất cả LLM provider ngoài kia. Bạn trỏ mọi thứ về một địa chỉ duy nhất: localhost hai-không-một-hai-tám. Vậy thôi. Open source, MIT license, miễn phí hoàn toàn.
+Cài đặt thì đơn giản. Mở terminal. node đét-vi — phiên bản hai-sáu-chấm-ba. Chạy en-pi-em install đét-gi 9router. Mười package, hai mươi giây. Gõ 9router. Dashboard mở ra.
 
-Cài đặt thì đơn giản. Mở terminal. Kiểm tra Node.js — node đét-vi, phiên bản hai-sáu-chấm-ba. Chạy en-pi-em install đét-gi 9router. Mười package, hai mươi giây. Xong.
+Việc đầu tiên — kết nối provider. Tab Nhà cung cấp. Bạn thấy ba nhóm. OAuth Providers — Claude Code, OpenAI Codex, GitHub Copilot, Cursor IDE. Đăng nhập một lần, 9Router tự refresh token. Mỗi provider thêm được nhiều tài khoản — ví dụ hai tài khoản ChatGPT, hai tài khoản Claude. Hết quota tài khoản này, nó tự chuyển sang tài khoản kế tiếp, bạn không phải đăng xuất, đăng nhập lại. Free Tier — MiMo Code Free, OpenCode Free, Kiro AI. Miễn phí, không cần API key. Và API Key Providers — OpenRouter, GLM Coding, DeepSeek, Anthropic. Paste key vào là xong.
 
-Gõ 9router. Nó hiện ra menu — Web UI mở trong browser, Terminal UI nếu bạn thích dòng lệnh, hoặc Hide to Tray chạy nền. Chọn Web UI. Dashboard mở ra ở localhost hai-không-một-hai-tám.
+Kết nối xong, vào phần hay nhất — Combo. 9Router cho bạn bốn chiến lược. Fallback — thử model theo thứ tự, cái nào fail thì nhảy sang cái tiếp. Vòng tròn — Round Robin, xoay vòng đều giữa các model để chia tải và chia quota. Smart Router — cái mới nhất. Một model điều phối nhỏ đọc prompt trước, rồi chọn model phù hợp nhất trong combo cho request đó. Nó còn cố giữ nguyên một model cho cả phiên làm việc, để không mất cache prompt — chuyển model là cache mất, turn sau tốn token hơn. Nếu model điều phối không trả lời kịp, nó quay về chạy Fallback theo thứ tự như thường. Và Fusion — query tất cả model song song, rồi nhờ một model trọng tài tổng hợp câu trả lời tốt nhất. Chất lượng cao nhất, nhưng tốn nhất — mỗi request là gọi tất cả model, cộng thêm một lần trọng tài.
 
-Việc đầu tiên — tạo API Key cho 9Router. Vào tab Điểm cuối. Bạn thấy endpoint là localhost hai-không-một-hai-tám slash v1. Bấm Create Key, đặt tên — ví dụ "Production Key". Bật Require API key để bảo mật. Lưu key này lại — bạn sẽ dùng nó cho mọi tool.
+Mình tạo một combo tên FreeModels. Bấm Add Model — danh sách hiện ra theo provider. Kiro AI có Claude Opus năm, Sonnet năm-chấm-năm, cả thinking. MiMo Code Free — MiMo Auto. Gemini có bốn Argon, ba-chấm-sáu Flash. GLM Coding có năm-chấm-ba. Chọn vài model, chiến lược Fallback. Xong.
 
-Tiếp theo — kết nối provider. Tab Nhà cung cấp. Bạn sẽ thấy ba loại. OAuth Providers — Claude Code, OpenAI Codex, GitHub Copilot, Cursor IDE, Kilo Code, Cline — đăng nhập một lần, 9Router tự refresh token. Free Providers — iFlow AI, Qwen Code, Gemini CLI, Kiro AI — connect miễn phí, không cần API key. Và API Key Providers — OpenRouter, GLM Coding, Minimax Coding, Alibaba — paste key vào là xong.
+Phía dưới là Vision Adapter. Bật lên — nếu model đang dùng không đọc được hình ảnh, 9Router tự chuyển sang model có vision.
 
-Bạn kết nối được bao nhiêu thì kết nối. Càng nhiều provider, càng ít khả năng bị gián đoạn.
+Giờ lấy API key. Vào tab Endpoint and Key. Endpoint là localhost hai-không-một-hai-tám slash v1. Bật Require API key. Bấm Create Key, đặt tên. Copy key này.
 
-Giờ đến phần quan trọng nhất — Kết hợp. Hay gọi là Combo. Vào tab Kết hợp. 9Router cho bạn bốn chiến lược. Fallback — thử model theo thứ tự, cái nào fail thì nhảy sang cái tiếp theo. Vòng tròn — Round Robin, xoay vòng đều giữa các model để chia tải. Fusion — query tất cả model song song rồi để một "judge" tổng hợp câu trả lời tốt nhất, chất lượng cao nhất nhưng tốn nhất. Và Capacity auto-switch — tự chuyển model khi cần đọc hình ảnh hay audio.
+Thử ngay. Mở VS Code. Vào settings AI provider — Base URL trỏ về localhost hai-không-một-hai-tám slash v1. Paste API key vào. Model chọn combo FreeModels vừa tạo. Gõ một prompt — "Review source code".
 
-Mình tạo một combo tên "FreeModels". Chọn chiến lược Fallback. Thêm gh/claude-opus-bốn-chấm-bảy làm primary, kr/claude-opus-bốn-chấm-năm-thinking làm backup, gemini/gemini-ba-chấm-sáu-flash làm tier cuối. Khi model đầu hết quota, nó tự nhảy xuống model tiếp theo. Không gián đoạn.
+Nó chạy. Request đi qua 9Router, 9Router chọn model đầu tiên trong combo. Nếu model đó hết quota — tự nhảy sang model tiếp theo. Bạn không thấy gì. Chỉ thấy kết quả trả về.
 
-Phía dưới combo là Vision Adapter. Bật lên, nếu model đang dùng không đọc được hình ảnh, 9Router tự chuyển sang model có vision. Tính năng này mới, khá hay.
+Quay lại dashboard — tab Thống kê. Bạn thấy request vừa chạy hiện ngay. Total Requests, Input Tokens, Cached Tokens, Output Tokens, Estimated Cost. Provider graph ở giữa — thấy request chạy qua provider nào. Recent Requests bên phải — model nào xử lý, bao nhiêu token, bao lâu trước. Mọi thứ transparent, real-time.
 
-Muốn xem nó hoạt động — vào tab Thống kê. Bạn thấy tổng request, token input, cached token, output token, và estimated cost. Provider graph ở giữa — 9Router kết nối tới từng provider như Kiro AI, OpenCode Free, GLM Coding, Gemini, OpenAI Codex. Bên phải là Recent Requests — model nào đang xử lý, bao nhiêu token, bao lâu trước. Mọi thứ transparent.
+Một tính năng nữa — Token Saver. Bốn mục. RTK — nén output từ các tool như git diff, grep, ls trước khi gửi cho LLM. Giảm sáu mươi đến chín mươi phần trăm input tokens. Headroom — nén toàn bộ prompt trước khi route đến model. Caveman — nén output của LLM, bớt sáu mươi lăm phần trăm output tokens. Ponytail — Lazy senior dev — hướng model viết code tối giản, ưu tiên stdlib, xóa hơn thêm. Và bạn có thể viết custom system prompt riêng, inject vào mọi request.
 
-Và Token Saver. Vào tab Token Saver — nó tự động nén output từ các tool như git diff, grep, ls trước khi gửi cho LLM. Giảm hai mươi đến bốn mươi phần trăm token input. Không mất thông tin.
-
-Cuối cùng — tab Cài đặt. Đổi ngôn ngữ sang tiếng Việt. Bật bảo mật — yêu cầu mật khẩu khi truy cập dashboard. Chọn chiến lược định tuyến mặc định. Đơn giản.
+Cuối cùng — tab Công cụ. 9Router hỗ trợ hơn hai mươi AI coding tool. Claude Code, Claude Cowork, Cursor, Cline, Roo, Devin CLI, OpenCode, Kilo Code. Mỗi tool có trang config riêng — trỏ endpoint, paste key, chọn combo, gắn MCP server. Config một lần, dùng mãi.
 
 9Router không phải magic. Nó là engineering tốt — một proxy nhỏ chạy local, nhưng cho bạn thứ quan trọng nhất khi code với AI — sự liên tục. Không gián đoạn. Không lo quota. Chỉ code.
 
@@ -42,33 +40,34 @@ Cuối cùng — tab Cài đặt. Đổi ngôn ngữ sang tiếng Việt. Bật 
 
 ## PART 2 — SHOT LIST / SCREEN RECORDING GUIDE
 
-**Tổng thời lượng mục tiêu: ~6–7 phút**
+**Tổng thời lượng mục tiêu: ~7 phút (~630–770 words, script trên ~620 words)**
 
-**Cài đặt chung:** Dark terminal (iTerm2), font ≥18px, dark dashboard theme nếu có. Ẩn bookmark bar và tab không cần thiết trong browser.
+**Cài đặt chung:** Dark terminal (iTerm2), font ≥18px. Dashboard v0.5.112 (light hoặc dark tùy lúc quay). Browser: ẩn bookmark bar, 1 tab. VS Code: dark theme, font ≥18px.
 
-| # | Thời lượng | Loại | Narration tương ứng | Footage | Ghi chú cắt ghép |
-|---|-----------|------|---------------------|---------|-----------------|
-| 1 | 10s | **[TERM]** | "Hai giờ sáng...Rate limit...cũng hết quota." | B-roll hoặc staged terminal error | Có thể dùng staged footage — hiện `429 Rate limit exceeded` |
-| 2 | 8s | **[B-ROLL]** | "Thử quản lý thủ công...mệt." | Tay gõ bàn phím + montage settings | Quick cuts |
-| 3 | 8s | **[BROWSER]** | "Rồi bạn tìm thấy 9Router." | **001-install.mov** ~0:00–0:20 | GitHub repo decolua/9router, README screenshot với Providers |
-| 4 | 12s | **[DIAGRAM]** | "9Router là gateway...localhost:20128." | Excalidraw hoặc overlay | [Tools] → [9Router] → [Providers]. Vẽ hoặc dùng provider graph từ Thống kê |
-| 5 | 20s | **[TERM]** | "Cài đặt thì đơn giản...Xong." | **001-install.mov** ~0:20–1:10 | Terminal: `node -v` → `npm install -g 9router` → output → `9router` |
-| 6 | 10s | **[TERM]** | "Gõ 9router...Chọn Web UI." | **003_install_plugin.mov** ~0:00–0:10 | Menu Choose Interface: Web UI / Terminal UI / Hide to Tray |
-| 7 | 20s | **[BROWSER]** | "Việc đầu tiên — tạo API Key...Lưu key này lại." | **002-9router_cach_dung_co_ban.mov** ~0:00–1:00 | Dashboard Endpoint tab → Create API Key dialog → "Production Key" |
-| 8 | 25s | **[BROWSER]** | "Tab Nhà cung cấp...paste key vào là xong." | **001-install.mov** ~0:30–1:30 | Tab Providers: OAuth (Claude Code, Codex, Copilot...), Free (iFlow, Qwen, Kiro...), API Key (OpenRouter, GLM...) |
-| 9 | 30s | **[BROWSER]** | "Giờ đến phần quan trọng nhất — Kết hợp...không gián đoạn." | **002-9router_cach_dung_co_ban.mov** ~1:30–3:00 | Tab Combos: 4 chiến lược. Tạo "FreeModels" combo, chọn Fallback, thêm 3 model |
-| 10 | 10s | **[BROWSER]** | "Vision Adapter...tính năng này mới." | **002-9router_cach_dung_co_ban.mov** ~3:00–3:30 | Vision Adapter section bên dưới combo |
-| 11 | 25s | **[BROWSER]** | "Vào tab Thống kê...transparent." | **002-9router_cach_dung_co_ban.mov** ~4:00–5:00 + **002-9router_multi_task.mov** | Usage tab: 7 requests/$0.10 → cut to heavy usage 255 requests/$18.76. Provider graph, Recent Requests |
-| 12 | 10s | **[BROWSER]** | "Token Saver...không mất thông tin." | **002-9router_cach_dung_co_ban.mov** ~5:00–5:30 | Token Saver tab |
-| 13 | 12s | **[BROWSER]** | "Tab Cài đặt...Đơn giản." | **002-9router_cach_dung_co_ban.mov** ~6:00–6:50 | Settings: ngôn ngữ VN, bảo mật, chiến lược định tuyến |
-| 14 | 8s | **[B-ROLL]** | "9Router không phải magic...Chỉ code." | Tay gõ bàn phím, code trên monitor | Fade out |
+| # | Thời lượng | Loại | Narration | Footage | Ghi chú |
+|---|-----------|------|-----------|---------|---------|
+| 1 | 10s | **[TERM]** | "Bạn có hai tài khoản ChatGPT...đang code dở." | B-roll: nhiều tài khoản/provider, 1 tài khoản báo 429/quota | Cold open |
+| 2 | 8s | **[B-ROLL]** | "Không có 9Router, hết là bạn phải tự đổi...Đứt mạch liên tục." | Tay gõ bàn phím + quick cuts đăng xuất/đăng nhập, đổi provider | |
+| 3 | 12s | **[BROWSER]** | "9Router gom hết đống tài khoản đó...không phải đổi bất cứ thứ gì. Video này mình cài 9Router từ đầu..." | **001a_install_9router.mov** ~0:00–0:30 | GitHub repo decolua/9router, README architecture diagram |
+| 4 | 15s | **[TERM]** | "Cài đặt thì đơn giản...Dashboard mở ra." | **001-install.mov** ~0:45–1:15 | `node -v` → `npm install -g 9router` → `9router` → dashboard mở |
+| 5 | 15s | **[BROWSER]** | "Việc đầu tiên — kết nối provider...Paste key vào là xong." | **004_providers.mov** (MỚI) | Tab Nhà cung cấp v0.5.112: scroll OAuth → Free Tier → API Key. Hoặc giữ footage cũ 001-install.mov frame providers |
+| 6 | 35s | **[BROWSER]** | "Kết nối xong...Vision Adapter...model có vision." | **004_combos_smart_router.mov** (MỚI) | Tab Combo: 4 chiến lược (dừng Smart Router). Create Combo "FreeModels". Add Model dialog — scroll Kiro AI, MiMo, Gemini, GLM. Chọn Fallback. Vision Adapter toggle ON |
+| 7 | 15s | **[BROWSER]** | "Giờ lấy API key...Copy key này." | **004_endpoint_key.mov** (MỚI) | Tab Endpoint & Key: endpoint URL, Require API key ON, Create Key, copy |
+| 8 | 25s | **[IDE]** | "Thử ngay. Mở VS Code...kết quả trả về." | **Footage VS Code MỚI** | VS Code: Settings → AI provider → Base URL = localhost:20128/v1, paste API key, model = FreeModels. Gõ prompt "Review source code". Kết quả stream về |
+| 9 | 20s | **[BROWSER]** | "Quay lại dashboard — tab Thống kê...real-time." | **004_usage.mov** (MỚI) | Tab Thống kê: total requests, tokens, cost. Provider graph. Recent Requests hiện model vừa chạy. Quay NGAY SAU KHI chạy VS Code để có data mới |
+| 10 | 25s | **[BROWSER]** | "Token Saver...inject vào mọi request." | **004_token_saver.mov** (MỚI) | Tab Token Saver: RTK ON, Headroom, Caveman (Full), Ponytail (Full). Custom system prompt nếu có |
+| 11 | 20s | **[BROWSER]** | "Tab Công cụ...Config một lần, dùng mãi." | **004_cli_tools.mov** (MỚI) | Tab Công cụ: grid 20+ tools. Rê chuột qua Claude Code, Cowork, Cursor, Cline, Roo, Devin CLI. Bấm vào 1 tool → thấy config page |
+| 12 | 8s | **[B-ROLL]** | "9Router không phải magic...Chỉ code." | Tay gõ bàn phím, fade out | |
 
-**Tổng: ~208s visuals + pauses ≈ 6–7 phút**
+**Tổng: ~206s visuals + pauses ≈ ~7 phút**
 
-**Lưu ý cắt ghép:**
-- Video 001 và 002 quay ở version v0.5.40, video 002 (multi_task) và 003 ở v0.5.50 — sidebar hơi khác. Nên cắt consistent, tránh nhảy giữa 2 version nếu được.
-- Dashboard đã ở tiếng Việt — script đã update tên tab tương ứng.
-- Ẩn email/API key nhạy cảm khi edit (laptrinhlacuocsong@gmail.com hiện trong Codex provider).
+**Thứ tự quay đề xuất (batch recording):**
+1. Mở 9Router dashboard → quay clip 5 (providers), 6 (combos), 7 (endpoint key) liên tục
+2. Mở VS Code → config 9Router → chạy prompt → quay clip 8
+3. Quay lại browser dashboard → tab Thống kê → quay clip 9
+4. Tab Token Saver → quay clip 10
+5. Tab Công cụ → quay clip 11
+6. B-roll tay gõ phím → clip 1, 2, 12
 
 ---
 
@@ -133,15 +132,15 @@ A cinematic photograph, a single glowing neon green terminal window floating in 
 - Neon glow: duplicate layer, blur 12px, opacity 70%. Black outline 8px.
 - Scan-line overlay. Giữ text-free version.
 
-### Option 3 — "Tiết Kiệm 40%"
+### Option 3 — "Smart Router"
 
 **5a. Image prompt:**
-A cinematic photograph, dramatic close-up of a developer's hands on a mechanical keyboard with neon green backlighting, a monitor behind showing a routing dashboard with green success indicators and flowing data streams, dark moody background with purple and cyan ambient glow, code reflecting on the developer's glasses in the foreground slightly blurred, high contrast, dramatic lighting from below, deep shadows, subject positioned on the right side of the frame leaving empty dark space on the left for text, 8k, 16:9. Photorealistic, not cartoon or illustration.
+A cinematic photograph, a glowing holographic brain-like neural network floating above a dark coding desk, five colored routing paths emanating from it to different AI provider logos arranged in a semicircle, dramatic neon green and purple lighting, code fragments and data streams flowing along the paths, dark moody background with monitor glow, high contrast, deep shadows, subject positioned on the right side of the frame leaving empty dark space on the left for text, 8k, 16:9. Photorealistic, not cartoon or illustration.
 
 **5b. Text spec:**
-- Line 1: **GIẢM 40%** — `#00FF41` neon green
-- Line 2: **TIỀN AI** — `#FFFFFF` white
-- Line 3: **MỖI THÁNG** — `#FFFFFF` white
+- Line 1: **SMART ROUTER** — `#00FF41` neon green
+- Line 2: **AI CHỌN MODEL** — `#FFFFFF` white
+- Line 3: **GIÚP BẠN** — `#FFFFFF` white
 
 **5c. Typography specs:**
 - Canvas 1280×720. Font **JetBrains Mono**. Mỗi line cao 110–130px. Line spacing 0.85.
