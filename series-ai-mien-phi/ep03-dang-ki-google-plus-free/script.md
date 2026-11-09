@@ -190,7 +190,7 @@ Google AI Plus — Giê-mi-ni Advanced — miễn phí 12 tháng. Video này mì
 • Internshala Google AI Plus: https://internshala.com/google-gemini-ai-plus
 • Google Student plan: https://gemini.google/students
 • Google One AI Plus: https://one.google.com
-• Telegram group (bypass): [LINK TELEGRAM CỦA BẠN]
+• Telegram bot (bypass): https://t.me/gemini_plusv_bot?start=ref_DTBOBQ8R
 
 ━━━━━━━━━━━━━━━━━━━━━━
 

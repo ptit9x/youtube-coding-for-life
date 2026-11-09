@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "historyId": "268899e6-688f-4524-8b72-c57f26c4c9a2",
+  "currentRevision": "0149f0c1-bf07-43ef-bcdb-eda83c0919ac",
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "d885d0f93871946f8e8a8d933718bb8086fe18e596ffa8fb9c325ae410122a6d",
+      "content": "/Users/richard/.cache/hyperframes/history/268899e6-688f-4524-8b72-c57f26c4c9a2/blobs/d8/d885d0f93871946f8e8a8d933718bb8086fe18e596ffa8fb9c325ae410122a6d"
+    },
+    "muse-icon.png": {
+      "hash": "44c37a85ec3cd40c9ef8a70ec9e778427472dea67645f28f6a224a7ac31e36e4",
+      "content": "/Users/richard/.cache/hyperframes/history/268899e6-688f-4524-8b72-c57f26c4c9a2/blobs/44/44c37a85ec3cd40c9ef8a70ec9e778427472dea67645f28f6a224a7ac31e36e4"
+    },
+    "whatsapp-icon.png": {
+      "hash": "e4cea9d62a90232bf9b45f9a2a82bb4a7c6956ea757cb621542aaa2fe1f2bdaa",
+      "content": "/Users/richard/.cache/hyperframes/history/268899e6-688f-4524-8b72-c57f26c4c9a2/blobs/e4/e4cea9d62a90232bf9b45f9a2a82bb4a7c6956ea757cb621542aaa2fe1f2bdaa"
+    }
+  },
+  "revisions": {
+    "0149f0c1-bf07-43ef-bcdb-eda83c0919ac": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1793958691958,
+      "endedAt": 1793958691959,
+      "files": {
+        "index.html": {
+          "before": "/Users/richard/.cache/hyperframes/history/268899e6-688f-4524-8b72-c57f26c4c9a2/blobs/1c/1cace9274a65fdcfebe917aa1263ff31092f08dd213d8b0d1e82bca240eb16ec",
+          "after": "/Users/richard/.cache/hyperframes/history/268899e6-688f-4524-8b72-c57f26c4c9a2/blobs/d8/d885d0f93871946f8e8a8d933718bb8086fe18e596ffa8fb9c325ae410122a6d"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "c49cac91-0860-4d70-82a9-3dfc27397ba7",
+      "completedAt": 1793958710137,
+      "output": "/Users/richard/freelancer_youtube/youtube-coding-for-life/series-muse-ai/ep02-muse-remote-by-phone/assets/diagram-remote-2-channels.mp4",
+      "status": "completed",
+      "revision": "0149f0c1-bf07-43ef-bcdb-eda83c0919ac"
+    },
+    "retainedRevisions": [
+      "0149f0c1-bf07-43ef-bcdb-eda83c0919ac"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

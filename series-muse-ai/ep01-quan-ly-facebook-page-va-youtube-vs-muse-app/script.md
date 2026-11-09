@@ -291,6 +291,18 @@ Mình thử dùng Muse quản lý cả Facebook Page và YouTube: đọc số li
 ⏩ 8:25 — Đăng comment và kiểm chứng
 
 #MuseAI #FacebookPage #YouTubeStudio #AIAgent
+
+📲 Tải Muse App: https://ai.meta.com/muse/download/
+
+━━━━━━━━━━━━━━━━━━━━━━
+🎁 NHẬN 1 TỶ TOKEN MUSE MIỄN PHÍ
+━━━━━━━━━━━━━━━━━━━━━━
+Check out Muse, your personal AI agent. Redeem my code in Settings within 48 hours of joining and we'll both get 1 billion Muse tokens.
+👉 Code: 16NESL
+👉 Đăng ký tại: https://muse.ai/join
+⚠️ Bạn cần nhập mã trong vòng 48 giờ sau khi tạo tài khoản Muse!
+🎥 Hướng dẫn đăng ký Muse: https://www.youtube.com/watch?v=hQzSDxDhX6s
+🎥 Hướng dẫn đăng ký Muse (cách 2): https://www.youtube.com/watch?v=5B7GUlVM32g
 ```
 
 ### Tags
@@ -301,6 +313,8 @@ Mình thử dùng Muse quản lý cả Facebook Page và YouTube: đọc số li
 
 ```text
 Workflow mình dùng: AI chuẩn bị → mình kiểm tra nguồn và file → review quyền → approve → mở nền tảng thật để kiểm chứng.
+🎥 Chưa có Muse? Xem hướng dẫn đăng ký: https://www.youtube.com/watch?v=hQzSDxDhX6s
+🎥 Cách 2: https://www.youtube.com/watch?v=5B7GUlVM32g
 
 Bạn muốn mình thử sâu hơn phần Facebook draft hay workflow upload YouTube Shorts? 👇
 ```

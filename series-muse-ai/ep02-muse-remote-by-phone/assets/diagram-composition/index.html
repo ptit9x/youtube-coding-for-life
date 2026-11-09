@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>EP02 Diagram — 1 Phone, 2 Kênh, 2 Máy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; background:#0a0a0f; overflow:hidden; font-family:'Inter',sans-serif; }
+
+  .stage { position:relative; width:1920px; height:1080px; }
+
+  .grid-bg {
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+  }
+
+  .amb { position:absolute; border-radius:50%; filter:blur(140px); opacity:0; pointer-events:none; }
+  .amb-l { width:600px; height:600px; background:radial-gradient(circle,rgba(0,255,65,0.14),transparent 70%);
+           top:50%; left:18%; transform:translate(-50%,-50%); }
+  .amb-r { width:600px; height:600px; background:radial-gradient(circle,rgba(37,211,102,0.12),transparent 70%);
+           top:50%; right:18%; transform:translate(50%,-50%); }
+
+  .node {
+    position:absolute; transform:translate(-50%,-50%);
+    display:flex; flex-direction:column; align-items:center; opacity:0;
+  }
+
+  #phone { left:960px; top:500px; }
+  .phone-shell {
+    width:130px; height:260px;
+    background:linear-gradient(160deg,#1e1e36,#141428);
+    border:2.5px solid #3a3a5c; border-radius:26px; position:relative;
+    box-shadow:0 0 50px rgba(0,255,65,0.07), inset 0 0 30px rgba(0,0,0,0.6);
+  }
+  .phone-notch { position:absolute; top:8px; left:50%; transform:translateX(-50%);
+                 width:44px; height:5px; background:#2a2a40; border-radius:3px; }
+  .phone-screen { position:absolute; top:22px; left:8px; right:8px; bottom:22px;
+                  background:#0d1117; border-radius:14px;
+                  display:flex; align-items:center; justify-content:center; }
+  .phone-emoji { font-size:36px; }
+  .phone-tag { margin-top:18px; font-weight:900; font-size:20px; color:#fff;
+               letter-spacing:0.5px; text-shadow:0 0 20px rgba(0,255,65,0.25); white-space:nowrap; }
+
+  #ch-muse     { left:510px;  top:500px; }
+  #ch-whatsapp { left:1410px; top:500px; }
+
+  .ch-icon {
+    width:110px; height:110px; border-radius:26px;
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .ch-muse-icon { background:#fff; box-shadow:0 0 35px rgba(0,120,255,0.3); }
+  .ch-wa-icon   { background:transparent; box-shadow:0 0 35px rgba(37,211,102,0.3); }
+  .ch-icon img  { width:100%; height:100%; object-fit:cover; }
+
+  .ch-name { margin-top:14px; font-weight:700; font-size:21px; letter-spacing:0.3px; }
+  .ch-muse-name { color:#a78bfa; }
+  .ch-wa-name   { color:#25d366; }
+  .ch-badge { margin-top:4px; font-family:'JetBrains Mono',monospace; font-size:12px;
+              color:rgba(255,255,255,0.35); letter-spacing:1px; }
+
+  #mac-a { left:170px;  top:500px; }
+  #mac-b { left:1750px; top:500px; }
+
+  .mac-shell {
+    width:170px; height:115px;
+    background:linear-gradient(160deg,#1a1a30,#111126);
+    border:2px solid #333; border-radius:10px; position:relative;
+    box-shadow:0 4px 30px rgba(0,0,0,0.5);
+  }
+  .mac-scr { position:absolute; top:8px; left:8px; right:8px; bottom:18px;
+             background:#0d1117; border-radius:4px; padding:8px 10px; overflow:hidden; }
+  .mc { height:3px; margin-bottom:5px; border-radius:2px; opacity:0.6; }
+  .mc:nth-child(1){ width:70%; background:#00ff41; }
+  .mc:nth-child(2){ width:45%; background:#38bdf8; }
+  .mc:nth-child(3){ width:80%; background:#a78bfa; }
+  .mc:nth-child(4){ width:35%; background:#00ff41; }
+  .mc:nth-child(5){ width:60%; background:#fbbf24; }
+
+  .mac-stand { width:56px; height:12px; background:linear-gradient(#333,#222);
+               margin:0 auto; border-radius:0 0 3px 3px; }
+  .mac-base  { width:84px; height:4px; background:#333; margin:0 auto; border-radius:2px; }
+  .mac-label { margin-top:16px; font-weight:700; font-size:22px; color:#fff; }
+  .mac-sub   { margin-top:3px; font-family:'JetBrains Mono',monospace; font-size:11px;
+               color:rgba(255,255,255,0.3); letter-spacing:1px; }
+
+  .conn-svg { position:absolute; inset:0; pointer-events:none; }
+  .conn-svg svg { width:100%; height:100%; }
+  .ln  { fill:none; stroke-width:2.5; stroke-linecap:round; }
+  .gl  { fill:none; stroke-width:8;   stroke-linecap:round; filter:blur(6px); opacity:0.35; }
+  .c-m { stroke:#a78bfa; }
+  .c-w { stroke:#25d366; }
+
+  .title-box { position:absolute; top:70px; left:50%; transform:translateX(-50%);
+               text-align:center; opacity:0; }
+  .title-box h1 { font-weight:900; font-size:46px; color:#fff; letter-spacing:-0.5px; }
+  .title-box h1 .g { color:#00ff41; }
+  .title-box .sub { margin-top:6px; font-family:'JetBrains Mono',monospace;
+                    font-size:15px; color:rgba(255,255,255,0.35); letter-spacing:3px; }
+
+  .task { position:absolute; font-family:'JetBrains Mono',monospace; font-size:13px;
+          padding:7px 16px; border-radius:8px; white-space:nowrap; opacity:0; }
+  #task-a { left:170px; top:340px; transform:translateX(-50%);
+            background:rgba(167,139,250,0.1); border:1px solid rgba(167,139,250,0.3); color:#a78bfa; }
+  #task-b { left:1750px; top:340px; transform:translateX(-50%);
+            background:rgba(37,211,102,0.1); border:1px solid rgba(37,211,102,0.3); color:#25d366; }
+
+  .bar { position:absolute; bottom:55px; left:50%; transform:translateX(-50%);
+         display:flex; gap:32px; opacity:0; }
+  .tag { font-family:'JetBrains Mono',monospace; font-size:14px;
+         padding:9px 22px; border-radius:8px; letter-spacing:1px; }
+  .tag-g { background:rgba(0,255,65,0.08); border:1px solid rgba(0,255,65,0.25); color:#00ff41; }
+  .tag-w { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); color:rgba(255,255,255,0.6); }
+
+  .ring { position:absolute; left:960px; top:500px; transform:translate(-50%,-50%);
+          width:170px; height:170px; border:1.5px solid rgba(0,255,65,0.12);
+          border-radius:50%; opacity:0; pointer-events:none; }
+</style>
+</head>
+<body>
+<div class="stage" id="root" data-composition-id="diagram" data-width="1920" data-height="1080" data-duration="15">
+  <div class="grid-bg"></div>
+  <div class="amb amb-l"></div>
+  <div class="amb amb-r"></div>
+
+  <div class="title-box" id="title">
+    <h1>1 Phone · <span class="g">2 Kênh</span> · 2 Máy</h1>
+    <div class="sub">REMOTE MUSE TỪ XA</div>
+  </div>
+
+  <div class="conn-svg">
+    <svg viewBox="0 0 1920 1080">
+      <path class="gl c-m" id="gl-pm" d="M 895,500 C 780,500 650,500 565,500" stroke-dasharray="350" stroke-dashoffset="350"/>
+      <path class="ln c-m" id="ln-pm" d="M 895,500 C 780,500 650,500 565,500" stroke-dasharray="350" stroke-dashoffset="350"/>
+      <path class="gl c-m" id="gl-mm" d="M 455,500 C 390,500 320,500 258,500" stroke-dasharray="210" stroke-dashoffset="210"/>
+      <path class="ln c-m" id="ln-mm" d="M 455,500 C 390,500 320,500 258,500" stroke-dasharray="210" stroke-dashoffset="210"/>
+      <path class="gl c-w" id="gl-pw" d="M 1025,500 C 1140,500 1270,500 1355,500" stroke-dasharray="350" stroke-dashoffset="350"/>
+      <path class="ln c-w" id="ln-pw" d="M 1025,500 C 1140,500 1270,500 1355,500" stroke-dasharray="350" stroke-dashoffset="350"/>
+      <path class="gl c-w" id="gl-wm" d="M 1465,500 C 1530,500 1600,500 1662,500" stroke-dasharray="210" stroke-dashoffset="210"/>
+      <path class="ln c-w" id="ln-wm" d="M 1465,500 C 1530,500 1600,500 1662,500" stroke-dasharray="210" stroke-dashoffset="210"/>
+    </svg>
+  </div>
+
+  <div class="ring" id="ring1"></div>
+  <div class="ring" id="ring2"></div>
+
+  <div class="node" id="phone">
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-screen"><span class="phone-emoji">📱</span></div>
+    </div>
+    <div class="phone-tag">ĐIỆN THOẠI</div>
+  </div>
+
+  <div class="node" id="ch-muse">
+    <div class="ch-icon ch-muse-icon">
+      <img src="muse-icon.png" alt="Muse App">
+    </div>
+    <div class="ch-name ch-muse-name">Muse App</div>
+    <div class="ch-badge">KÊNH 1</div>
+  </div>
+
+  <div class="node" id="ch-whatsapp">
+    <div class="ch-icon ch-wa-icon">
+      <img src="whatsapp-icon.png" alt="WhatsApp">
+    </div>
+    <div class="ch-name ch-wa-name">WhatsApp</div>
+    <div class="ch-badge">KÊNH 2</div>
+  </div>
+
+  <div class="node" id="mac-a">
+    <div class="mac-shell"><div class="mac-scr"><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div></div></div>
+    <div class="mac-stand"></div><div class="mac-base"></div>
+    <div class="mac-label">Mac A</div><div class="mac-sub">TÀI KHOẢN A</div>
+  </div>
+
+  <div class="node" id="mac-b">
+    <div class="mac-shell"><div class="mac-scr"><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div></div></div>
+    <div class="mac-stand"></div><div class="mac-base"></div>
+    <div class="mac-label">Mac B</div><div class="mac-sub">TÀI KHOẢN B</div>
+  </div>
+
+  <div class="task" id="task-a">📋 Task: Muse Spark News</div>
+  <div class="task" id="task-b">📋 Task: Changelog tuần</div>
+
+  <div class="bar" id="bar">
+    <div class="tag tag-g">PHONE = REMOTE</div>
+    <div class="tag tag-w">MAC = WORKER</div>
+    <div class="tag tag-g">2 KÊNH · 2 TASK · 1 DEVICE</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script>
+/*
+  HyperFrames requires:
+  1. timeline created with { paused: true }
+  2. registered on window.__timelines[compositionId]
+  3. absolute time positions (3rd argument)
+  4. supported: set, to, from, fromTo — opacity, x, y, scale, rotation, width, height, visibility
+*/
+
+const tl = gsap.timeline({ paused: true });
+
+// t=0.0 — Title fade in
+tl.set('#title', { opacity: 0 }, 0);
+tl.to('#title', { opacity: 1, duration: 0.7 }, 0.3);
+
+// t=1.0 — Phone appears
+tl.set('#phone', { opacity: 0, scale: 0.4 }, 0);
+tl.to('#phone', { opacity: 1, scale: 1, duration: 0.6 }, 1.0);
+
+// t=1.5 — Pulse rings
+tl.set('#ring1', { opacity: 0, scale: 1 }, 0);
+tl.to('#ring1', { opacity: 1, scale: 1.8, duration: 0.5 }, 1.5);
+tl.to('#ring1', { opacity: 0, duration: 0.3 }, 2.0);
+
+tl.set('#ring2', { opacity: 0, scale: 1 }, 0);
+tl.to('#ring2', { opacity: 1, scale: 2.2, duration: 0.6 }, 1.7);
+tl.to('#ring2', { opacity: 0, duration: 0.3 }, 2.3);
+
+// t=2.0 — Ambient glows
+tl.set('.amb-l', { opacity: 0 }, 0);
+tl.to('.amb-l', { opacity: 1, duration: 0.8 }, 2.0);
+tl.set('.amb-r', { opacity: 0 }, 0);
+tl.to('.amb-r', { opacity: 1, duration: 0.8 }, 2.2);
+
+// === LEFT PATH: Muse App ===
+
+// t=2.8 — Muse App icon appears
+tl.set('#ch-muse', { opacity: 0, x: 40 }, 0);
+tl.to('#ch-muse', { opacity: 1, x: 0, duration: 0.5 }, 2.8);
+
+// t=3.2 — Line Phone → Muse App
+tl.to('#ln-pm', { strokeDashoffset: 0, duration: 0.7 }, 3.2);
+tl.to('#gl-pm', { strokeDashoffset: 0, duration: 0.7 }, 3.2);
+
+// t=3.8 — Mac A appears
+tl.set('#mac-a', { opacity: 0, x: 40 }, 0);
+tl.to('#mac-a', { opacity: 1, x: 0, duration: 0.5 }, 3.8);
+
+// t=4.1 — Line Muse → Mac A
+tl.to('#ln-mm', { strokeDashoffset: 0, duration: 0.5 }, 4.1);
+tl.to('#gl-mm', { strokeDashoffset: 0, duration: 0.5 }, 4.1);
+
+// t=4.5 — Task A label
+tl.set('#task-a', { opacity: 0 }, 0);
+tl.to('#task-a', { opacity: 1, duration: 0.35 }, 4.5);
+
+// === RIGHT PATH: WhatsApp ===
+
+// t=5.2 — WhatsApp icon appears
+tl.set('#ch-whatsapp', { opacity: 0, x: -40 }, 0);
+tl.to('#ch-whatsapp', { opacity: 1, x: 0, duration: 0.5 }, 5.2);
+
+// t=5.6 — Line Phone → WhatsApp
+tl.to('#ln-pw', { strokeDashoffset: 0, duration: 0.7 }, 5.6);
+tl.to('#gl-pw', { strokeDashoffset: 0, duration: 0.7 }, 5.6);
+
+// t=6.2 — Mac B appears
+tl.set('#mac-b', { opacity: 0, x: -40 }, 0);
+tl.to('#mac-b', { opacity: 1, x: 0, duration: 0.5 }, 6.2);
+
+// t=6.5 — Line WhatsApp → Mac B
+tl.to('#ln-wm', { strokeDashoffset: 0, duration: 0.5 }, 6.5);
+tl.to('#gl-wm', { strokeDashoffset: 0, duration: 0.5 }, 6.5);
+
+// t=6.9 — Task B label
+tl.set('#task-b', { opacity: 0 }, 0);
+tl.to('#task-b', { opacity: 1, duration: 0.35 }, 6.9);
+
+// t=7.5 — Bottom bar
+tl.set('#bar', { opacity: 0 }, 0);
+tl.to('#bar', { opacity: 1, duration: 0.5 }, 7.5);
+
+// t=8–15 — Hold (everything visible, static)
+// No more animations needed — diagram stays on screen
+
+// Register timeline for HyperFrames
+window.__timelines = window.__timelines || {};
+window.__timelines["diagram"] = tl;
+</script>
+</body>
+</html>

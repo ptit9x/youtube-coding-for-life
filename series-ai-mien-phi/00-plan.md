@@ -23,7 +23,7 @@ Series này chỉ tập trung vào **đăng ký, quyền truy cập, quota và c
 |---|---|---|---|---|
 | EP01 | Đã phát hành 08/10/2026 | Muse AI bằng UrbanVPN | Hiểu Muse, đăng ký bằng tài khoản thật và nhập referral trong thời hạn | Khi VPN bị chặn, cần một đường đăng ký khác. |
 | EP02 | Đã phát hành 09/10/2026 | Muse AI bằng cloud browser | Hiểu vì sao VPN thất bại, đăng ký qua Lexmount và nhận biết rủi ro cloud browser | Sau Muse, quay về công cụ phổ biến nhất cho người mới: ChatGPT free. |
-| EP03 | Có script | Đăng ký ChatGPT miễn phí | Tạo tài khoản không cần thẻ/VPN và dùng free tier để học code | Kết series onboarding; workflow Muse tiếp tục trong series riêng. |
+| EP03 | Có script | ChatGPT Plus miễn phí 1 tháng | Đăng ký tài khoản mới, bấm Get Offer, thanh toán 0đ, xoá subscription ngay | Kết series onboarding; workflow Muse tiếp tục trong series riêng. |
 
 ## Chi tiết từng tập
 
@@ -43,11 +43,11 @@ Series này chỉ tập trung vào **đăng ký, quyền truy cập, quota và c
 - **Outcome:** Dùng cloud browser Lexmount để hoàn tất đăng ký; hiểu ranh giới tin tưởng khi dùng máy của bên thứ ba.
 - **Lưu ý lịch sử:** Lexmount là workaround cộng đồng, không phải luồng đăng ký chính thức của Meta. Phải test lại trước khi giới thiệu lại.
 
-### EP03 — Đăng ký ChatGPT miễn phí
+### EP03 — ChatGPT Plus Miễn Phí 1 Tháng
 
 - **Folder:** `ep03-dang-ky-chatgpt-mien-phi/`
-- **Thời lượng mục tiêu:** khoảng 5 phút 40 giây.
-- **Outcome:** Tạo tài khoản ChatGPT free bằng email/Google, hiểu giới hạn free tier và biết cách hỏi AI để học thay vì copy mù.
+- **Thời lượng mục tiêu:** khoảng 3 phút 30 giây đến 4 phút.
+- **Outcome:** Đăng ký tài khoản ChatGPT mới, bấm Get Offer để nhận Plus miễn phí 1 tháng, thanh toán 0đ, xoá subscription ngay để không bị trừ tiền, và xác thực OTP qua WhatsApp.
 - **Kết series:** Dẫn người xem sang series chuyên sâu phù hợp, không mở rộng `series-ai-mien-phi` bằng các tập sử dụng Muse.
 
 ## Series liên quan

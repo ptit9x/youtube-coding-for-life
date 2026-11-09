@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EP02 Diagram — 1 Phone, 2 Kênh, 2 Máy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #0a0a0f;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /*
+    Stage: thiết kế ở 1920×1080 rồi scale() fit viewport.
+    JS sẽ tính scale = min(winW/1920, winH/1080).
+  */
+  .stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: center center;
+    /* fallback — JS sẽ override */
+    transform: scale(1);
+  }
+
+  /* Grid background */
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,65,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,65,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Ambient glows */
+  .amb { position:absolute; border-radius:50%; filter:blur(140px); opacity:0; pointer-events:none; }
+  .amb-l { width:600px; height:600px; background:radial-gradient(circle,rgba(0,255,65,0.14),transparent 70%);
+           top:50%; left:18%; transform:translate(-50%,-50%); }
+  .amb-r { width:600px; height:600px; background:radial-gradient(circle,rgba(37,211,102,0.12),transparent 70%);
+           top:50%; right:18%; transform:translate(50%,-50%); }
+
+  /* Center helper */
+  .node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center;
+    opacity: 0;
+  }
+
+  /* ===== PHONE ===== */
+  #phone { left: 960px; top: 500px; }
+  .phone-shell {
+    width:130px; height:260px;
+    background: linear-gradient(160deg, #1e1e36, #141428);
+    border: 2.5px solid #3a3a5c;
+    border-radius: 26px;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0,255,65,0.07), inset 0 0 30px rgba(0,0,0,0.6);
+  }
+  .phone-notch { position:absolute; top:8px; left:50%; transform:translateX(-50%);
+                 width:44px; height:5px; background:#2a2a40; border-radius:3px; }
+  .phone-screen { position:absolute; top:22px; left:8px; right:8px; bottom:22px;
+                  background:#0d1117; border-radius:14px;
+                  display:flex; align-items:center; justify-content:center; }
+  .phone-emoji { font-size:36px; }
+  .phone-tag  { margin-top:18px; font-family:'Inter',sans-serif; font-weight:900;
+                font-size:20px; color:#fff; letter-spacing:0.5px;
+                text-shadow:0 0 20px rgba(0,255,65,0.25); white-space:nowrap; }
+
+  /* ===== CHANNEL ICON ===== */
+  #ch-muse     { left:510px;  top:500px; }
+  #ch-whatsapp { left:1410px; top:500px; }
+
+  .ch-icon {
+    width:110px; height:110px; border-radius:26px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .ch-muse-icon {
+    background: #fff;
+    box-shadow: 0 0 35px rgba(0,120,255,0.3);
+  }
+  .ch-wa-icon {
+    background: transparent;
+    box-shadow: 0 0 35px rgba(37,211,102,0.3);
+  }
+  .ch-icon img { width:100%; height:100%; object-fit:cover; }
+
+  .ch-name { margin-top:14px; font-family:'Inter',sans-serif; font-weight:700; font-size:21px; letter-spacing:0.3px; }
+  .ch-muse-name  { color:#a78bfa; }
+  .ch-wa-name    { color:#25d366; }
+  .ch-badge { margin-top:4px; font-family:'JetBrains Mono',monospace; font-size:12px;
+              color:rgba(255,255,255,0.35); letter-spacing:1px; }
+
+  /* ===== MAC ===== */
+  #mac-a { left:170px;  top:500px; }
+  #mac-b { left:1750px; top:500px; }
+
+  .mac-shell {
+    width:170px; height:115px;
+    background: linear-gradient(160deg, #1a1a30, #111126);
+    border: 2px solid #333; border-radius:10px;
+    position:relative; box-shadow:0 4px 30px rgba(0,0,0,0.5);
+  }
+  .mac-scr { position:absolute; top:8px; left:8px; right:8px; bottom:18px;
+             background:#0d1117; border-radius:4px; padding:8px 10px; overflow:hidden; }
+  .mc { height:3px; margin-bottom:5px; border-radius:2px; opacity:0.6; }
+  .mc:nth-child(1){ width:70%; background:#00ff41; }
+  .mc:nth-child(2){ width:45%; background:#38bdf8; }
+  .mc:nth-child(3){ width:80%; background:#a78bfa; }
+  .mc:nth-child(4){ width:35%; background:#00ff41; }
+  .mc:nth-child(5){ width:60%; background:#fbbf24; }
+
+  .mac-stand { width:56px; height:12px; background:linear-gradient(#333,#222);
+               margin:0 auto; border-radius:0 0 3px 3px; }
+  .mac-base  { width:84px; height:4px; background:#333; margin:0 auto; border-radius:2px; }
+  .mac-label { margin-top:16px; font-family:'Inter',sans-serif; font-weight:700; font-size:22px; color:#fff; }
+  .mac-sub   { margin-top:3px; font-family:'JetBrains Mono',monospace; font-size:11px;
+               color:rgba(255,255,255,0.3); letter-spacing:1px; }
+
+  /* ===== SVG ===== */
+  .conn-svg { position:absolute; inset:0; pointer-events:none; }
+  .conn-svg svg { width:100%; height:100%; }
+  .ln  { fill:none; stroke-width:2.5; stroke-linecap:round; }
+  .gl  { fill:none; stroke-width:8;   stroke-linecap:round; filter:blur(6px); opacity:0.35; }
+  .c-m { stroke:#a78bfa; }
+  .c-w { stroke:#25d366; }
+  .dot { opacity:0; }
+  .dot-m { fill:#a78bfa; }
+  .dot-w { fill:#25d366; }
+
+  /* ===== TITLE ===== */
+  .title-box { position:absolute; top:70px; left:50%; transform:translateX(-50%);
+               text-align:center; opacity:0; }
+  .title-box h1 { font-family:'Inter',sans-serif; font-weight:900; font-size:46px;
+                   color:#fff; letter-spacing:-0.5px; }
+  .title-box h1 .g { color:#00ff41; }
+  .title-box .sub { margin-top:6px; font-family:'JetBrains Mono',monospace;
+                    font-size:15px; color:rgba(255,255,255,0.35); letter-spacing:3px; }
+
+  /* ===== TASK LABELS ===== */
+  .task { position:absolute; font-family:'JetBrains Mono',monospace; font-size:13px;
+          padding:7px 16px; border-radius:8px; white-space:nowrap; opacity:0; }
+  #task-a { left:170px; top:340px; transform:translateX(-50%);
+            background:rgba(167,139,250,0.1); border:1px solid rgba(167,139,250,0.3); color:#a78bfa; }
+  #task-b { left:1750px; top:340px; transform:translateX(-50%);
+            background:rgba(37,211,102,0.1); border:1px solid rgba(37,211,102,0.3); color:#25d366; }
+
+  /* ===== BOTTOM BAR ===== */
+  .bar { position:absolute; bottom:55px; left:50%; transform:translateX(-50%);
+         display:flex; gap:32px; opacity:0; }
+  .tag { font-family:'JetBrains Mono',monospace; font-size:14px;
+         padding:9px 22px; border-radius:8px; letter-spacing:1px; }
+  .tag-g { background:rgba(0,255,65,0.08); border:1px solid rgba(0,255,65,0.25); color:#00ff41; }
+  .tag-w { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); color:rgba(255,255,255,0.6); }
+
+  /* ===== PULSE ===== */
+  .ring { position:absolute; left:960px; top:500px; transform:translate(-50%,-50%);
+          width:170px; height:170px; border:1.5px solid rgba(0,255,65,0.12);
+          border-radius:50%; opacity:0; pointer-events:none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="grid-bg"></div>
+  <div class="amb amb-l"></div>
+  <div class="amb amb-r"></div>
+
+  <!-- Title -->
+  <div class="title-box" id="title">
+    <h1>1 Phone · <span class="g">2 Kênh</span> · 2 Máy</h1>
+    <div class="sub">REMOTE MUSE TỪ XA</div>
+  </div>
+
+  <!-- SVG connections -->
+  <div class="conn-svg">
+    <svg viewBox="0 0 1920 1080">
+      <path class="gl c-m" id="gl-pm" d="M 895,500 C 780,500 650,500 565,500" stroke-dasharray="350" stroke-dashoffset="350"/>
+      <path class="ln c-m" id="ln-pm" d="M 895,500 C 780,500 650,500 565,500" stroke-dasharray="350" stroke-dashoffset="350"/>
+      <path class="gl c-m" id="gl-mm" d="M 455,500 C 390,500 320,500 258,500" stroke-dasharray="210" stroke-dashoffset="210"/>
+      <path class="ln c-m" id="ln-mm" d="M 455,500 C 390,500 320,500 258,500" stroke-dasharray="210" stroke-dashoffset="210"/>
+      <path class="gl c-w" id="gl-pw" d="M 1025,500 C 1140,500 1270,500 1355,500" stroke-dasharray="350" stroke-dashoffset="350"/>
+      <path class="ln c-w" id="ln-pw" d="M 1025,500 C 1140,500 1270,500 1355,500" stroke-dasharray="350" stroke-dashoffset="350"/>
+      <path class="gl c-w" id="gl-wm" d="M 1465,500 C 1530,500 1600,500 1662,500" stroke-dasharray="210" stroke-dashoffset="210"/>
+      <path class="ln c-w" id="ln-wm" d="M 1465,500 C 1530,500 1600,500 1662,500" stroke-dasharray="210" stroke-dashoffset="210"/>
+      <circle class="dot dot-m" id="dot-m" r="5"/>
+      <circle class="dot dot-w" id="dot-w" r="5"/>
+    </svg>
+  </div>
+
+  <div class="ring" id="ring1"></div>
+  <div class="ring" id="ring2"></div>
+
+  <!-- PHONE -->
+  <div class="node" id="phone">
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-screen"><span class="phone-emoji">📱</span></div>
+    </div>
+    <div class="phone-tag">ĐIỆN THOẠI</div>
+  </div>
+
+  <!-- MUSE APP -->
+  <div class="node" id="ch-muse">
+    <div class="ch-icon ch-muse-icon">
+      <img src="muse-icon.png" alt="Muse App">
+    </div>
+    <div class="ch-name ch-muse-name">Muse App</div>
+    <div class="ch-badge">KÊNH 1</div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="node" id="ch-whatsapp">
+    <div class="ch-icon ch-wa-icon">
+      <img src="whatsapp-icon.png" alt="WhatsApp">
+    </div>
+    <div class="ch-name ch-wa-name">WhatsApp</div>
+    <div class="ch-badge">KÊNH 2</div>
+  </div>
+
+  <!-- MAC A -->
+  <div class="node" id="mac-a">
+    <div class="mac-shell"><div class="mac-scr"><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div></div></div>
+    <div class="mac-stand"></div><div class="mac-base"></div>
+    <div class="mac-label">Mac A</div><div class="mac-sub">TÀI KHOẢN A</div>
+  </div>
+
+  <!-- MAC B -->
+  <div class="node" id="mac-b">
+    <div class="mac-shell"><div class="mac-scr"><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div><div class="mc"></div></div></div>
+    <div class="mac-stand"></div><div class="mac-base"></div>
+    <div class="mac-label">Mac B</div><div class="mac-sub">TÀI KHOẢN B</div>
+  </div>
+
+  <div class="task" id="task-a">📋 Task: Muse Spark News</div>
+  <div class="task" id="task-b">📋 Task: Changelog tuần</div>
+
+  <div class="bar" id="bar">
+    <div class="tag tag-g">PHONE = REMOTE</div>
+    <div class="tag tag-w">MAC = WORKER</div>
+    <div class="tag tag-g">2 KÊNH · 2 TASK · 1 DEVICE</div>
+  </div>
+</div>
+
+<script>
+/* ===== Responsive scaling ===== */
+(function () {
+  const DESIGN_W = 1920, DESIGN_H = 1080;
+  const stage = document.getElementById('stage');
+
+  function resize() {
+    const s = Math.min(window.innerWidth / DESIGN_W, window.innerHeight / DESIGN_H);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script>
+gsap.registerPlugin(MotionPathPlugin);
+
+const tl = gsap.timeline({ delay: 0.4 });
+
+tl.to('#title', { opacity:1, duration:0.7, ease:'power2.out' });
+
+tl.fromTo('#phone', { opacity:0, scale:0.4 }, { opacity:1, scale:1, duration:0.65, ease:'back.out(1.6)' }, '+=0.25');
+
+tl.to('#ring1', { opacity:1, scale:1.8, duration:0.7, ease:'power1.out' }, '-=0.15');
+tl.to('#ring1', { opacity:0, duration:0.45 }, '-=0.15');
+tl.to('#ring2', { opacity:1, scale:2.2, duration:0.7, ease:'power1.out' }, '-=0.5');
+tl.to('#ring2', { opacity:0, duration:0.45 }, '-=0.15');
+
+tl.to('.amb-l', { opacity:1, duration:0.8 }, '-=0.8');
+tl.to('.amb-r', { opacity:1, duration:0.8 }, '-=0.6');
+
+/* LEFT: Muse */
+tl.fromTo('#ch-muse', { opacity:0, x:40 }, { opacity:1, x:0, duration:0.55, ease:'power2.out' }, '+=0.15');
+tl.to(['#ln-pm','#gl-pm'], { strokeDashoffset:0, duration:0.7, ease:'power2.inOut' }, '-=0.15');
+tl.fromTo('#mac-a', { opacity:0, x:40 }, { opacity:1, x:0, duration:0.5, ease:'power2.out' }, '-=0.15');
+tl.to(['#ln-mm','#gl-mm'], { strokeDashoffset:0, duration:0.5, ease:'power2.inOut' }, '-=0.15');
+tl.to('#task-a', { opacity:1, duration:0.35 }, '-=0.1');
+
+/* RIGHT: WhatsApp */
+tl.fromTo('#ch-whatsapp', { opacity:0, x:-40 }, { opacity:1, x:0, duration:0.55, ease:'power2.out' }, '+=0.2');
+tl.to(['#ln-pw','#gl-pw'], { strokeDashoffset:0, duration:0.7, ease:'power2.inOut' }, '-=0.15');
+tl.fromTo('#mac-b', { opacity:0, x:-40 }, { opacity:1, x:0, duration:0.5, ease:'power2.out' }, '-=0.15');
+tl.to(['#ln-wm','#gl-wm'], { strokeDashoffset:0, duration:0.5, ease:'power2.inOut' }, '-=0.15');
+tl.to('#task-b', { opacity:1, duration:0.35 }, '-=0.1');
+
+tl.to('#bar', { opacity:1, duration:0.5, ease:'power2.out' }, '+=0.25');
+
+/* Looping dots */
+tl.call(() => {
+  gsap.timeline({ repeat:-1, repeatDelay:1.2 })
+    .set('#dot-m', { opacity:0 })
+    .to('#dot-m', { opacity:1, duration:0.08 })
+    .to('#dot-m', { motionPath:{ path:'#ln-pm', align:'#ln-pm', alignOrigin:[.5,.5] }, duration:1, ease:'power1.inOut' })
+    .to('#dot-m', { motionPath:{ path:'#ln-mm', align:'#ln-mm', alignOrigin:[.5,.5] }, duration:0.55, ease:'power1.inOut' })
+    .to('#dot-m', { opacity:0, duration:0.15 });
+
+  gsap.timeline({ repeat:-1, repeatDelay:1.2, delay:0.7 })
+    .set('#dot-w', { opacity:0 })
+    .to('#dot-w', { opacity:1, duration:0.08 })
+    .to('#dot-w', { motionPath:{ path:'#ln-pw', align:'#ln-pw', alignOrigin:[.5,.5] }, duration:1, ease:'power1.inOut' })
+    .to('#dot-w', { motionPath:{ path:'#ln-wm', align:'#ln-wm', alignOrigin:[.5,.5] }, duration:0.55, ease:'power1.inOut' })
+    .to('#dot-w', { opacity:0, duration:0.15 });
+
+  gsap.to('.mc', { opacity:0.9, duration:0.7, stagger:{ each:0.12, repeat:-1, yoyo:true }, ease:'sine.inOut' });
+}, null, '+=0.3');
+</script>
+</body>
+</html>
