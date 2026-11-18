@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur2"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="blur3"/>
+      <feMerge>
+        <feMergeNode in="blur3"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="25" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#002200" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  
+  <rect width="512" height="512" fill="#000000"/>
+  <rect width="512" height="512" fill="url(#bgGlow)"/>
+  
+  <g filter="url(#neonGlow)">
+    <!-- Left brace "{" — ULTRA BOLD hand-drawn path -->
+    <path d="M 165,80 
+             Q 120,80 120,130 
+             L 120,220 
+             Q 120,256 80,256 
+             Q 120,256 120,292 
+             L 120,382 
+             Q 120,432 165,432" 
+          fill="none" stroke="#FFFFFF" stroke-width="36" 
+          stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Right brace "}" — ULTRA BOLD -->
+    <path d="M 347,80 
+             Q 392,80 392,130 
+             L 392,220 
+             Q 392,256 432,256 
+             Q 392,256 392,292 
+             L 392,382 
+             Q 392,432 347,432" 
+          fill="none" stroke="#FFFFFF" stroke-width="36" 
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+  <!-- Center dot — GREEN heartbeat -->
+  <g filter="url(#dotGlow)">
+    <circle cx="256" cy="256" r="32" fill="#00FF41"/>
+  </g>
+</svg>
+

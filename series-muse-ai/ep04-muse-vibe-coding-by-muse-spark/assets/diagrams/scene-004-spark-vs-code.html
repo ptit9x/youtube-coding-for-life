@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Scene 004 — Muse Spark vs Muse Code</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    margin: 0; background: #000;
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 1920px; height: 1080px;
+    background: #0a0a1a;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    transform-origin: center center;
+    position: relative;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 30% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 900px 500px at 70% 50%, rgba(189, 147, 249, 0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 1200px 800px at 50% 40%, rgba(0, 255, 65, 0.03) 0%, transparent 70%);
+  }
+  .watermark {
+    position: absolute;
+    top: 24px; left: 0; right: 0;
+    text-align: center;
+    font-size: 14px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.12);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    z-index: 100; pointer-events: none;
+  }
+
+  .title {
+    text-transform: uppercase;
+    font-size: 30px;
+    letter-spacing: 6px;
+    color: #8888aa;
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease-out 0.5s forwards;
+  }
+  .title .hl-cyan { color: #00D4FF; text-shadow: 0 0 15px rgba(0, 212, 255, 0.4); }
+  .title .hl-purple { color: #BD93F9; text-shadow: 0 0 15px rgba(189, 147, 249, 0.4); }
+
+  .columns {
+    display: flex;
+    gap: 80px;
+    align-items: stretch;
+  }
+
+  .column {
+    width: 700px;
+    border-radius: 20px;
+    padding: 40px 36px 36px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  .col-cyan {
+    background: rgba(0, 212, 255, 0.04);
+    border: 1.5px solid rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 50px rgba(0, 212, 255, 0.08), inset 0 0 60px rgba(0, 212, 255, 0.03);
+    animation: fadeUp 0.9s ease-out 1.0s forwards;
+  }
+  .col-purple {
+    background: rgba(189, 147, 249, 0.04);
+    border: 1.5px solid rgba(189, 147, 249, 0.25);
+    box-shadow: 0 0 50px rgba(189, 147, 249, 0.08), inset 0 0 60px rgba(189, 147, 249, 0.03);
+    animation: fadeUp 0.9s ease-out 3.0s forwards;
+  }
+
+  .col-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .col-cyan .col-header { color: #00D4FF; }
+  .col-purple .col-header { color: #BD93F9; }
+
+  .col-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .col-cyan .col-icon {
+    background: rgba(0, 212, 255, 0.12);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+  }
+  .col-purple .col-icon {
+    background: rgba(189, 147, 249, 0.12);
+    border: 1px solid rgba(189, 147, 249, 0.3);
+  }
+
+  .col-sub {
+    font-size: 15px;
+    color: #8888aa;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+
+  .items {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 17px;
+    color: #ccccdd;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .item .icon {
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 28px;
+    text-align: center;
+  }
+  .col-cyan .item .icon {
+    color: #00D4FF;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  }
+  .col-purple .item .icon {
+    color: #BD93F9;
+    text-shadow: 0 0 10px rgba(189, 147, 249, 0.5);
+  }
+
+  .item .label {
+    flex: 1;
+  }
+
+  .item .tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .col-cyan .item .tag {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00D4FF;
+    border: 1px solid rgba(0, 212, 255, 0.25);
+  }
+  .col-purple .item .tag {
+    background: rgba(189, 147, 249, 0.1);
+    color: #BD93F9;
+    border: 1px solid rgba(189, 147, 249, 0.25);
+  }
+  .tag.red {
+    background: rgba(255, 68, 68, 0.1) !important;
+    color: #FF6666 !important;
+    border: 1px solid rgba(255, 68, 68, 0.25) !important;
+  }
+  .tag.green {
+    background: rgba(0, 255, 65, 0.1) !important;
+    color: #00FF41 !important;
+    border: 1px solid rgba(0, 255, 65, 0.25) !important;
+  }
+
+  /* Divider */
+  .vs-divider {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    opacity: 0;
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: 5.0s;
+  }
+  .vs-badge {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(0, 255, 65, 0.08);
+    border: 2px solid rgba(0, 255, 65, 0.4);
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: #00FF41;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+  }
+
+  /* Bottom label */
+  .bottom-label {
+    position: absolute;
+    bottom: 70px;
+    left: 0; right: 0;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+    animation-delay: 6.5s;
+    transform: translateY(40px);
+  }
+  .bottom-label-text {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: 600;
+    color: #ccccdd;
+    padding: 16px 48px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+  }
+  .bottom-label-text .hl-cyan {
+    color: #00D4FF;
+    text-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+  }
+  .bottom-label-text .hl-purple {
+    color: #BD93F9;
+    text-shadow: 0 0 12px rgba(189, 147, 249, 0.3);
+  }
+  .bottom-label-text .hl-green {
+    color: #00FF41;
+    text-shadow: 0 0 12px rgba(0, 255, 65, 0.3);
+  }
+
+  /* Decorative corner accents */
+  .column::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 30px; height: 30px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+    border-radius: 20px 0 0 0;
+  }
+  .column::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 30px; height: 30px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+    border-radius: 0 0 20px 0;
+  }
+  .col-cyan::before, .col-cyan::after { border-color: rgba(0, 212, 255, 0.5); }
+  .col-purple::before, .col-purple::after { border-color: rgba(189, 147, 249, 0.5); }
+
+  /* Scan line overlay */
+  .canvas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes popIn {
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="watermark">Lập trình là cuộc sống</div>
+
+  <div class="title">
+    <span class="hl-cyan">Muse Spark</span>
+    &nbsp;vs&nbsp;
+    <span class="hl-purple">Muse Code</span>
+  </div>
+
+  <div class="columns">
+    <!-- SPARK -->
+    <div class="column col-cyan">
+      <div class="col-header">
+        <div class="col-icon">🖥️</div>
+        <div>Muse Spark</div>
+      </div>
+      <div class="col-sub">Desktop app — giao diện đồ họa, chat trực tiếp với AI.<br>Ghi file vào máy qua Computer Use.</div>
+      <div class="items">
+        <div class="item">
+          <span class="icon">✓</span>
+          <span class="label">Giao diện GUI — kéo thả, chat</span>
+          <span class="tag">desktop</span>
+        </div>
+        <div class="item">
+          <span class="icon">✓</span>
+          <span class="label">Ghi file trực tiếp vào thư mục Mac</span>
+          <span class="tag green">computer use</span>
+        </div>
+        <div class="item">
+          <span class="icon">✓</span>
+          <span class="label">Preview ảnh, audit UI trong sandbox</span>
+          <span class="tag">visual</span>
+        </div>
+        <div class="item">
+          <span class="icon">✕</span>
+          <span class="label">Không chạy được terminal / npm</span>
+          <span class="tag red">giới hạn</span>
+        </div>
+        <div class="item">
+          <span class="icon">✕</span>
+          <span class="label">Không đọc / sửa file có sẵn</span>
+          <span class="tag red">giới hạn</span>
+        </div>
+        <div class="item">
+          <span class="icon">✕</span>
+          <span class="label">Không có git diff / version control</span>
+          <span class="tag red">giới hạn</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CODE -->
+    <div class="column col-purple">
+      <div class="col-header">
+        <div class="col-icon">⌨️</div>
+        <div>Muse Code</div>
+      </div>
+      <div class="col-sub">Terminal CLI — chạy trong command line.<br>Tương tự Claude Code / Codex CLI.</div>
+      <div class="items">
+        <div class="item">
+          <span class="icon">✓</span>
+          <span class="label">Chạy trong terminal — CLI thuần</span>
+          <span class="tag">terminal</span>
+        </div>
+        <div class="item">
+          <span class="icon">✓</span>
+          <span class="label">Đọc, sửa, tạo file trực tiếp</span>
+          <span class="tag green">file system</span>
+        </div>
+        <div class="item">
+          <span class="icon">✓</span>
+          <span class="label">Chạy terminal: npm, git, test</span>
+          <span class="tag green">full access</span>
+        </div>
+        <div class="item">
+          <span class="icon">✓</span>
+          <span class="label">Git diff, version control tích hợp</span>
+          <span class="tag green">dev workflow</span>
+        </div>
+        <div class="item">
+          <span class="icon">✕</span>
+          <span class="label">Không có GUI — text only</span>
+          <span class="tag red">giới hạn</span>
+        </div>
+        <div class="item">
+          <span class="icon">✕</span>
+          <span class="label">Không preview UI / audit visual</span>
+          <span class="tag red">giới hạn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VS divider -->
+  <div class="vs-divider">
+    <div class="vs-badge">VS</div>
+  </div>
+
+  <!-- Bottom label -->
+  <div class="bottom-label">
+    <div class="bottom-label-text">
+      Video này dùng <span class="hl-cyan">Muse Spark</span> (desktop) + <span class="hl-purple">muse2api</span> (gateway)<br>
+      <span class="hl-green">Muse Code</span> sẽ ra mắt sau — CLI giống Claude Code
+    </div>
+  </div>
+</div>
+
+<script>
+function scale() {
+  const c = document.querySelector('.canvas');
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  c.style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', scale);
+scale();
+</script>
+</body>
+</html>

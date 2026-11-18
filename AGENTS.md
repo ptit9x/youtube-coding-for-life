@@ -141,11 +141,12 @@ Visuals carry ~60–70%. Narration is thoughtful and atmospheric, leaving room f
 screen recordings to breathe.
 - Density: **~90–110 words per minute** (Vietnamese is slightly denser than
   English narration but still NOT a talking-head lecture).
-- **Preferred runtime: 8–12 minutes.** Series "Học bằng LLM" cần 8–12 min vì
-  gộp nhiều outcome vào một video. Standalone videos (triết lý, dev stories)
-  vẫn nên 5–7 min. Shorter is almost always better for dev content.
+- **Preferred runtime: 12–16 minutes.** Series "Học bằng LLM" cần 12–16 min vì
+  gộp nhiều outcome vào một video và video thực tế sau khi cắt thường ngắn hơn
+  kịch bản đáng kể. Standalone videos (triết lý, dev stories) vẫn nên 5–7 min.
+  Shorter is almost always better for dev content.
 - 5 min ≈ 450–550 words. 7 min ≈ 630–770 words. 10 min ≈ 900–1100 words.
-  12 min ≈ 1100–1300 words.
+  12 min ≈ 1100–1300 words. 16 min ≈ 1440–1760 words.
 - Fewer words + more beautiful visuals beats dense narration. Each 2–3 sentences
   spans 15–25s of footage.
 - Short-to-medium sentences with clear breaks so the AI voice reads with gravity
@@ -371,7 +372,7 @@ for text.
 - [ ] **CONCISENESS: Could any section be shorter without losing meaning?** If
       yes, cut it. Developer viewers will click away from padding.
 - [ ] Word count matches ~90–110 wpm (not too long)?
-- [ ] **Runtime ≤ 12 minutes for series LLM, ≤ 7 minutes for standalone?**
+- [ ] **Runtime ≤ 16 minutes for series LLM, ≤ 7 minutes for standalone?**
 - [ ] First sentence has tension/frustration, no intro?
 - [ ] All 6 beats in order (or career/concept variant)?
 - [ ] **No beat is longer than it needs to be? Beats merged where possible?**
@@ -443,7 +444,7 @@ Pick and deepen these lanes across multiple videos:
 
 - A pasted competitor script means: analyze the structure and WRITE A COMPLETELY
   NEW one. Never translate, never copy phrasing.
-- No runtime specified → default 8–12 minutes (series LLM) or 5–7 minutes
+- No runtime specified → default 12–16 minutes (series LLM) or 5–7 minutes
   (standalone).
 - Technical facts must be accurate; when unsure of a detail, describe it safely
   and generally rather than inventing specifics.

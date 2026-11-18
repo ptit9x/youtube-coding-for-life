@@ -22,8 +22,9 @@ Series này chỉ tập trung vào **đăng ký, quyền truy cập, quota và c
 | Tập | Trạng thái | Chủ đề | Outcome | Cầu nối |
 |---|---|---|---|---|
 | EP01 | Đã phát hành 08/10/2026 | Muse AI bằng UrbanVPN | Hiểu Muse, đăng ký bằng tài khoản thật và nhập referral trong thời hạn | Khi VPN bị chặn, cần một đường đăng ký khác. |
-| EP02 | Đã phát hành 09/10/2026 | Muse AI bằng cloud browser | Hiểu vì sao VPN thất bại, đăng ký qua Lexmount và nhận biết rủi ro cloud browser | Sau Muse, quay về công cụ phổ biến nhất cho người mới: ChatGPT free. |
-| EP03 | Có script | ChatGPT Plus miễn phí 1 tháng | Đăng ký tài khoản mới, bấm Get Offer, thanh toán 0đ, xoá subscription ngay | Kết series onboarding; workflow Muse tiếp tục trong series riêng. |
+| EP02 | Đã phát hành 09/10/2026 | Muse AI bằng cloud browser | Hiểu vì sao VPN thất bại, đăng ký qua Lexmount và nhận biết rủi ro cloud browser | Sau Muse, chuyển sang AI phổ biến khác: Google AI Plus. |
+| EP03 | Đã phát hành 10/11/2026 | Google AI Plus miễn phí 12 tháng | Đăng ký Google AI Plus free 12 tháng qua Internshala hoặc Google Student plan | Sau Google, tiếp tục với công cụ phổ biến nhất: ChatGPT free. |
+| EP04 | Có script | ChatGPT Plus miễn phí 1 tháng | Đăng ký tài khoản mới, bấm Get Offer, thanh toán 0đ, xoá subscription ngay | Kết series onboarding; workflow Muse tiếp tục trong series riêng. |
 
 ## Chi tiết từng tập
 
@@ -43,9 +44,18 @@ Series này chỉ tập trung vào **đăng ký, quyền truy cập, quota và c
 - **Outcome:** Dùng cloud browser Lexmount để hoàn tất đăng ký; hiểu ranh giới tin tưởng khi dùng máy của bên thứ ba.
 - **Lưu ý lịch sử:** Lexmount là workaround cộng đồng, không phải luồng đăng ký chính thức của Meta. Phải test lại trước khi giới thiệu lại.
 
-### EP03 — ChatGPT Plus Miễn Phí 1 Tháng
+### EP03 — Đăng Ký Google AI Plus Miễn Phí 12 Tháng
 
-- **Folder:** `ep03-dang-ky-chatgpt-mien-phi/`
+- **Folder:** `ep03-dang-ki-google-plus-free/`
+- **YouTube:** https://www.youtube.com/watch?v=Ow9ayR5EpZc
+- **Bản phát hành:** 10/11/2026.
+- **Thời lượng mục tiêu:** khoảng 3 phút.
+- **Outcome:** Đăng ký Google AI Plus free 12 tháng qua Internshala (chính thống) hoặc bypass qua Telegram; biết thêm Google Student plan. Phân biệt cách chính thống và workaround cộng đồng.
+- **Lưu ý lịch sử:** Cách bypass qua Telegram là workaround cộng đồng, không phải luồng chính thức. Phải test lại trước khi giới thiệu lại.
+
+### EP04 — ChatGPT Plus Miễn Phí 1 Tháng
+
+- **Folder:** `ep04-dang-ky-chatgpt-mien-phi/`
 - **Thời lượng mục tiêu:** khoảng 3 phút 30 giây đến 4 phút.
 - **Outcome:** Đăng ký tài khoản ChatGPT mới, bấm Get Offer để nhận Plus miễn phí 1 tháng, thanh toán 0đ, xoá subscription ngay để không bị trừ tiền, và xác thực OTP qua WhatsApp.
 - **Kết series:** Dẫn người xem sang series chuyên sâu phù hợp, không mở rộng `series-ai-mien-phi` bằng các tập sử dụng Muse.
@@ -59,10 +69,10 @@ Series này chỉ tập trung vào **đăng ký, quyền truy cập, quota và c
 ## Quy ước continuity
 
 - EP01 gọi EP02 là cách cập nhật khi VPN không còn ổn định.
-- EP02 gọi EP03 là bước khởi đầu với ChatGPT free.
-- EP03 kết series và dẫn sang `series-muse-ai` nếu viewer muốn xem agent làm việc thật.
+- EP02 gọi EP03 là bước tiếp theo với Google AI Plus.
+- EP03 gọi EP04 là bước khởi đầu với ChatGPT free.
+- EP04 kết series và dẫn sang `series-muse-ai` nếu viewer muốn xem agent làm việc thật.
 - Không gọi EP02 là “BONUS 1.5” trong file hoặc metadata mới.
-- Không gọi ChatGPT là EP04.
 
 ## Chuẩn hình ảnh
 

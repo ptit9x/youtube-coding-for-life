@@ -21,15 +21,16 @@ Series hướng dẫn dùng Muse như một AI agent có kiểm soát. Mỗi t�
 |---|---|---|---|---|
 | EP01 | ✅ Đã đăng 2026-11-01 | Quản lý Facebook Page và YouTube với Muse | Đọc số liệu, tạo draft, upload Short và comment; người giữ quyền publish | Muse làm được việc trên nhiều nền tảng. Nhưng có cần ngồi trước máy không? |
 | EP02 | ✅ Đã đăng 2026-11-09 | Điều khiển Muse từ điện thoại | Giao việc trên điện thoại, tiếp tục trên Mac/WhatsApp, theo dõi task chạy nền và kiểm chứng | Khi workflow không còn phụ thuộc thiết bị, Muse có thể đồng hành với một project code không? |
-| EP03 | 🟡 Kịch bản xong | Muse tự dựng short video tin tức | Template + Remotion + TTS → short video tự động mỗi sáng | Muse có máy riêng render video. Tập sau tổng hợp toàn bộ use case. |
+| EP03 | ✅ Đã đăng 2026-11-11 | Muse tự dựng short video tin tức | Template + Remotion + TTS → short video tự động mỗi sáng | Muse có máy riêng render video. Tập sau tổng hợp toàn bộ use case. |
 | EP04 | Tạm hoãn | Vibe coding với Muse Spark | Build dashboard nhỏ theo workflow plan → review → implement → test | Chỉ sửa sau khi host chốt scope. |
-| EP05 | 🟡 Đang viết kịch bản | Muse tự đăng bài Binance Square mỗi ngày | Tìm tin, viết bài, tự vào Binance Square dán bài, tạo lịch hằng ngày — nguyên tắc "AI làm, người duyệt" | Content automation → EP06 tổng hợp toàn bộ. |
-| EP06 | 🟡 Đang viết kịch bản | Tổng hợp 9 tác vụ đang làm với Muse | Trading, học tập, TradingView, web, page, Android, PC, code, connectors — bào Token 24/7, link EP05 cho crypto | Muse = AI Agent có máy tính riêng, không chỉ tạo video. |
-| EP06 | Dự kiến | Meta Model API | Gọi Muse Spark bằng SDK/Postman, phân biệt API chính thức và workaround | Khép series bằng workflow có thể tái sử dụng trong sản phẩm. |
+| EP05 | 🟡 Đang quay | Muse vận hành Colab CLI: GPU T4 free + Whisper + VieNeu-TTS + tự dựng Short | Muse xin T4, chạy Whisper phụ đề, VieNeu-TTS giọng Việt, dựng Short tin tức và đăng YouTube + Facebook — host chỉ duyệt | Muse chạy pipeline video tự động → tập sau dùng Muse đăng bài Binance Square. |
+| EP06 | 🟡 Đang viết kịch bản | Muse tự đăng bài Binance Square mỗi ngày | Tìm tin, viết bài, tự vào Binance Square dán bài, tạo lịch hằng ngày — nguyên tắc "AI làm, người duyệt" | Content automation → EP07 tổng hợp toàn bộ. |
+| EP07 | 🟡 Đang viết kịch bản | Tổng hợp 9 tác vụ đang làm với Muse | Trading, học tập, TradingView, web, page, Android, PC, code, connectors — bào Token 24/7, link EP06 cho crypto | Muse = AI Agent có máy tính riêng, không chỉ tạo video. |
+| EP08 | Dự kiến | Meta Model API | Gọi Muse Spark bằng SDK/Postman, phân biệt API chính thức và workaround | Khép series bằng workflow có thể tái sử dụng trong sản phẩm. |
 
 ## Quy tắc continuity
 
-- EP01 gọi đúng EP02 ở outro; EP02 gọi EP03; EP03 gọi EP04.
+- EP01 gọi đúng EP02 ở outro; EP02 gọi EP03; EP03 gọi EP04; EP04 gọi EP05; EP05 gọi EP06; EP06 gọi EP07.
 - Không nhắc “series AI Miễn Phí” trong title card hoặc narration mới.
 - Một tập chỉ có một outcome trung tâm; tính năng phụ chỉ tồn tại để chứng minh outcome đó.
 - Prompt đặt inline ngay sau đoạn thoại mô tả hành động.

@@ -1,5 +1,8 @@
 # EP03 — Muse Tự Dựng Short Video Tin Tức Mỗi Ngày
 
+> **Trạng thái:** ✅ Đã đăng YouTube — 2026-11-11
+> **YouTube:** https://www.youtube.com/watch?v=Kg7gDhj0RRc
+
 ---
 
 ## PART 1 — SCRIPT
