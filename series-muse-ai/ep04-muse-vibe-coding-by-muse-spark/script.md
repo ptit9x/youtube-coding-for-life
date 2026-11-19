@@ -16,15 +16,14 @@ Hôm nay mình build Ledgerline ERP — một operations console cho công ty ph
 > **Conversation:** Mới trong ChatGPT web. Tên conversation sẽ thành "Prompt xây dựng ERP".
 > **Prompt:**
 > ```text
-> Tôi muốn làm một hệ thống ERP hoàn chỉnh cho doanh nghiệp vừa, sử dụng React 19 + Vite + TypeScript, shadcn/ui, Zustand, TanStack Query, TanStack Table, React Router, Recharts, Lucide React. Có login RBAC, dashboard KPI, các module HR, CRM, Sales, Inventory, Purchasing, Finance, Projects, Reports, Administration. Hãy cho tôi tech stack đầy đủ, kiến trúc Modular Architecture, và Master Prompt bằng tiếng Anh để paste vào AI coding agent.
+> Tôi muốn làm một ERP bằng ReactJS + Vite, hãy cho tôi một prompt đầy đủ
 > ```
-> **Tiếp theo, host gõ thêm:**
-> ```text
-> Prompt khá đầy đủ, cho tôi 1 prompt rút ngắn lại là chỉ làm UI trước, backend sẽ làm sau, tuy nhiên vẫn đủ chất lượng. Chia thành các bước triển khai.
-> ```
-> **Kết quả mong đợi:** ChatGPT trả về tech stack bảng rõ ràng (shadcn/ui, Zustand, TanStack, Recharts...), mười module ERP, Master Prompt bằng English, và chia ba bước: Foundation & Layout → Authentication & Dashboard → Complete Business Module — mỗi bước có nút "Copy prompt".
+> **Kết quả mong đợi:** ChatGPT trả về tech stack bảng rõ ràng (React 19 + Vite + TypeScript, shadcn/ui, Zustand, TanStack, Recharts...), mười module ERP, Master Prompt bằng English (project name "Nexus ERP"), và chia ba bước — mỗi bước có nút "Copy prompt":
+> - Bước 1 — Foundation & Layout (Phase 1+2)
+> - Bước 2 — Authentication & Dashboard (Phase 3+4)
+> - Bước 3 — Complete Business Module (Phase 5+6)
 
-ChatGPT trả về prompt dài, có cấu trúc. Mười module. Tech stack cụ thể đến từng library. Và quan trọng nhất — chia ra ba bước, mỗi bước có nút copy riêng. Thay vì bắt AI làm hết một lần rồi nhận ra source code chỉ có giao diện mà chưa có nghiệp vụ.
+ChatGPT trả về prompt dài, có cấu trúc. Mười module. Tech stack cụ thể đến từng library. Và quan trọng nhất — chia ra ba bước, mỗi bước có nút copy riêng. Video này mình chỉ dùng hai bước đầu: Foundation rồi Authentication. Bước ba — business module đầy đủ — để dành cho tập sau.
 
 Đây gọi là meta-prompting. Dùng một AI soạn yêu cầu chi tiết, AI khác thực hiện.
 
@@ -258,13 +257,14 @@ npx claude-code-templates@latest --skill web-development/shadcn
 ⏩ 0:00 — ChatGPT soạn Master Prompt ERP (meta-prompting)
 ⏩ 1:30 — Cài SKILL bằng Claude Code Templates CLI
 ⏩ 2:50 — Prompt Muse desktop app: Phase 1+2
-⏩ 4:00 — Giới thiệu muse2api (GitHub)
-⏩ 4:30 — Config muse2api: Chrome extension, cookie import
-⏩ 5:30 — Review code Phase 1+2: Ledgerline ERP chạy trên browser
-⏩ 7:10 — Tạo API key, config Zoo Code extension
-⏩ 8:50 — Fix mock driver → browser, Zoo Code tạo CLAUDE.md
-⏩ 10:50 — Demo thành phẩm: Login RBAC, Dashboard KPI, code review
-⏩ 12:30 — Kết luận: SKILL + ChatGPT + Muse + muse2api
+⏩ 4:00 — Muse Spark vs Muse Code — sự khác biệt
+⏩ 4:15 — Giới thiệu muse2api (GitHub)
+⏩ 4:45 — Config muse2api: Chrome extension, cookie import
+⏩ 5:45 — Review code Phase 1+2: Ledgerline ERP chạy trên browser
+⏩ 7:25 — Tạo API key, config Zoo Code extension
+⏩ 9:05 — Fix mock driver → browser, Zoo Code tạo CLAUDE.md
+⏩ 11:05 — Demo thành phẩm: Login RBAC, Dashboard KPI, code review
+⏩ 12:45 — Kết luận: SKILL + ChatGPT + Muse + muse2api
 
 #MuseAI #VibeCoding #React #CodingAgent #SKILL #aitmpl #ChatGPT #MetaPrompting #Anthropic #shadcn #ZooCode #muse2api #ERPDashboard #LedgerlineERP #RBAC
 
