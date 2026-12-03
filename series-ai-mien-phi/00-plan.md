@@ -24,7 +24,7 @@ Series này chỉ tập trung vào **đăng ký, quyền truy cập, quota và c
 | EP01 | Đã phát hành 08/10/2026 | Muse AI bằng UrbanVPN | Hiểu Muse, đăng ký bằng tài khoản thật và nhập referral trong thời hạn | Khi VPN bị chặn, cần một đường đăng ký khác. |
 | EP02 | Đã phát hành 09/10/2026 | Muse AI bằng cloud browser | Hiểu vì sao VPN thất bại, đăng ký qua Lexmount và nhận biết rủi ro cloud browser | Sau Muse, chuyển sang AI phổ biến khác: Google AI Plus. |
 | EP03 | Đã phát hành 10/11/2026 | Google AI Plus miễn phí 12 tháng | Đăng ký Google AI Plus free 12 tháng qua Internshala hoặc Google Student plan | Sau Google, tiếp tục với công cụ phổ biến nhất: ChatGPT free. |
-| EP04 | Có script | ChatGPT Plus miễn phí 1 tháng | Đăng ký tài khoản mới, bấm Get Offer, thanh toán 0đ, xoá subscription ngay | Kết series onboarding; workflow Muse tiếp tục trong series riêng. |
+| EP04 | Đã phát hành 13/11/2026 | ChatGPT Plus miễn phí 1 tháng | Đăng ký tài khoản mới, bấm Get Offer, thanh toán 0đ, xoá subscription ngay | Kết series onboarding; workflow Muse tiếp tục trong series riêng. |
 
 ## Chi tiết từng tập
 
@@ -56,7 +56,8 @@ Series này chỉ tập trung vào **đăng ký, quyền truy cập, quota và c
 ### EP04 — ChatGPT Plus Miễn Phí 1 Tháng
 
 - **Folder:** `ep04-dang-ky-chatgpt-mien-phi/`
-- **Thời lượng mục tiêu:** khoảng 3 phút 30 giây đến 4 phút.
+- **YouTube:** https://www.youtube.com/watch?v=FstZqD0lcOc
+- **Bản phát hành:** 2:19, ngày 13/11/2026.
 - **Outcome:** Đăng ký tài khoản ChatGPT mới, bấm Get Offer để nhận Plus miễn phí 1 tháng, thanh toán 0đ, xoá subscription ngay để không bị trừ tiền, và xác thực OTP qua WhatsApp.
 - **Kết series:** Dẫn người xem sang series chuyên sâu phù hợp, không mở rộng `series-ai-mien-phi` bằng các tập sử dụng Muse.
 

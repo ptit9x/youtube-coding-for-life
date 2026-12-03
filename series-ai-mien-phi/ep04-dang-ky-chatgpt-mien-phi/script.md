@@ -1,5 +1,9 @@
 # EP04 — ChatGPT Plus Miễn Phí 1 Tháng: Cách Lấy Đúng Luồng, Không Mất Tiền
 
+> **Trạng thái:** ✅ Đã đăng YouTube — 2026-11-13
+> **YouTube:** https://www.youtube.com/watch?v=FstZqD0lcOc
+> **Thời lượng:** 2:19 (139s)
+
 ---
 
 ## PART 1 — SCRIPT

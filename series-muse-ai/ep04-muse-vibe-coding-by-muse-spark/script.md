@@ -1,14 +1,18 @@
-# EP04 — Vibe Coding Với Muse: SKILL Trước, Prompt Sau
+# EP04 — Vibe Coding Với Muse Spark: Thử Code ERP Dashboard
+
+> **Trạng thái:** ✅ Đã đăng
+> **URL:** https://www.youtube.com/watch?v=Gku_JItpozQ
+> **Kênh:** [@laptrinhlacuocsong](https://youtube.com/@laptrinhlacuocsong)
 
 ---
 
 ## PART 1 — SCRIPT
 
-Bạn mở ChatGPT, gõ "tôi muốn làm một ERP dashboard" — và AI trả lại cả kiến trúc lẫn tech stack. Nhưng paste đống đó vào coding agent rồi bấm enter thì chuyện gì xảy ra? Code chạy được, UI trông đúng mẫu SaaS card grid mà mọi tutorial trên YouTube đều có. Không sai. Nhưng cũng không có gì đặc biệt.
+Chào mọi người, hôm nay mình sẽ thử code một ERP dashboard bằng Muse — xem chất lượng code của nó ra sao.
 
-Vấn đề không phải AI viết code dở. Vấn đề là AI không biết bạn muốn gì — ngoài mấy dòng prompt.
+Trước khi làm điều này, mình sẽ nhờ Chát-gi-pi-ti để định nghĩa các prompt sẽ dùng trong Muse. Bạn nên làm điều này nhé, vì Chát-gi-pi-ti hay Cờ-lốt lên plan rất tốt.
 
-Hôm nay mình build Ledgerline ERP — một operations console cho công ty phân phối tầm trung. Từ đầu đến cuối, bốn phase. Nhưng trước khi gõ một dòng prompt nào cho coding agent, mình chuẩn bị hai thứ: SKILL và Master Prompt.
+Giờ mình prompt như sau.
 
 ### 🎬 PROMPT 0 — Dùng ChatGPT soạn Master Prompt ERP (ChatGPT)
 
@@ -23,11 +27,15 @@ Hôm nay mình build Ledgerline ERP — một operations console cho công ty ph
 > - Bước 2 — Authentication & Dashboard (Phase 3+4)
 > - Bước 3 — Complete Business Module (Phase 5+6)
 
-ChatGPT trả về prompt dài, có cấu trúc. Mười module. Tech stack cụ thể đến từng library. Và quan trọng nhất — chia ra ba bước, mỗi bước có nút copy riêng. Video này mình chỉ dùng hai bước đầu: Foundation rồi Authentication. Bước ba — business module đầy đủ — để dành cho tập sau.
+Chát-gi-pi-ti trả về một prompt rất dài với nhiều module. Bạn có thể thấy nó còn chia thành nhiều prompt nhỏ theo từng bước. Video này mình sẽ thử prompt hai bước đầu của nó để làm UI trước nhé.
 
 Đây gọi là meta-prompting. Dùng một AI soạn yêu cầu chi tiết, AI khác thực hiện.
 
 Bước hai: cài SKILL. SKILL là file markdown chứa quy tắc, pattern, giới hạn — AI đọc trước khi viết code. Thay vì AI tự quyết kiến trúc, SKILL nói cho nó biết: dùng component nào, không dùng gì.
+
+Mình tìm được một vài SKILL phổ biến tại trang aitmpl.com. Trên đó có chín trăm ba mươi hai SKILL miễn phí. Tìm "tailw" ra Tailwind Patterns, Senior Frontend — đủ cả. Link trong phần mô tả video.
+
+Giờ mình sẽ cài lần lượt bằng câu lệnh nhé.
 
 ### 🎬 PROMPT 1 — Cài SKILL bằng Claude Code Templates CLI (Terminal)
 
@@ -40,13 +48,13 @@ Bước hai: cài SKILL. SKILL là file markdown chứa quy tắc, pattern, gi�
 > ```
 > **Kết quả mong đợi:** `.claude/skills/frontend-design/` (2 files) và `.claude/skills/ui-ux-pro-max/` (27 files) — cài từ aitmpl.com (Claude Code Templates v1.33.1).
 
-`frontend-design` là SKILL từ Anthropic — dạy AI tránh năm dấu hiệu "AI slop": cream background với serif, dark mode với acid green, SaaS card grid, ALL-CAPS eyebrow label, mũi tên kèm link.
+`frontend-design` là SKILL từ Anthropic — dạy AI tránh năm dấu hiệu "AI slop". `ui-ux-pro-max` chứa năm mươi style, hai mươi mốt palette, pre-delivery checklist. Hai mươi bảy file.
 
-`ui-ux-pro-max` chứa năm mươi style, hai mươi mốt palette, pre-delivery checklist bắt AI tự kiểm hover state và contrast trước khi giao code. Hai mươi bảy file.
+Giờ mình có hai thứ: Master Prompt từ Chát-gi-pi-ti và SKILL rules trong project. Ghép lại rồi đưa cho Muse.
 
-Trên aitmpl.com có chín trăm ba mươi hai SKILL miễn phí. Tìm "tailw" ra Tailwind Patterns, Senior Frontend — đủ cả. Link trong phần mô tả video.
+Trước tiên mình cài đặt Muse Desktop nhé. Bạn tải về từ trang chính thức, cài như app bình thường. Muse đã kết nối Mac qua Computer Use, nên nó có thể ghi file trực tiếp vào thư mục trên máy bạn.
 
-Giờ mình có hai thứ: Master Prompt từ ChatGPT và SKILL rules trong project. Ghép lại rồi đưa cho Muse.
+Giờ mình paste prompt từ Chát-gi-pi-ti vào Muse.
 
 ### 🎬 PROMPT 2 — Paste prompt vào Muse desktop app (Muse)
 
@@ -64,17 +72,17 @@ Giờ mình có hai thứ: Master Prompt từ ChatGPT và SKILL rules trong proj
 > ```
 > **Kết quả mong đợi:** Muse bắt đầu Listing files → Checking environment → Building foundation. Ghi trực tiếp ba mươi sáu file vào thư mục trên Mac.
 
-Trong lúc Muse xử lý, mình giải thích. Muse có thể ghi file trực tiếp vào thư mục trên máy bạn qua Computer Use. Nhưng Muse không chạy terminal — nghĩa là `npm install` hay `npm run build` bạn phải tự chạy.
+Trong lúc Muse xử lý, mình giải thích. Cái mình đang dùng là Muse Spark — một thằng cùi bắp của Muse thôi. Nó có giao diện đồ họa, chat trực tiếp, ghi file qua Computer Use. Nhưng không đọc được file có sẵn, không chạy terminal, không có git diff. Muse Code thì ngược lại — CLI thuần chạy trong terminal, đọc sửa file trực tiếp, chạy en-pi-em, chạy test, có git. Nhưng không có GUI. Hai sản phẩm khác nhau, bổ sung cho nhau. Video này mình dùng Spark.
 
-Và đây là điểm quan trọng. Cái mình đang dùng là Muse Spark — phiên bản desktop, có giao diện đồ họa, chat trực tiếp. Nó ghi file qua Computer Use nhưng không đọc được file có sẵn, không chạy terminal, không có git diff. Muse Code thì ngược lại — CLI thuần chạy trong terminal, đọc sửa file trực tiếp, chạy npm, chạy test, có git. Nhưng không có GUI, không preview UI. Hai sản phẩm khác nhau, bổ sung cho nhau. Video này dùng Spark cho Phase 1 và 2, rồi kết hợp muse2api để có terminal trong VS Code.
+Mình mở Settings xem quota. Free plan đã dùng chín mươi ba phần trăm, hai mươi bảy tỷ additional token còn lại. Token không phải vô hạn.
 
-Mình mở Settings xem quota. Free plan đã dùng chín mươi ba phần trăm, hai mươi bảy tỷ additional token còn lại, reset ngày mười chín tháng mười một. Token không phải vô hạn.
+Muse xong. Mình chạy `npm install`, `npm run dev`. Browser mở `localhost:5173`. Ledgerline ERP hiện ra — sidebar, header, theme switcher, Settings page. DevTools sạch.
 
-Muse xong Phase 1 và 2. Mình chạy `npm install`, `npm run dev`. Browser mở `localhost:5173`. Ledgerline ERP hiện ra — sidebar, header, theme switcher Light Dark System, Settings page. DevTools sạch. Muse báo: build sạch, audit ba trăm bảy mươi lăm pixel và một ngàn hai trăm tám mươi pixel không lỗi, ba mươi sáu file đã vào.
+Review code một chút, thấy khá ổn nhé. Mặc dù mình không yêu cầu làm feature-based nhưng nó cũng đã biết cách chia folder, phân bổ common components và chia các pages riêng biệt. Code TypeScript chuẩn, state management rõ ràng.
 
-Nhưng giờ mình muốn thêm Phase 3 và 4 — authentication, RBAC, executive dashboard. Và muốn dùng coding agent trong VS Code để có terminal, có git diff, có file system.
+Tuy nhiên bạn có thể thấy một nhược điểm — Muse App không cho chọn thư mục output. Và cái UI desktop này có thể bạn chưa quen. Vì thế mình có cài thêm một repository tên `muse2api` để biến muse.ai thành OpenAI-compatible API — nghĩa là bất kỳ tool nào hỗ trợ OpenAI API đều kết nối được với Muse.
 
-Đây là lúc cần `muse2api`.
+Bạn tải về và cài đặt theo hướng dẫn trong repo nhé. Link mình để trong mô tả video.
 
 ### 🎬 PROMPT 3 — Setup muse2api (Browser + Terminal)
 
@@ -88,7 +96,7 @@ Nhưng giờ mình muốn thêm Phase 3 và 4 — authentication, RBAC, executiv
 
 `muse2api` nhận request theo chuẩn OpenAI, chuyển sang Muse backend. Bất kỳ tool nào hỗ trợ OpenAI API — Zoo Code, LobeChat, Cherry Studio — đều kết nối được.
 
-Tiếp, cài thêm SKILL shadcn trong terminal, rồi cấu hình Zoo Code extension trong VS Code.
+Sau đó mình mở VS Code lên, cài Zoo Code Extension. Zoo Code là một coding agent chạy trong VS Code, tương tự Cờ-lốt Code hay Cơ-xờ.
 
 ### 🎬 PROMPT 4 — Config Zoo Code + tạo API key (VS Code)
 
@@ -101,6 +109,8 @@ Tiếp, cài thêm SKILL shadcn trong terminal, rồi cấu hình Zoo Code exten
 > **Kết quả mong đợi:** Zoo Code gửi request qua muse2api, dashboard log hiện streaming muse-chat 200 OK, latency ba trăm ba mươi mili-giây.
 
 Dashboard muse2api hiện request từ VS Code Key — streaming muse-chat qua tài khoản muse-main, tất cả 200 OK. Kết nối hoạt động.
+
+Rồi mình thử prompt code như bình thường trong Zoo Code — giống như dùng bất kỳ coding agent nào khác.
 
 Nhưng có một vấn đề. Zoo Code gửi tool definitions cho muse2api, nhưng muse2api đang chạy driver `mock` — chỉ trả text giả, không hiểu function calling. Lỗi hiện: "The model provided text but did not call any of the required tools."
 
@@ -122,15 +132,13 @@ Muse lên plan: mock authentication bốn tài khoản — admin, manager, accou
 
 Muse thực hiện. Browser demo: Login page có branding Ledgerline xanh đậm, bốn tài khoản demo bấm một click. Đăng nhập admin, dashboard hiện: KPI cards, Revenue trend chart sáu mươi ba phẩy hai triệu đồng, biểu đồ đơn hàng bốn ngàn hai trăm ba mươi ba đơn, Cash flow, Stock alerts.
 
-Mở VS Code. File `CLAUDE.md` cập nhật tới Phase 4. Có file test `route-guards.test.tsx`. Code `login-page.tsx` — TypeScript chuẩn, state management rõ, JSDoc comment giải thích scope từng phase.
+Mở VS Code. File `CLAUDE.md` cập nhật tới Phase 4. Code `login-page.tsx` — TypeScript chuẩn, state management rõ, JSDoc comment giải thích scope từng phase.
 
-Không SKILL, AI sinh ra SaaS card grid giống mọi dashboard trên internet. Có SKILL, Ledgerline ERP có cá tính. Thêm Master Prompt từ ChatGPT chia bước, AI không làm ẩu. Thêm `CLAUDE.md`, AI biết boundary.
+Mặc dù khá là cùi bắp nhưng chúng ta có thể thấy Muse Spark cũng hỗ trợ coding được. Nếu bạn có app nhỏ muốn làm và cần tìm một giải pháp tiết kiệm, free, thì Muse cũng là một lựa chọn tốt.
 
-Vibe coding không phải ngừng suy nghĩ. Nó chỉ chuyển phần gõ cho AI. Nhưng AI gõ đúng hướng hay không, phụ thuộc vào context bạn cho nó trước khi bấm enter.
+Workflow tóm lại: dùng Chát-gi-pi-ti soạn Master Prompt, cài SKILL vào project, paste cho Muse build, rồi kết hợp muse2api với Zoo Code nếu muốn dùng trong VS Code. Không phức tạp, nhưng mỗi bước đều giúp code AI viết ra tốt hơn.
 
-Chín trăm ba mươi hai SKILL trên aitmpl.com. Link trong mô tả. Năm phút tìm SKILL tiết kiệm ba mươi phút sửa code AI viết sai pattern.
-
-Comment SKILL nào bạn đang dùng.
+Comment cho mình biết bạn thử Muse chưa nhé.
 
 Tập sau, mình cài đặt Muse vận hành Colab CLI — GPU T4 free, Whisper phụ đề, giọng đọc tiếng Việt, tự dựng Short. Mình là Richard. Lập trình là cuộc sống.
 
@@ -183,18 +191,18 @@ Tập sau, mình cài đặt Muse vận hành Colab CLI — GPU T4 free, Whisper
 
 ## PART 4 — TITLES (10)
 
-1. Tìm SKILL trước, prompt sau — vibe coding không còn hên xui | Lập trình là cuộc sống
-2. Tôi để AI viết app — nhưng cho nó đọc SKILL trước | Lập trình là cuộc sống
+1. Thử code ERP dashboard bằng Muse Spark — kết quả bất ngờ | Lập trình là cuộc sống
+2. Muse Spark cùi bắp nhưng code FREE — liệu có dùng được? | Lập trình là cuộc sống
 3. AI viết UI giống AI vì thiếu một thứ | Lập trình là cuộc sống
-4. Một bước mà 90% video vibe coding bỏ qua | Lập trình là cuộc sống
+4. Tôi để AI FREE viết cả ERP — và đây là kết quả | Lập trình là cuộc sống
 5. SKILL là gì và tại sao coding agent cần nó? | Lập trình là cuộc sống
-6. Anthropic dạy AI cách KHÔNG sinh UI generic | Lập trình là cuộc sống
-7. 932 SKILL miễn phí thay đổi cách AI viết code cho tôi | Lập trình là cuộc sống
-8. Vercel, Anthropic và shadcn đều viết SKILL cho AI — bạn đã dùng chưa? | Lập trình là cuộc sống
-9. Context quyết định chất lượng code AI viết | Lập trình là cuộc sống
-10. Năm phút trên GitHub tiết kiệm ba mươi phút sửa code AI | Lập trình là cuộc sống
+6. Meta-prompting: dùng ChatGPT soạn prompt cho Muse code | Lập trình là cuộc sống
+7. Muse Spark + muse2api + VS Code = coding agent miễn phí | Lập trình là cuộc sống
+8. Code ERP bằng AI free — chất lượng có tệ như bạn nghĩ? | Lập trình là cuộc sống
+9. Vibe coding bằng Muse: từ prompt đến dashboard chạy được | Lập trình là cuộc sống
+10. AI free cũng code được ERP — nếu bạn biết cách prompt | Lập trình là cuộc sống
 
-**Khuyên dùng:** Title 3 hoặc 7.
+**Khuyên dùng:** Title 2 hoặc 8.
 
 ---
 

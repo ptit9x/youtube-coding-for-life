@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Scene 005 — SKILL là gì?</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #0a0a1a;
+  }
+  body {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .canvas {
+    width: 1920px; height: 1080px;
+    min-width: 100vw; min-height: 100vh;
+    background: #0a0a1a;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    transform-origin: center center;
+    position: relative;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 50% 50%, rgba(0, 255, 65, 0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 400px at 25% 60%, rgba(0, 212, 255, 0.03) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 400px at 75% 60%, rgba(189, 147, 249, 0.03) 0%, transparent 70%);
+  }
+  .watermark {
+    position: absolute;
+    top: 24px; left: 0; right: 0;
+    text-align: center;
+    font-size: 14px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.12);
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    z-index: 100; pointer-events: none;
+  }
+
+  /* Scan line overlay */
+  .canvas::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* ── Title ── */
+  .title {
+    text-transform: uppercase;
+    font-size: 32px;
+    letter-spacing: 6px;
+    color: #8888aa;
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease-out 0.5s forwards;
+  }
+  .title .hl-green { color: #00FF41; text-shadow: 0 0 18px rgba(0, 255, 65, 0.5); }
+
+  /* ── Main flow container ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: relative;
+  }
+
+  /* ── SKILL Card (left) ── */
+  .skill-card {
+    width: 480px;
+    border-radius: 20px;
+    padding: 32px 28px;
+    background: rgba(0, 255, 65, 0.04);
+    border: 1.5px solid rgba(0, 255, 65, 0.25);
+    box-shadow: 0 0 50px rgba(0, 255, 65, 0.08), inset 0 0 60px rgba(0, 255, 65, 0.02);
+    opacity: 0;
+    transform: translateX(-40px);
+    animation: slideInLeft 1.0s ease-out 1.5s forwards;
+    position: relative;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 30px; height: 30px;
+    border-top: 2px solid rgba(0, 255, 65, 0.5);
+    border-left: 2px solid rgba(0, 255, 65, 0.5);
+    border-radius: 20px 0 0 0;
+  }
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 30px; height: 30px;
+    border-bottom: 2px solid rgba(0, 255, 65, 0.5);
+    border-right: 2px solid rgba(0, 255, 65, 0.5);
+    border-radius: 0 0 20px 0;
+  }
+  .skill-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .skill-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(0, 255, 65, 0.12);
+    border: 1px solid rgba(0, 255, 65, 0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .skill-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #00FF41;
+    letter-spacing: 1px;
+  }
+  .skill-ext {
+    font-size: 14px;
+    color: #8888aa;
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  /* Fake markdown lines */
+  .md-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .md-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #ccccdd;
+    opacity: 0;
+  }
+  .md-line:nth-child(1) { animation: fadeIn 0.4s ease 2.8s forwards; }
+  .md-line:nth-child(2) { animation: fadeIn 0.4s ease 3.3s forwards; }
+  .md-line:nth-child(3) { animation: fadeIn 0.4s ease 3.8s forwards; }
+  .md-line:nth-child(4) { animation: fadeIn 0.4s ease 4.3s forwards; }
+
+  .md-line .bullet {
+    color: #00FF41;
+    font-weight: 700;
+    font-size: 16px;
+    min-width: 16px;
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+  }
+  .md-line .hl-rule {
+    color: #00FF41;
+    font-weight: 600;
+  }
+  .md-line .hl-no {
+    color: #FF6666;
+    font-weight: 600;
+  }
+  .md-line .hl-yes {
+    color: #00D4FF;
+    font-weight: 600;
+  }
+
+  /* ── Arrow ── */
+  .arrow-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 180px;
+    opacity: 0;
+    animation: fadeIn 0.6s ease 5.0s forwards;
+  }
+  .arrow-label {
+    font-size: 13px;
+    color: #8888aa;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .arrow-line {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .arrow-shaft {
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(0, 255, 65, 0.6), rgba(0, 212, 255, 0.6));
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+    position: relative;
+    overflow: visible;
+  }
+  /* Animated glow pulse along the arrow */
+  .arrow-shaft::after {
+    content: '';
+    position: absolute;
+    top: -4px; left: -20px;
+    width: 30px; height: 11px;
+    background: radial-gradient(ellipse, rgba(0, 255, 65, 0.6) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: arrowPulse 1.5s ease-in-out 5.5s infinite;
+  }
+  .arrow-head {
+    width: 0; height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 16px solid rgba(0, 212, 255, 0.6);
+    filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.4));
+  }
+
+  /* ── AI Brain (right) ── */
+  .ai-card {
+    width: 480px;
+    border-radius: 20px;
+    padding: 32px 28px;
+    background: rgba(0, 212, 255, 0.04);
+    border: 1.5px solid rgba(0, 212, 255, 0.25);
+    box-shadow: 0 0 50px rgba(0, 212, 255, 0.08), inset 0 0 60px rgba(0, 212, 255, 0.02);
+    opacity: 0;
+    transform: translateX(40px);
+    animation: slideInRight 1.0s ease-out 1.8s forwards;
+    position: relative;
+  }
+  .ai-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 30px; height: 30px;
+    border-top: 2px solid rgba(0, 212, 255, 0.5);
+    border-left: 2px solid rgba(0, 212, 255, 0.5);
+    border-radius: 20px 0 0 0;
+  }
+  .ai-card::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 30px; height: 30px;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.5);
+    border-right: 2px solid rgba(0, 212, 255, 0.5);
+    border-radius: 0 0 20px 0;
+  }
+  .ai-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .ai-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: rgba(0, 212, 255, 0.12);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .ai-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #00D4FF;
+    letter-spacing: 1px;
+  }
+
+  /* AI behavior items */
+  .ai-behaviors {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .ai-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #ccccdd;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    opacity: 0;
+  }
+  .ai-item:nth-child(1) { animation: fadeIn 0.4s ease 6.0s forwards; }
+  .ai-item:nth-child(2) { animation: fadeIn 0.4s ease 6.6s forwards; }
+  .ai-item:nth-child(3) { animation: fadeIn 0.4s ease 7.2s forwards; }
+
+  .ai-item .check {
+    font-size: 18px; font-weight: 700; min-width: 24px; text-align: center;
+    color: #00D4FF;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  }
+  .ai-item .tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    background: rgba(0, 212, 255, 0.1);
+    color: #00D4FF;
+    border: 1px solid rgba(0, 212, 255, 0.25);
+  }
+
+  /* ── Without SKILL (crossed out / dim) ── */
+  .without-label {
+    position: absolute;
+    bottom: 80px;
+    left: 0; right: 0;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 8.2s forwards;
+    transform: translateY(30px);
+  }
+  .without-text {
+    display: inline-block;
+    font-size: 18px;
+    color: #666688;
+    padding: 12px 36px;
+    background: rgba(255, 68, 68, 0.03);
+    border: 1px solid rgba(255, 68, 68, 0.12);
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+  .without-text .strike {
+    text-decoration: line-through;
+    color: #FF6666;
+    text-decoration-color: rgba(255, 68, 68, 0.5);
+  }
+  .without-text .hl-green {
+    color: #00FF41;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+    font-weight: 600;
+  }
+
+  /* ── Keyframes ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes slideInLeft {
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideInRight {
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes arrowPulse {
+    0% { left: -20px; opacity: 0; }
+    20% { opacity: 1; }
+    100% { left: 100px; opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="watermark">Lập trình là cuộc sống</div>
+
+  <div class="title">
+    <span class="hl-green">SKILL</span> — Quy tắc cho AI
+  </div>
+
+  <div class="flow">
+    <!-- SKILL file -->
+    <div class="skill-card">
+      <div class="skill-header">
+        <div class="skill-icon">📄</div>
+        <div class="skill-name">SKILL.md<span class="skill-ext">— markdown rules</span></div>
+      </div>
+      <div class="md-lines">
+        <div class="md-line">
+          <span class="bullet">▸</span>
+          <span>Dùng <span class="hl-yes">shadcn/ui</span> cho mọi component</span>
+        </div>
+        <div class="md-line">
+          <span class="bullet">▸</span>
+          <span><span class="hl-no">Không</span> dùng CSS inline</span>
+        </div>
+        <div class="md-line">
+          <span class="bullet">▸</span>
+          <span>Layout: <span class="hl-yes">Tailwind</span> grid system</span>
+        </div>
+        <div class="md-line">
+          <span class="bullet">▸</span>
+          <span>Theme: <span class="hl-rule">dark-mode first</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow -->
+    <div class="arrow-container">
+      <div class="arrow-label">AI đọc trước</div>
+      <div class="arrow-line">
+        <div class="arrow-shaft"></div>
+        <div class="arrow-head"></div>
+      </div>
+    </div>
+
+    <!-- AI Coding Agent -->
+    <div class="ai-card">
+      <div class="ai-header">
+        <div class="ai-icon">🤖</div>
+        <div class="ai-name">AI Coding Agent</div>
+      </div>
+      <div class="ai-behaviors">
+        <div class="ai-item">
+          <span class="check">✓</span>
+          <span>Viết code theo đúng pattern đã định</span>
+          <span class="tag">tuân thủ</span>
+        </div>
+        <div class="ai-item">
+          <span class="check">✓</span>
+          <span>Dùng component được chỉ định</span>
+          <span class="tag">nhất quán</span>
+        </div>
+        <div class="ai-item">
+          <span class="check">✓</span>
+          <span>Không tự ý chọn kiến trúc khác</span>
+          <span class="tag">kiểm soát</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom contrast -->
+  <div class="without-label">
+    <div class="without-text">
+      Không có SKILL → <span class="strike">AI tự quyết kiến trúc, component, style</span>
+      &nbsp;→&nbsp; Có <span class="hl-green">SKILL</span> → AI code đúng chuẩn bạn muốn
+    </div>
+  </div>
+</div>
+
+<script>
+function scale() {
+  const c = document.querySelector('.canvas');
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  c.style.transform = 'scale(' + s + ')';
+}
+window.addEventListener('resize', scale);
+scale();
+</script>
+</body>
+</html>
