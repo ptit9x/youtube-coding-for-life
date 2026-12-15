@@ -2,6 +2,7 @@
 
 > **Trạng thái:** ✅ Đã đăng YouTube — 2026-11-27
 > **YouTube:** https://www.youtube.com/watch?v=luXFhKbAkIc
+> **Short liên quan:** https://www.youtube.com/shorts/k-VwfAAIWlA (48 giây — 2026-12-04)
 > **Playlist:** [Xóa Code Thừa — Viết Ít, Làm Nhiều](https://www.youtube.com/playlist?list=PLKTnfAn_Wq6w)
 > **Thời lượng:** 5:43 (343s)
 > **Sản xuất:** Video này được làm 100% bởi Bee (Muse)

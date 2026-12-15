@@ -1,4 +1,4 @@
-# EP07 — Đừng Chỉ Dùng Muse Để Tạo Video: 9 Tác Vụ Bào Token 24/7
+# EP09 — Đừng Chỉ Dùng Muse Để Tạo Video: 9 Tác Vụ Bào Token 24/7
 
 > **Trạng thái:** 🟡 Đang viết kịch bản
 > **Chủ đề:** Tổng hợp những gì đang làm với Muse App — 9 use case thực tế
@@ -56,7 +56,7 @@ Nó tự code và tự thao tác trên máy của nó. Kết nối GitHub, Verce
 
 Muse kết nối được với Gmail, Instagram, Facebook, Zoom, Canva, Quảng cáo Facebook, Drive, Google Sheet. Nó tự động làm hết. Không cần cài thêm gì. Chỉ cần cấp quyền là nó chạy.
 
-> 💡 **Bonus:** Ngoài chín tác vụ trên, em còn cho Muse viết bài tự động đăng Binance Square và trade on-chain bằng Agentic Wallet. Chi tiết xem ở tập trước — EP06.
+> 💡 **Bonus:** Ngoài chín tác vụ trên, em còn cho Muse viết bài tự động đăng Binance Square và trade on-chain bằng Agentic Wallet. Chi tiết xem ở tập trước — EP08.
 
 ### KẾT LUẬN
 
@@ -72,7 +72,7 @@ Từ ngày có Muse là em bỏ luôn ChatGPT và Codex vì Muse nó đa nhiệm
 
 Nhiều bác chỉ thấy Muse không tạo được video là bỏ. Nhưng thực tế Muse không chỉ dùng để tạo video. Nó là một AI Agent. Trợ lý AI. Nó có máy tính riêng. Nó sinh ra để phục vụ chúng ta mọi tác vụ mà con người có thể thao tác bằng tay trên máy tính cá nhân.
 
-Nếu bạn thấy hữu ích thì đừng quên ấn theo dõi kênh. Ngoài chín tác vụ này, em còn cho Muse viết bài tự động đăng Binance Square và trade on-chain bằng Agentic Wallet. Xem chi tiết ở tập trước nhé, EP06, link ở phần mô tả. Mình là Richard. Lập trình là cuộc sống.
+Nếu bạn thấy hữu ích thì đừng quên ấn theo dõi kênh. Ngoài chín tác vụ này, em còn cho Muse viết bài tự động đăng Binance Square và trade on-chain bằng Agentic Wallet. Xem chi tiết ở tập trước nhé, EP08, link ở phần mô tả. Mình là Richard. Lập trình là cuộc sống.
 
 ---
 
@@ -199,7 +199,7 @@ Muse có máy tính riêng: Linux, CPU 4 nhân, RAM 8GB, 150GB lưu trữ. Nó k
 ⏩ 6:05 — So sánh Muse vs ChatGPT vs Codex
 ⏩ 6:45 — 3 tài khoản = 3 siêu máy tính
 
-🎥 Xem thêm EP06 — Muse đăng bài Binance Square + trade Agentic Wallet: [link khi đăng]
+🎥 Xem thêm EP08 — Muse đăng bài Binance Square + trade Agentic Wallet: [link khi đăng]
 
 ━━━━━━━━━━━━━━━━━━━━━━
 🎁 NHẬN 1 TỶ TOKEN MUSE MIỄN PHÍ

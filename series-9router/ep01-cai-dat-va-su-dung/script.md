@@ -1,5 +1,12 @@
 # EP01 — Cài Đặt 9Router Trên Mac & Cách Dùng Cơ Bản
 
+> **Trạng thái:** ✅ Đã đăng YouTube — 2026-12-05
+> **YouTube:** https://www.youtube.com/watch?v=yPxLX17fzfA
+> **Playlist:** [AI Miễn Phí](https://www.youtube.com/playlist?list=PLKniGwl6vJ6I)
+> **Thời lượng bản đăng:** 6:58 (418s)
+> **Bản phát hành (transcript + chapters + mô tả YouTube):** [script-published.md](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-9router/ep01-cai-dat-va-su-dung/script-published.md)
+> **Thumbnail bản đăng:** [thumbnail-published.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-9router/ep01-cai-dat-va-su-dung/thumbnails/thumbnail-published.jpg)
+
 ---
 
 ## PART 1 — SCRIPT

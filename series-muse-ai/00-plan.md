@@ -22,15 +22,17 @@ Series hướng dẫn dùng Muse như một AI agent có kiểm soát. Mỗi t�
 | EP01 | ✅ Đã đăng 2026-11-01 | Quản lý Facebook Page và YouTube với Muse | Đọc số liệu, tạo draft, upload Short và comment; người giữ quyền publish | Muse làm được việc trên nhiều nền tảng. Nhưng có cần ngồi trước máy không? |
 | EP02 | ✅ Đã đăng 2026-11-09 | Điều khiển Muse từ điện thoại | Giao việc trên điện thoại, tiếp tục trên Mac/WhatsApp, theo dõi task chạy nền và kiểm chứng | Khi workflow không còn phụ thuộc thiết bị, Muse có thể đồng hành với một project code không? |
 | EP03 | ✅ Đã đăng 2026-11-11 | Muse tự dựng short video tin tức | Template + Remotion + TTS → short video tự động mỗi sáng | Muse có máy riêng render video. Tập sau tổng hợp toàn bộ use case. |
-| EP04 | ✅ Đã đăng | Vibe coding với Muse Spark | Build dashboard nhỏ theo workflow plan → review → implement → test | URL: https://www.youtube.com/watch?v=Gku_JItpozQ |
-| EP05 | 🟡 Đang quay | Muse vận hành Colab CLI: GPU T4 free + Whisper + VieNeu-TTS + tự dựng Short | Muse xin T4, chạy Whisper phụ đề, VieNeu-TTS giọng Việt, dựng Short tin tức và đăng YouTube + Facebook — host chỉ duyệt | Muse chạy pipeline video tự động → tập sau dùng Muse đăng bài Binance Square. |
-| EP06 | 🟡 Đang viết kịch bản | Muse tự đăng bài Binance Square mỗi ngày | Tìm tin, viết bài, tự vào Binance Square dán bài, tạo lịch hằng ngày — nguyên tắc "AI làm, người duyệt" | Content automation → EP07 tổng hợp toàn bộ. |
-| EP07 | 🟡 Đang viết kịch bản | Tổng hợp 9 tác vụ đang làm với Muse | Trading, học tập, TradingView, web, page, Android, PC, code, connectors — bào Token 24/7, link EP06 cho crypto | Muse = AI Agent có máy tính riêng, không chỉ tạo video. |
-| EP08 | Dự kiến | Meta Model API | Gọi Muse Spark bằng SDK/Postman, phân biệt API chính thức và workaround | Khép series bằng workflow có thể tái sử dụng trong sản phẩm. |
+| EP04 | ✅ Đã đăng 2026-11-23 | Vibe coding với Muse Spark | Build dashboard nhỏ theo workflow plan → review → implement → test | URL: https://www.youtube.com/watch?v=Gku_JItpozQ (6:22) |
+| EP05 | 🟡 Chuẩn bị quay | Muse Board: YouTube Channel Health Dashboard & chiến lược bật kiếm tiền | Dựng Board dark-mode 7 module theo workflow 6 bước, nạp CSV YouTube Studio thật (cấm bịa số), AI Channel Advisor chốt 3 việc ưu tiên + lịch giao ban tối Chủ nhật chạm mốc 1.000 subs & 4.000 giờ xem | Board vừa chỉ ra 4 video cần tối ưu metadata → tập sau dùng Muse Chrome Extension remote thẳng tab YouTube Studio sửa luôn. |
+| EP06 | 🟡 Chuẩn bị quay | Hướng dẫn dùng Muse Chrome Extension: Remote Current Tab | Cài đúng bản chính chủ `Muse from Meta`, nắm 3 quy tắc an toàn (`Esc` phanh khẩn cấp), demo thật remote Current Tab sửa video YouTube Studio, sửa Excel/Sheets và debug web app trên browser | Muse điều khiển mượt ngay trên trình duyệt cá nhân → tập sau cho Muse xin GPU T4 miễn phí trên Google Colab để tự dựng Short. |
+| EP07 | 🟡 Chưa quay | Muse vận hành Colab CLI: GPU T4 free + Whisper + VieNeu-TTS + tự dựng Short | Muse xin T4, chạy Whisper phụ đề, VieNeu-TTS giọng Việt, dựng Short tin tức và đăng YouTube + Facebook — host chỉ duyệt | Muse chạy pipeline video tự động → tập sau dùng Muse đăng bài Binance Square. |
+| EP08 | 🟡 Chưa quay | Muse tự đăng bài Binance Square mỗi ngày | Tìm tin, viết bài, tự vào Binance Square dán bài, tạo lịch hằng ngày — nguyên tắc "AI làm, người duyệt" | Content automation → EP09 tổng hợp toàn bộ. |
+| EP09 | 🟡 Chưa quay | Tổng hợp 9 tác vụ đang làm với Muse | Trading, học tập, TradingView, web, page, Android, PC, code, connectors — bào Token 24/7, link EP08 cho crypto | Muse = AI Agent có máy tính riêng, không chỉ tạo video → tập sau đi sâu gọi Meta Model API trực tiếp. |
+| EP10 | Dự kiến | Meta Model API | Gọi Muse Spark bằng SDK/Postman, phân biệt API chính thức và workaround | Khép series bằng workflow có thể tái sử dụng trong sản phẩm. |
 
 ## Quy tắc continuity
 
-- EP01 gọi đúng EP02 ở outro; EP02 gọi EP03; EP03 gọi EP04; EP04 gọi EP05; EP05 gọi EP06; EP06 gọi EP07.
+- EP01 gọi đúng EP02 ở outro; EP02 gọi EP03; EP03 gọi EP04; EP04 gọi EP05; EP05 gọi EP06; EP06 gọi EP07; EP07 gọi EP08; EP08 gọi EP09; EP09 gọi EP10.
 - Không nhắc “series AI Miễn Phí” trong title card hoặc narration mới.
 - Một tập chỉ có một outcome trung tâm; tính năng phụ chỉ tồn tại để chứng minh outcome đó.
 - Prompt đặt inline ngay sau đoạn thoại mô tả hành động.

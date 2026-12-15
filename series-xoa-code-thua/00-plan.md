@@ -15,6 +15,7 @@ Series hướng dẫn thay thế các đoạn code boilerplate dài dòng, dễ 
 | EP01 | ✅ Đã đăng | 2026-11-20 | Xóa 30 dòng `useEffect` gọi API bằng 4 dòng TanStack Query | 3:35 (215s) | https://www.youtube.com/watch?v=GZhTjNCGKTA |
 | EP02 | ✅ Đã đăng | 2026-11-25 | Xóa 50 dòng `if-else` validate bằng 6 dòng Zod | 4:01 (241s) | https://www.youtube.com/watch?v=LW3nVuTP_ys |
 | EP03 | ✅ Đã đăng | 2026-11-27 | Context thuần 27 dòng vs Zustand 20 dòng — khác biệt không nằm ở số dòng | 5:43 (343s) | https://www.youtube.com/watch?v=luXFhKbAkIc |
+| EP04 | ✅ Đã đăng | 2026-12-09 | Xóa 19 dòng tự viết hàm ngày tháng bằng 5 dòng date-fns — và những việc tay không làm nổi | 5:38 (338s) | https://www.youtube.com/watch?v=RBoA9nBZbf4 |
 
 ## Chi tiết từng tập
 
@@ -35,8 +36,15 @@ Series hướng dẫn thay thế các đoạn code boilerplate dài dòng, dễ 
 ### EP03 — Context Thuần 27 Dòng vs Zustand 20 Dòng — Khác Biệt Không Nằm Ở Số Dòng
 
 - **Folder:** `ep03-context-thuan-vs-zustand/`
+- **Short liên quan:** https://www.youtube.com/shorts/k-VwfAAIWlA (48 giây — 2026-12-04)
 - **Tài liệu chính thức:** https://zustand.docs.pmnd.rs/
 - **Nội dung chính:** So sánh giỏ hàng bằng Context thuần (27 dòng, tối ưu chống re-render thành 42 dòng) với Zustand (20 dòng, 28 dòng khi thêm `persist` + `devtools`), selector và bẫy trả về object mới (`useShallow`), `getState` ngoài component, và tiêu chí chọn giữa Context vs Zustand (còn server state nhường cho TanStack Query).
+
+### EP04 — Xóa 19 Dòng Tự Viết Hàm Ngày Tháng Bằng 5 Dòng date-fns — Và Những Việc Tay Không Làm Nổi
+
+- **Folder:** `ep04-date-fns-thay-ham-ngay-thang/`
+- **Tài liệu chính thức:** https://date-fns.org/ · https://day.js.org/
+- **Nội dung chính:** 3 hàm helper tự viết tay (19 dòng: `formatDate`, `addDays`, `diffDays`) và 3 cái bẫy (`padStart`/tháng 0–11, quên nhân bản `Date`, chia mili-giây lệch 1 ngày khi gặp DST), rút gọn còn 5 dòng với `date-fns` 4.4.0, in ngày tiếng Việt có sẵn `locale` + `formatDistance`, đếm ngày làm việc (`differenceInBusinessDays`, `isWeekend`) và liệt kê khoảng ngày (`startOfWeek`, `endOfMonth`, `eachDayOfInterval`, `parseISO`), lưu ý trung thực về múi giờ, so sánh `date-fns` vs `Day.js` (1.11.23) và quan hệ với `Temporal`.
 
 ## Chuẩn thư mục
 
@@ -51,7 +59,11 @@ series-xoa-code-thua/
 │   ├── script.md
 │   ├── assets/
 │   └── code/
-└── ep03-context-thuan-vs-zustand/
+├── ep03-context-thuan-vs-zustand/
+│   ├── script.md
+│   ├── assets/
+│   └── code/
+└── ep04-date-fns-thay-ham-ngay-thang/
     ├── script.md
     ├── assets/
     └── code/

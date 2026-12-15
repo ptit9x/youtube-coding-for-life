@@ -1,4 +1,4 @@
-# EP05 — Xin GPU T4 Miễn Phí Từ Google Và Để Muse Tự Chạy: Colab CLI + VieNeu-TTS + Whisper
+# EP07 — Xin GPU T4 Miễn Phí Từ Google Và Để Muse Tự Chạy: Colab CLI + VieNeu-TTS + Whisper
 
 > **Trạng thái:** 🟡 Đang quay
 > **Chủ đề:** Dùng Muse vận hành Google Colab CLI — xin GPU T4 free, chạy Whisper + VieNeu-TTS, tự sinh Short video và đăng lên YouTube/Facebook
@@ -119,7 +119,7 @@ Video Short một phút giới thiệu Colab CLI mình để link ở mô tả. 
 | 7 | 120s | **[BROWSER]** | `colab_005_short_video.mov` (186.8s) | "Muse chọn tin Gemini 4 Carbon… chọn tin nào và bấm đăng" | Tua 4–6x đoạn Muse soạn kịch bản + tạo TTS. Giữ nguyên: đoạn hiện kịch bản Short, QA frames, preview video | Voice-over narration TRẢI ĐỀU lúc tua: giải thích pipeline đang chạy. Clip dài nhất — cần edit kỹ |
 | 8 | 35s | **[BROWSER]** | `colab_006_end.mov` (17.8s) | "Mình duyệt xong, bấm đăng… không mở Terminal lần nào" | Nguyên tốc độ — cảnh quan trọng. Giữ 3–4s lúc hiện Short preview (dark terminal aesthetic). Zoom vào YouTube Studio + Facebook upload | Overlay: `YouTube Short ✓ · Facebook Reel ✓` |
 | 9 | 25s | **[DIAGRAM]** | — | "Đừng kỳ vọng quá… khóa tài khoản" | Bảng giới hạn: session ~12h, idle 90min ngắt, A100/H100 trả phí ($9.99/100 CU), Windows ✗, đào coin = ban | Thẳng thắn — không tô hồng |
-| 10 | 25s | **[B-ROLL]** | — | Outro: "Tập sau mình dùng Muse đăng bài Binance Square… Lập trình là cuộc sống" | Fade logo kênh → outro chuẩn v2 (hero `< Lập trình là cuộc sống />` + nút Subscribe) | Teaser EP06 |
+| 10 | 25s | **[B-ROLL]** | — | Outro: "Tập sau mình dùng Muse đăng bài Binance Square… Lập trình là cuộc sống" | Fade logo kênh → outro chuẩn v2 (hero `< Lập trình là cuộc sống />` + nút Subscribe) | Teaser EP08 |
 
 **Tổng: ~480s = 8:00.**
 

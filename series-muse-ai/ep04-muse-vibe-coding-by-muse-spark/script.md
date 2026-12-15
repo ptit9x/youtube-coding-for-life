@@ -1,7 +1,8 @@
 # EP04 — Vibe Coding Với Muse Spark: Thử Code ERP Dashboard
 
-> **Trạng thái:** ✅ Đã đăng
+> **Trạng thái:** ✅ Đã đăng YouTube — 2026-11-23
 > **URL:** https://www.youtube.com/watch?v=Gku_JItpozQ
+> **Thời lượng:** 6:22 (382s)
 > **Kênh:** [@laptrinhlacuocsong](https://youtube.com/@laptrinhlacuocsong)
 
 ---

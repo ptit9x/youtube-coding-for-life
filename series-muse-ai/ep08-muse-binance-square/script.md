@@ -1,4 +1,4 @@
-# EP06 — Muse Tự Đăng Bài Binance Square Mỗi Ngày
+# EP08 — Muse Tự Đăng Bài Binance Square Mỗi Ngày
 
 > **Trạng thái:** 🟡 Đang viết kịch bản
 > **Chủ đề:** Muse tự động tìm tin, viết bài, và đăng lên Binance Square
@@ -104,7 +104,7 @@ Mình là Richard. Lập trình là cuộc sống.
 | 6 | 15s | **[DIAGRAM]** | "AI làm, người duyệt" | Sơ đồ: Muse → Draft → Host Review → Publish | Overlay text "CHƯA BẤM — CHỜ DUYỆT" |
 | 7 | 30s | **[BROWSER]** | Prompt 4 — tạo lịch hằng ngày | Paste prompt → Muse xác nhận job 8:00 sáng → screenshot lịch | Giữ screenshot lịch |
 | 8 | 15s | **[DIAGRAM]** | "Áp dụng cho bất kỳ nền tảng nào" | Sơ đồ: Binance Square / LinkedIn / X / Medium → cùng workflow | Mở rộng use case |
-| 9 | 15s | **[B-ROLL]** | Outro — tập sau tổng hợp | Preview: montage các tác vụ Muse → "Token quý như thế nào" → logo kênh | CTA + teaser EP07 |
+| 9 | 15s | **[B-ROLL]** | Outro — tập sau tổng hợp | Preview: montage các tác vụ Muse → "Token quý như thế nào" → logo kênh | CTA + teaser EP09 |
 
 **Tổng: ~227s narration + pauses + transitions + tua nhanh ≈ 6 phút.**
 
@@ -216,7 +216,9 @@ Check out Muse, your personal AI agent. Redeem my code in Settings within 48 hou
 ▸ Binance Square: https://www.binance.com/en/square
 ▸ EP01 — Quản lý Facebook Page & YouTube: https://www.youtube.com/watch?v=D5NMKNz1Dmc
 ▸ EP02 — Điều khiển Muse từ điện thoại: https://www.youtube.com/watch?v=A4654WEvdIY
-▸ EP05 — Cài đặt Colab trên Muse: [link khi đăng]
+▸ EP05 — Tạo Board theo dõi kênh YouTube trên Muse: [link khi đăng]
+▸ EP06 — Hướng dẫn dùng Muse Chrome Extension (Remote Current Tab): [link khi đăng]
+▸ EP07 — Cài đặt Colab trên Muse: [link khi đăng]
 
 #MuseAI #BinanceSquare #CryptoAI #LapTrinhLaCuocSong #AIMienPhi
 ```

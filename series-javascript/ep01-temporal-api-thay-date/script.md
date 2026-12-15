@@ -71,3 +71,58 @@ Tài liệu tham khảo:
 
 #javascript #laptrinh #webdev #temporal
 ```
+
+---
+
+## PART 3 — REFRESH CTR: THUMBNAIL, TITLE, DESCRIPTION & TAGS (v2 — 2026-12-14)
+
+- **Thumbnail v2 (đã render 1280×720):** [thumbnail-v2.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-javascript/ep01-temporal-api-thay-date/assets/thumbnail-v2.jpg)
+- **Ảnh nền sạch (không chữ):** [thumbnail-v2-base.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-javascript/ep01-temporal-api-thay-date/assets/thumbnail-v2-base.jpg)
+
+### Titles (chọn #1 làm chính, #2–#3 để A/B test YouTube Studio)
+
+1. **(Khuyên dùng — 63 ký tự):** `Tạm biệt new Date()! JavaScript đã có Temporal API — xem khác cỡ nào`
+2. **(A/B Test — 64 ký tự):** `31/1 cộng 1 tháng = 3/3?! Vì sao JS phải thay new Date() bằng Temporal`
+3. **(A/B Test — 65 ký tự):** `JavaScript chính thức thay thế Date sau 30 năm: Temporal API trong 4 phút`
+4. `Đừng dùng new Date() nữa? Temporal API sửa sạch 3 bug kinh điển của JS`
+5. `Temporal API trong JavaScript: Bỏ Moment, Day.js, date-fns được chưa?`
+
+### SEO Description (copy-paste thẳng vào YouTube Studio)
+
+```text
+Trong JavaScript, lấy ngày 31/1 cộng thêm 1 tháng bằng new Date() ra... ngày 3/3! Truyền Date vào hàm là biến gốc bị sửa luôn không một lời cảnh báo. Sau 30 năm, JavaScript cuối cùng đã có Temporal API (TC39 Stage 4, ES2027) — chạy sẵn trên Chrome, Firefox, Edge. Video này test từng bug trên Node thật và trả lời thẳng: bỏ Moment, Day.js, date-fns được chưa?
+
+✅ Trong 4 phút video này bạn sẽ nắm trọn:
+• 3 bug kinh điển của new Date() chạy thật trên Node: tự mutate biến gốc, tháng 0–11 & tràn ngày 31/1 → 3/3, parse chuỗi mỗi trình duyệt một kiểu
+• 6 kiểu dữ liệu mới của Temporal: PlainDate, PlainTime, PlainDateTime, ZonedDateTime, Instant, Duration
+• Đếm ngày bằng 1 dòng .until() và đổi múi giờ Hà Nội ↔ New York tự xử lý DST
+• Thực tế hỗ trợ trình duyệt hiện tại (Chrome, Firefox, Edge, Safari) — dự án nào dùng ngay được, dự án nào cần polyfill?
+
+⏱️ Nội dung video:
+00:00 Mở đầu — vì sao Date tệ suốt 30 năm
+00:29 Chương 1: Date tự sửa chính nó
+01:00 Chương 2: Tháng 0–11 và cú cộng tháng tràn
+01:33 Chương 3: Parse chuỗi ngày — mỗi trình duyệt một kiểu
+01:55 Chương 4: Sáu kiểu dữ liệu của Temporal
+02:24 Chương 5: Đếm ngày và đổi múi giờ
+02:55 Chương 6: Bỏ Moment, Day.js, date-fns được chưa?
+
+📺 Xem tiếp liên quan:
+▸ Trong lúc chờ Safari hỗ trợ Temporal — dùng date-fns ngay hôm nay: https://www.youtube.com/watch?v=RBoA9nBZbf4
+▸ Series "Xóa Code Thừa — Viết Ít, Làm Nhiều": https://www.youtube.com/playlist?list=PLKTnfAn_Wq6w
+
+🔗 Tài liệu tham khảo chính thức:
+• TC39 Proposal Temporal: https://tc39.es/proposal-temporal/
+• MDN Temporal Docs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal
+• TC39 Finished Proposals: https://github.com/tc39/proposals/blob/main/finished-proposals.md
+
+Dự án hiện tại bạn đang dùng Date thuần, Day.js hay date-fns? Comment bên dưới nhé!
+
+#javascript #temporal #webdev #es2027 #frontend #laptrinh #laptrinhlacuocsong
+```
+
+### YouTube Tags (copy-paste)
+
+```text
+temporal api javascript, javascript temporal, thay thế date javascript, new date javascript bug, javascript es2027, tc39 temporal, xử lý ngày giờ javascript, temporal vs dayjs, temporal vs date-fns, học javascript nâng cao, kiến thức javascript, frontend developer, web development, nodejs temporal, lập trình web, mẹo javascript, lập trình là cuộc sống
+```

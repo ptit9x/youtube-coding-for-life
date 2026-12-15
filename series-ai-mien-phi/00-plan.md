@@ -63,9 +63,10 @@ Series này chỉ tập trung vào **đăng ký, quyền truy cập, quota và c
 
 ## Series liên quan
 
+- **Playlist YouTube AI Miễn Phí:** [AI Miễn Phí](https://www.youtube.com/playlist?list=PLKniGwl6vJ6I) (trên YouTube gom cả 4 tập onboarding này và 2 tập đã đăng của `series-9router`).
 - **Muse workflow:** [`series-muse-ai`](../series-muse-ai/00-plan.md) — Facebook/YouTube, remote phone, vibe coding và các workflow Muse.
-- **Ghép model/gateway:** `series-9router/`.
-- **Học backend bằng coding agent:** `series-nestjs-ai/`.
+- **Ghép model/gateway:** [`series-9router`](../series-9router/00-plan.md) (EP01: `yPxLX17fzfA`, EP02: `sUSs3G-M-Xs`).
+- **Học backend bằng coding agent:** [`series-nestjs-ai`](../series-nestjs-ai/00-plan.md).
 
 ## Quy ước continuity
 

@@ -71,3 +71,57 @@ Giới hạn nói thẳng trong video: đáp án hiện là ghép câu trích xu
 CODE CỦA VIDEO (repo GitHub, README hướng dẫn đầy đủ từng bước):
 https://github.com/ptit9x/firecrawl-doc-qa-chatbot
 ```
+
+---
+
+## PART 3 — REFRESH CTR: THUMBNAIL, TITLE, DESCRIPTION & TAGS (v2 — 2026-12-14)
+
+- **Thumbnail v2 (đã render 1280×720):** [thumbnail-v2.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-repo-github-dang-thu/ep01-firecrawl-doc-qa-chatbot/assets/thumbnail-v2.jpg)
+- **Ảnh nền sạch (không chữ):** [thumbnail-v2-base.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-repo-github-dang-thu/ep01-firecrawl-doc-qa-chatbot/assets/thumbnail-v2-base.jpg)
+
+### Titles (chọn #1 làm chính, #2–#3 để A/B test YouTube Studio)
+
+1. **(Khuyên dùng — 65 ký tự):** `Biến MỌI Website thành Chatbot AI trong 5 phút với Firecrawl (0đ)`
+2. **(A/B Test — 67 ký tự):** `Repo 212K sao GitHub: Dùng Firecrawl dựng Chatbot hỏi đáp tài liệu thật`
+3. **(A/B Test — 66 ký tự):** `Firecrawl thật sự mạnh tới đâu? Crawl 20 trang làm Chatbot — tốn 0 đồng`
+4. `Cách làm Chatbot đọc tài liệu website không bịa nguồn với Firecrawl`
+5. `Thử thật Firecrawl (212K ⭐): Scrape, Crawl & dựng Chatbot tài liệu 0đ`
+
+### SEO Description (copy-paste thẳng vào YouTube Studio)
+
+```text
+Muốn làm Chatbot AI đọc đúng tài liệu website của bạn mà KHÔNG bịa nguồn và KHÔNG tốn tiền API? Video này làm thật từ A-Z với Firecrawl (repo GitHub 212K+ sao): lấy API key gói free, crawl 20 trang docs thành 744 đoạn Markdown sạch, dựng bộ hỏi đáp BM25 chạy CPU thường và chấm điểm thật từng câu trả lời.
+
+✅ Kết quả đo thật trong video (không nói suông):
+• Scrape 1 trang MDN: Firecrawl lấy được 65.057 ký tự Markdown sạch (gấp 4 lần crawler tự viết ~16.000 ký tự)
+• Crawl 20 trang sâu 2 cấp: 604.951 ký tự → cắt thành 744 đoạn lập chỉ mục BM25
+• Hỏi đáp thật 3 câu kỹ thuật: 2 câu đúng hẳn, 1 câu đúng phần lớn — luôn kèm link nguồn, không ảo giác
+• Chi phí thật: chỉ tốn 21 credits gói free (gói free tặng 1.000+ credits)
+• Nói thẳng giới hạn: bản này dùng trích xuất (chưa cắm LLM) nên chưa mượt như văn viết — code đã mở sẵn đường cắm LLM
+
+⏱️ Nội dung video:
+00:00 Mở đầu — từ Short tới hands-on
+00:36 Chương 1: Lấy API key miễn phí (màn hình thật)
+01:04 Chương 2: Scrape 1 trang bằng Firecrawl thật
+01:52 Chương 3: Crawl 20 trang + lập chỉ mục BM25
+02:42 Chương 4: Hỏi đáp 3 câu — chấm điểm tại chỗ
+03:38 Chương 5: Giới hạn thật + chi phí thật
+
+💻 Full Source Code trên GitHub (kèm README chạy ngay):
+https://github.com/ptit9x/firecrawl-doc-qa-chatbot
+
+📺 Xem thêm:
+▸ Bản Short 212K sao Firecrawl: https://www.youtube.com/shorts/X_VzNIpN_OU
+▸ Playlist "Repo GitHub Đáng Thử": https://www.youtube.com/playlist?list=PLJ3ONlSO8e_o
+▸ Playlist "Xóa Code Thừa": https://www.youtube.com/playlist?list=PLKTnfAn_Wq6w
+
+Video tới bạn muốn mình cắm thêm LLM miễn phí để chatbot trả lời mượt hơn, hay test repo GitHub nào tiếp? Comment nhé!
+
+#Firecrawl #AIChatbot #RAG #GitHub #AI #LapTrinh #LapTrinhLaCuocSong
+```
+
+### YouTube Tags (copy-paste)
+
+```text
+firecrawl, firecrawl tutorial, firecrawl hướng dẫn, làm chatbot từ website, chatbot hỏi đáp tài liệu, biến website thành chatbot ai, rag chatbot, crawl website cho ai, web scraping markdown, bm25 search, github repo đáng thử, dự án ai cho sinh viên, làm chatbot miễn phí, firecrawl api free, học làm ai, lập trình python ai, ai engineer việt nam, lập trình là cuộc sống
+```

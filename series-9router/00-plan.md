@@ -13,9 +13,20 @@ phức tạp.
 **Topic lane:** "Học lập trình bằng LLM" — series hướng dẫn tool cho dev,
 storytelling-driven, không phải tutorial khô khan.
 
-**Số tập:** 2 tập (có thể mở rộng thêm nếu cộng đồng quan tâm)
+**Số tập:** 2 tập đã phát hành (có thể mở rộng thêm nếu cộng đồng quan tâm)
 
-**Phiên bản 9Router:** v0.5.40–v0.5.55 (footage đã quay: 001 ở v0.5.40, 002 ở v0.5.50, multi_task ở v0.5.55)
+**Kênh:** [@laptrinhlacuocsong](https://youtube.com/@laptrinhlacuocsong) · **Playlist YouTube:** [AI Miễn Phí](https://www.youtube.com/playlist?list=PLKniGwl6vJ6I)
+
+**Phiên bản 9Router:** v0.5.40–v0.5.123 (footage ban đầu v0.5.40–v0.5.55; bản quay cuối EP02 dùng v0.5.123)
+
+---
+
+## Trạng thái phát hành
+
+| Tập | Trạng thái | Ngày đăng | Tiêu đề đã đăng | Thời lượng | YouTube |
+|---|---|---|---|---|---|
+| EP01 | ✅ Đã đăng | 2026-12-05 | 9Router: Gom ChatGPT, Claude, GLM Về 1 Endpoint Duy Nhất — Dùng Model Free Thoải Mái | 6:58 (418s) | https://www.youtube.com/watch?v=yPxLX17fzfA |
+| EP02 | ✅ Đã đăng | 2026-12-07 | Học Claude Code MIỄN PHÍ trước khi trả tiền cho Claude — qua 9Router \| Lập trình là cuộc sống | 3:06 (186s) | https://www.youtube.com/watch?v=sUSs3G-M-Xs |
 
 ---
 
@@ -38,29 +49,30 @@ storytelling-driven, không phải tutorial khô khan.
 ## Danh sách tập
 
 ### EP01 — Cài đặt 9Router trên Mac và cách dùng cơ bản
-- **Thời lượng mục tiêu:** 6–7 phút
-- **Nội dung chính:**
-  - Nỗi đau: bị rate limit, tốn tiền subscription
-  - 9Router là gì — local AI routing gateway, open source, MIT
-  - Cài đặt: `node -v`, `npm install -g 9router`
-  - Dashboard: Endpoint & Key → tạo API Key
-  - Nhà cung cấp: OAuth (Claude Code, Antigravity, Codex, Copilot, Cursor IDE, Kilo Code, Cline, ClinePass, CodeBuddy CN, Kimchi, Kimi, Grok CLI, xAI), Free Tier (MiMo Code Free, OpenCode Free, Gemini CLI, Kiro AI, Qoder...), API Key (OpenRouter, GLM Coding, Anthropic, OpenAI, DeepSeek, Groq...)
-  - Combo & Vision Adapter: 4 chiến lược — Fallback, Vòng tròn, Fusion, Capacity auto-switch + Vision/Audio adapters
-  - Thống kê: usage analytics, provider graph, recent requests
-  - Token Saver: RTK (tool output 60-90%), Headroom, Caveman (~65% output), Ponytail/Lazy senior dev
-  - Cài đặt (chiến lược định tuyến, OIDC, Mạng)
+- **Trạng thái:** ✅ Đã đăng YouTube — 2026-12-05 (`6:58`)
+- **YouTube:** https://www.youtube.com/watch?v=yPxLX17fzfA
+- **Folder:** `ep01-cai-dat-va-su-dung/` (`script-published.md` = bản đã đăng; `script.md` = bản nháp ban đầu)
+- **Nội dung bản đã đăng:**
+  - Nỗi đau lỗi 429 hết quota khi đổi qua lại giữa ChatGPT, Claude, GLM
+  - Cài `npm install -g 9router`, khởi động cổng `20128`, lưu ý bảo mật `--host 127.0.0.1` và đổi mật khẩu dashboard mặc định
+  - Kết nối OpenRouter (API key có đặt hạn mức chi tiêu) & kết nối ChatGPT subscription qua OAuth (không tốn phí API riêng)
+  - Tạo Combo `free-router` (Muse Spark 1.2/1.3 OpenCode Free, DeepSeek V4.1 Flash, GLM 4.7 Flash Ollama Cloud) với 4 chiến lược (Fallback, Round Robin, Smart Router, Fusion)
+  - Theo dõi hạn mức (quota GLM Coding) & Token Saver (RTK giảm 60–90% input token, Headroom, Caveman Lite/Full/Ultra)
+  - Demo chạy thật trong VS Code với extension Zoo Code (OpenAI Compatible → `localhost:20128/v1`, combo `gemini-free-rounbin`), review `router.tsx`, tự sửa `route-guards`, 22/22 test pass, chi phí 0 đồng
+  - Lưu ý trung thực về hạn mức free và điều khoản nhà cung cấp
 - **Variant:** Học bằng LLM
 
 ### EP02 — 9Router + Claude Code & Claude Cowork
-- **Thời lượng mục tiêu:** 7–8 phút
-- **Nội dung chính:**
-  - Claude Cowork config trong 9Router (tab Công cụ → endpoint, API key, models, MCP, Tools)
-  - Demo Cowork: code review → plan → fix 9 issues → commit
-  - Claude Code config: env vars hoặc 9Router CLI Tools
-  - Lưu ý ANTHROPIC_AUTH_TOKEN conflict
-  - Demo Claude Code: /init → CLAUDE.md → /model → coding
-  - Claude Code plugins (context7)
-  - Usage analytics: 255 requests, 12.5M tokens, mostly free
+- **Trạng thái:** ✅ Đã đăng YouTube — 2026-12-07 (`3:06`)
+- **YouTube:** https://www.youtube.com/watch?v=sUSs3G-M-Xs
+- **Folder:** `ep02-claude-code-cowork/` (`script-v2.md` = bản đã đăng; `script.md` = bản nháp cũ)
+- **Định vị bản đã đăng:** Học Claude Code & Claude Cowork cho thạo workflow bằng model miễn phí qua 9Router trước khi trả tiền dùng Claude thật.
+- **Nội dung bản đã đăng:**
+  - Trỏ Claude Code và Claude Cowork về `localhost:20128` (9Router v0.5.123)
+  - Demo 1 — Claude Code trong Terminal: map model trong 9Router, chọn GLM 5.3, mở project `vibe-coding-dashboard-with-muse`, nạp skill review, build/test và lập plan sửa
+  - Demo 2 — Claude Cowork (Claude Desktop): tạo combo `claude-free-llm`, xác nhận góc dưới hiện `richard · Gateway`, session `Work review and fix plan` ra plan 5 bước → duyệt trước khi sửa
+  - Kết quả: sửa 3 file + cập nhật tasks, commit `550969b` lên `main` (4 files `+32/−8`), build sạch, 22/22 tests đạt, lint 0 lỗi, chi phí 0 đồng
+  - Kết luận: học & thử sai bằng free qua 9Router; vào việc thật cần chất lượng cao nhất thì dùng Claude trả phí
 - **Variant:** Học bằng LLM
 
 ---

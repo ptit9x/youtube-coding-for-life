@@ -1,5 +1,10 @@
 # EP02 — 9Router + Claude Code & Claude Cowork
 
+> **Trạng thái:** ✅ Đã đăng YouTube — 2026-12-07 (theo bản [script-v2.md](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-9router/ep02-claude-code-cowork/script-v2.md))
+> **YouTube:** https://www.youtube.com/watch?v=sUSs3G-M-Xs
+> **Thời lượng bản đăng:** 3:06 (186s)
+> **Ghi chú:** File này là bản nháp ban đầu (2026-11-02), giữ lại để đối chiếu. Bản đã quay và phát hành nằm tại [script-v2.md](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-9router/ep02-claude-code-cowork/script-v2.md).
+
 ---
 
 ## PART 1 — SCRIPT
