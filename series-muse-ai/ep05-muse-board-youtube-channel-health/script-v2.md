@@ -4,6 +4,7 @@
 > **Series:** Series Muse AI — AI Làm, Người Giữ Quyền Quyết Định
 > **Kênh:** [@laptrinhlacuocsong](https://youtube.com/@laptrinhlacuocsong)
 > **Target runtime:** ~10:00 (lời thoại 1.423 từ đã đếm, nhịp đọc tự nhiên ~145 từ/phút — đo lại trên bản thu thật, đừng ép theo số này)
+> **Thumbnails v2 (`1280×720`):** [1. Hatch + Board trong Muse](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-hatch.jpg) ([base sạch](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-hatch-base.jpg)) · [2. Hatch + Nghịch lý CTR/Hiển thị](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-paradox.jpg) ([base sạch](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-paradox-base.jpg)) · [3. Board thật Clip 04 + Không dựng Web](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-real-board.jpg) ([base sạch](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-board-base.jpg)) · [4. Board thật Clip 04 + Nghịch lý CTR](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-real-board-paradox.jpg)
 > **Trục chính:** Thay vì dựng một website dashboard (frontend + backend + database + deploy + hosting), board quản trị kênh sống ngay trong Muse: mô tả bằng prompt, dữ liệu tự cập nhật hằng tuần, xuất số cho AI nào phân tích cũng được.
 > **Outcome:** Viewer hiểu cách giao một bản đặc tả 9 mục cho Muse để có board sức khoẻ kênh dùng thật, biết giới hạn của nó, và thấy một vòng lặp hoàn chỉnh: số thật → board → Export → AI phân tích → quyết định tuần tới.
 > **Lưu ý số liệu:** Mọi con số trong lời thoại là FACT từ scan YouTube Studio 14/12/2026 và bản phân tích Gemini trong clip 05. Nếu đăng muộn hơn vài ngày, giữ nguyên khung hình có ngày scan trên màn hình để số không bị hiểu là số hiện tại.
@@ -131,11 +132,14 @@ Quay bổ sung xong đặt tên `06_board_tour.mov`, `07_gemini_ket_luan.mov`…
 3. 1 bản đặc tả 9 mục, Muse dựng cả trung tâm quản trị kênh (không bịa số)
 4. Đừng làm YouTube theo cảm tính: Board trong Muse tự cập nhật số mỗi tuần
 
-### Thumbnail
+### Thumbnail (đã render `1280×720` trong `assets/`)
 
-- Hình nền: khung board thật từ clip 04 (hàng KPI + biểu đồ), làm tối viền, chủ thể lệch phải, chừa 1/3 trái cho chữ. Không dùng ảnh AI generic.
-- Chữ 3 dòng, Anton, trắng + xanh lá `#7ee787`, viền đen dày: `KHÔNG DỰNG WEB` / `BOARD TRONG MUSE` / badge nhỏ `SỐ THẬT · KHÔNG BỊA`.
-- Phương án B để A/B test: `CTR TĂNG` / `HIỂN THỊ GIẢM?!` / badge `AI SOI KÊNH THẬT`.
+- **Hướng 1 — AI 3D Linh vật Hatch chuẩn Muse (đồng bộ EP01–EP04):**
+  - Phương án A (chính): [thumbnail-v2-hatch.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-hatch.jpg) — `KHÔNG DỰNG WEB` / `BOARD TRONG MUSE` / badge `SỐ THẬT · KHÔNG BỊA` (nền sạch: [thumbnail-v2-hatch-base.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-hatch-base.jpg)).
+  - Phương án B (A/B test nghịch lý): [thumbnail-v2-paradox.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-paradox.jpg) — `CTR TĂNG` / `HIỂN THỊ GIẢM?!` / badge `AI SOI KÊNH THẬT` (nền sạch: [thumbnail-v2-paradox-base.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-paradox-base.jpg)).
+- **Hướng 2 — Khung Board thật từ `videos/04.mov` (`92 subs / 56 giờ`, đã loại bỏ 100% email & tab Affiliate):**
+  - Phương án A (chính): [thumbnail-v2-real-board.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-real-board.jpg) — `KHÔNG DỰNG WEB` / `BOARD TRONG MUSE` / badge `SỐ THẬT · KHÔNG BỊA` (nền sạch: [thumbnail-v2-board-base.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-board-base.jpg)).
+  - Phương án B (A/B test nghịch lý): [thumbnail-v2-real-board-paradox.jpg](file:///Users/richard/freelancer_videos/youtube-coding-for-life/series-muse-ai/ep05-muse-board-youtube-channel-health/assets/thumbnail-v2-real-board-paradox.jpg) — `CTR TĂNG` / `HIỂN THỊ GIẢM?!` / badge `AI SOI KÊNH THẬT` kèm callout số thật `CTR 3,4% → 4,8% ▲ | Hiển thị −14,7% ▼`.
 
 ### Description (copy-paste, sửa mốc thời gian sau khi dựng xong)
 
