@@ -1,6 +1,6 @@
 # EP05 — Tạo Board Theo Dõi Kênh YouTube Bằng Muse: Chiến Lược Bật Kiếm Tiền Nhanh Nhất
 
-> **Trạng thái:** 🟡 Đang chuẩn bị quay (ưu tiên quay trước)
+> **Trạng thái:** ✅ Đã đăng 2026-12-16 — https://www.youtube.com/watch?v=DZUEKKa7Y2M (bản quay theo script-v2.md)
 > **Series:** Series Muse AI — AI Làm, Người Giữ Quyền Quyết Định
 > **Chủ đề:** Tạo Muse Board quản trị sức khỏe kênh YouTube hằng tuần, lên kế hoạch video tiếp theo và chiến lược bật kiếm tiền nhanh nhất
 > **Kênh:** [@laptrinhlacuocsong](https://youtube.com/@laptrinhlacuocsong)

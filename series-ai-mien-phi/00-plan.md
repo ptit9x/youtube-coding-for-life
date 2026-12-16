@@ -92,3 +92,47 @@ Series này chỉ tập trung vào **đăng ký, quyền truy cập, quota và c
 - Không nói một workaround cộng đồng là tính năng chính thức.
 - Không khuyên nhập credential nhạy cảm vào cloud browser.
 - Outro dẫn đúng tập tiếp theo hoặc đúng series mới.
+
+## Lane mở lại (chốt 16/12/2026) — "AI miễn phí & Local AI cho dev"
+
+> [!IMPORTANT]
+> Series onboarding EP01–EP04 kết thúc đúng như plan. Từ 16/12/2026, folder này mở lại thành **lane dài hạn** theo số liệu kênh: long-form "cách lấy miễn phí / giá rẻ chính chủ" là format có CTR cao nhất kênh (7,5–13,9%) và 61% giờ xem long đến từ Search. Nhịp: 1–2 long mỗi tuần, 3–6 phút, mỗi tập một nhu cầu search cụ thể. Quy tắc cũ giữ nguyên: test lại mọi URL/offer trong ngày quay; phân biệt chính thống vs workaround; xác định có hạn sử dụng — tập nào chết thì quay bản cập nhật (refresh video cũ vẫn ăn search).
+
+### Nhóm A — Đăng ký free / giá rẻ chính chủ (format đang thắng, refresh định kỳ)
+
+| # | Ý tưởng | Tín hiệu dữ liệu | Ghi chú |
+|---|---|---|---|
+| A1 | ChatGPT Plus miễn phí — bản cập nhật mới nhất | Search #1 kênh: `chatgpt plus free` (116 lượt/28 ngày) | EP04 cũ vẫn nhận search traffic → quay bản cập nhật, thay link cũ |
+| A2 | Claude Pro / Claude Code miễn phí: giới hạn thật + cách kéo dài | `claude pro free`, `claude pro miễn phí` (35+/28 ngày) | Cross-ref 9Router EP02; nói thẳng giới hạn free tier |
+| A3 | Google AI Plus miễn phí 12 tháng — vẫn còn hoạt động không? | EP03 cũ đang nhận search; nhu cầu verify định kỳ | Format "bản cập nhật 6 tháng sau" — evergreen |
+| A4 | Muse Pro giá rẻ — mua chính chủ tiết kiệm | Video 16/10 có CTR 6,0%; search `muse2api` (8) | Nối series-muse-ai |
+
+### Nhóm B — Local AI (mỏ vàng mới, short đang chứng minh)
+
+| # | Ý tưởng | Tín hiệu dữ liệu | Ghi chú |
+|---|---|---|---|
+| B1 | Cài Qwen4 35B chạy laptop 18GB RAM — hands-on từ A đến Z | 2 short Qwen4: 572v +5 subs, 600v +2 subs — **short convert tốt nhất kênh** | Ý tưởng ưu tiên #1. Ollama/LM Studio, spec máy thật, tốc độ token thật |
+| B2 | Chạy AI coding agent hoàn toàn miễn phí trên máy mình | Local model + OpenCode/Cline; kênh đã có lane "Học bằng LLM" | Cross-ref 9Router + Qwen |
+| B3 | Whisper local: transcript tiếng Việt miễn phí, không upload dữ liệu | Nối Muse EP07 (Colab GPU free) | Đối chiếu online vs local |
+
+### Nhóm C — Free tier & credit cho dev
+
+| # | Ý tưởng | Tín hiệu dữ liệu | Ghi chú |
+|---|---|---|---|
+| C1 | 5 API AI miễn phí thật sự cho dev 2027 (Gemini free tier, Groq, Mistral, OpenRouter free) | `qwen 4` (79 lượt/28 ngày trong search) | Cross-ref 9Router; test quota thật trên màn hình |
+| C2 | Google Colab GPU T4 miễn phí — dev dùng được gì? | Search `google colab` (13/28 ngày) | Spinoff từ Muse EP07, tách standalone |
+| C3 | GitHub Student Pack: Copilot free + credit AI cho sinh viên | Đúng khán giả kênh (73,5% tuổi 25–34, nhiều sinh viên mới ra trường) | Verify điều kiện VN |
+
+### Nhóm D — Tiết kiệm chi phí
+
+| # | Ý tưởng | Tín hiệu dữ liệu | Ghi chú |
+|---|---|---|---|
+| D1 | Cắt bill AI của dev: model nhỏ, routing, caching | 9Router EP01 ghi giảm 20–40% token | Vẫn là long "tiết kiệm" đúng tinh thần lane |
+| D2 | API rẻ (Qwen/DeepSeek) vs chat free — tính chi phí thật | `qwen 4 35b a3b` (44 lượt search) | Bảng tính trên màn hình, số thật |
+
+### Thứ tự đề xuất khi bắt đầu quay lại lane
+
+1. **B1 — Qwen4 local** (short đã validate nhu cầu, ý tưởng host đã có trong đầu)
+2. **A1 — ChatGPT Plus free cập nhật** (search #1, script nhanh)
+3. **A2 — Claude Pro free** (search đang nóng)
+4. Tiếp theo theo tín hiệu CTR thực tế sau 2 tuần.

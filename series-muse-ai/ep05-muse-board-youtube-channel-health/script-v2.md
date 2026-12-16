@@ -1,6 +1,6 @@
 # EP05 — Không Dựng Website Nữa: Board Quản Trị Kênh YouTube Ngay Trong Muse
 
-> **Trạng thái:** 🟡 Script v2 — bám footage đã quay 2026-12-14 (5 clip trong `videos/`), chờ quay bổ sung 6 cảnh ngắn
+> **Trạng thái:** ✅ Đã đăng 2026-12-16 — https://www.youtube.com/watch?v=DZUEKKa7Y2M *(script v2 — bám footage đã quay 2026-12-14)*
 > **Series:** Series Muse AI — AI Làm, Người Giữ Quyền Quyết Định
 > **Kênh:** [@laptrinhlacuocsong](https://youtube.com/@laptrinhlacuocsong)
 > **Target runtime:** ~10:00 (lời thoại 1.423 từ đã đếm, nhịp đọc tự nhiên ~145 từ/phút — đo lại trên bản thu thật, đừng ép theo số này)

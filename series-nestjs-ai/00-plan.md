@@ -1,6 +1,11 @@
-# Series Plan — "Học NestJS bằng AI" (29 tập + bonus, lane: Học lập trình bằng LLM)
+# Series Plan — "Học NestJS bằng AI" (17 tập sau thu gọn 16/12/2026, lane: Học lập trình bằng LLM)
 
-- **Format:** 23 tập xây modular monolith, 6 tập Microservices, cộng các bonus xen giữa season khi một quyết định kỹ thuật xứng đáng có riêng một tập. Host tự quay màn hình + tự thoại âm.
+> [!IMPORTANT]
+> **QUYẾT ĐỊNH THU GỌN (2026-12-16):** Series tạm dừng đăng — chờ Prisma 8 rời RC và ổn định hơn trước khi quay tiếp. Khi quay lại: quay nốt EP06, EP07 (script EP07 đã xong) rồi làm theo **roadmap thu gọn EP08–EP17 dưới đây** (29 → 17 tập), mục tiêu HOÀN THIỆN CODEBASE modular monolith ở EP17 rồi kết thúc series. Nguyên nhân thu gọn: (a) số liệu kênh 16/12 — long tutorial 7–14 phút có CTR 0,6–1,3% và retention 9–23%, kênh ở quy mô này không nuôi được series dài; (b) 22 tập còn lại là backlog không thể giữ chất lượng khi Prisma 8 RC liên tục đổi.
+> **Season 4 Microservices (EP25–29 cũ) CẮT hoàn toàn** khỏi series này — tách thành series riêng trong tương lai nếu cần, không giữ trong backlog ở đây. Nội dung GraphQL gộp còn ~2 phút so sánh trong EP11.
+> Các section chi tiết EP cũ bên dưới **giữ nguyên làm tư liệu viết script** (pain chain, AI moment, ước lượng) — khi quay tập nào, tra nội dung theo mapping bảng thu gọn.
+
+- **Format:** 17 tập xây hoàn thiện modular monolith. Đã đăng EP01–05; còn lại 12 tập (EP06, EP07 chưa quay + EP08–EP17 theo bảng thu gọn), cộng bonus xen giữa season khi một quyết định kỹ thuật xứng đáng có riêng một tập. Host tự quay màn hình + tự thoại âm.
 - **Thời lượng:** EP01–EP04 giữ thời lượng thực tế đã quay. Các video chưa quay hướng tới 8–12 phút với khoảng 800–1100 từ thoại; chỉ dài hơn khi outcome không thể tách hợp lý.
 - **Nguyên tắc tách tập:** Mỗi tập có một outcome chính và một pain nối sang tập sau. Nếu cần quá 18 phút để hoàn thành hai outcome độc lập, tách thành hai tập.
 - **Technical baseline mở màn:** NestJS 12, Node.js `24.11+`, TypeScript theo lockfile của repo `nestjs-base-with-ai`, npm, ESM (`"type": "module"`) và PostgreSQL. Nest CLI 12 hiện scaffold TypeScript 6, nhưng series không nâng compiler giữa chừng chỉ để đuổi theo template mới. Data layer dùng **Prisma ORM 8 RC** với PSL contract; Node 24 nạp `temporal-polyfill/full/global` vì timestamp Prisma 8 là `Temporal.Instant`. Khi setup, luôn hiện exact version thực tế trên màn hình.
@@ -31,7 +36,34 @@ Submit prompt → ĐỒNG THỜI giải thích concept (voice-over trên fast-fo
 > [!TIP]
 > Kỹ thuật này biến "thời gian chết" thành "thời gian học". Viewer không bao giờ thấy màn hình đứng yên.
 
-## Mapping EP cũ → EP mới (49 → 29)
+## Roadmap thu gọn (áp dụng từ 2026-12-16) — EP08 → EP17, kết thúc ở monolith hoàn chỉnh
+
+| Tập mới | Gộp từ (29-tập) | Tên | Outcome chính |
+|---|---|---|---|
+| EP08 | 08 + 09 + 10 | **RBAC hoàn chỉnh: Role, Permission, PermissionGuard, Ownership + Testing** | Model many-to-many + guard thực thi + test Vitest/Supertest bảo vệ. Một outcome: "phân quyền chạy đúng và có bằng chứng tự động". Ước lượng 12–14 min. |
+| EP09 | 11 + B11.5 | **DRY, Common Library + thống nhất validation bằng Zod** | Tách portable library + một nguồn sự thật validation (schema Zod). Bonus Zod không còn là tập riêng. |
+| EP10 | 12 | **Request Lifecycle + Docker Deploy** | Nhìn request đi qua các layer; Docker deploy thành public URL. Recap Season 1 ở đây. |
+| EP11 | 13 + 14 (cắt sâu GraphQL) | **API công khai có tài liệu và biết tự vệ: Swagger + Rate Limiting + Helmet** | `/docs` tự mô tả API (GraphQL chỉ còn đoạn so sánh ~2 phút trong Swagger); throttler + security headers. |
+| EP12 | 15 | **Logging, Tracing và Observability** | pino + correlation ID + trace; một request một dấu vết đầu cuối. |
+| EP13 | 16 + 17 + 18 | **Tasks hoàn thiện: Upload + Pagination/Project/Label + Transactions** | Business feature đầu tiên đầy đủ: attachment, phân trang, quan hệ, transaction nguyên vẹn. |
+| EP14 | 19 | **Redis Cache + Background Jobs** | Cache-aside + invalidation; BullMQ chạy việc nền. Recap Season production ở đây. |
+| EP15 | 20 + 21 | **Realtime + dữ liệu bền: Cron + WebSocket + Socket Auth + Soft Delete** | Lịch job, event realtime có phân quyền, xóa không mất trắng, audit trail. |
+| EP16 | 22 + 23 | **API Versioning + Performance + CI/CD + Graceful Shutdown** | v1/v2 sống chung, đo và sửa endpoint chậm, push → test → deploy không rơi request. |
+| EP17 | 24 | **Event-Driven + Modular Monolith Recap** | Domain event, vẽ lại toàn bộ kiến trúc — tập kết thúc series, codebase hoàn chỉnh. |
+
+**Chain rule giữ nguyên:** mỗi tập mở bằng pain của tập trước; pain-đóng của EP17 là kết thúc có chủ đích của series.
+
+### So sánh 3 lần lập kế hoạch
+
+| | Gốc 49 | Lần 2 (29) | **Lần 3 hiện tại (17)** |
+|---|---|---|---|
+| Season nền tảng | 17 | 11 | **11 (EP01–11, đã đăng 7 + EP08–11)** |
+| Season production | 12 | 8 | **6 (EP10–15 → gộp)** |
+| Season chuyên sâu | 12 | 5 | **2 (EP16–17)** |
+| Season Microservices | 8 | 5 | **0 — cắt, tách series riêng tương lai** |
+| **Tổng** | **49** | **29** | **17** |
+
+## Mapping EP cũ → EP mới (49 → 29) — *bản lịch sử, superseded bởi bảng thu gọn phía trên*
 
 | EP mới | EP cũ gộp | Tên |
 |---|---|---|

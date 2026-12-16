@@ -12,11 +12,11 @@
 > **Ghi chú prompt:** Các prompt được xen kẽ đúng vị trí trong kịch bản.
 > Host paste từng prompt vào agent panel Antigravity, review kết quả, rồi mới chuyển sang prompt tiếp theo.
 
-AI đọc code rất tốt. Nó nhìn Users module, thấy repository contract, thấy Prisma adapter, rồi bắt chước cho module tiếp theo.
+Mỗi conversation mới, AI lại là một dev mới vào công ty bạn. Giỏi — nhưng không nhớ gì. Bạn phải giải thích lại từ đầu: file nào nằm đâu, quy tắc nào cấm, workflow chạy thứ tự nào.
 
-Project này còn nhỏ, vài chục file. Agent đọc trọn toàn bộ trong một lần. Codebase nhỏ là lợi thế — mình tận dụng luôn.
+Lần một thì chịu được. Lần thứ mười thì không. Codebase càng lớn, hóa đơn giải thích lại càng đắt.
 
-Nhưng đọc được code chưa bằng hiểu convention. Cái gì bị cấm, workflow chạy thứ tự nào, khi nào đọc file nào — những thứ này nằm trong đầu bạn, không nằm trong source code.
+Và nghịch lý nằm ở đây: AI đọc được code rất tốt. Nhưng convention không nằm trong source code — nó nằm trong đầu bạn.
 
 Nên mình làm một vòng trực tiếp: cho agent đọc toàn bộ codebase, tự rút ra convention chung. Mình duyệt. Đúng thì ghi thành rule cho mọi conversation sau.
 
@@ -211,7 +211,8 @@ Tập sau, access token hết hạn là user phải đăng nhập lại. Ta thê
 
 | # | Type | Narration match | Nội dung quay | Video source | Thời lượng |
 |---|---|---|---|---|---:|
-| 1 | [IDE] | "AI đọc code rất tốt" | Mở `users.service.ts`, highlight inject `UsersRepository` → Cmd+Click nhảy sang `users.repository.ts` (contract) → mở `prisma-users.repository.ts`, highlight `implements UsersRepository` | `scene_1.mov` | 15s |
+| 0 | [DIAGRAM] | "Mỗi conversation mới, AI lại là một dev mới vào công ty bạn… hóa đơn giải thích lại càng đắt" | Overlay: mỗi conversation mới = 1 dev mới bước vào phòng, chồng hồ sơ "giải thích lại từ đầu" cao dần lên sau 10 lần; voice-over trên diagram, không cần quay mới | cần tạo `scene-00-onboarding-tax.html` | 20s |
+| 1 | [IDE] | "AI đọc được code rất tốt" | Mở `users.service.ts`, highlight inject `UsersRepository` → Cmd+Click nhảy sang `users.repository.ts` (contract) → mở `prisma-users.repository.ts`, highlight `implements UsersRepository` | `scene_1.mov` | 15s |
 | 2 | [IDE] | "Cho agent đọc toàn bộ codebase" | Conversation đầu tiên; paste prompt audit; agent bắt đầu quét; fast-forward làm nền cho cutaway scene 3–6b | `scene_1.mov` hoặc `scene_8.mov` (kiểm tra) | 15s |
 | 3 | [DIAGRAM] | "Cách sửa có hai tầng" | Hai khối: AGENTS.md → Skill; docs nằm dưới AGENTS.md; cutaway trên fast-forward audit | `scene-03-three-layers.html` ✅ đã sửa | 20s |
 | 4 | [BROWSER] | "Đây là định dạng mở…" | Mở `agents.md`; highlight 60K+ repo và Agentic AI Foundation | `scene_4_and_5.mov` | 20s |
@@ -231,19 +232,19 @@ Tập sau, access token hết hạn là user phải đăng nhập lại. Ta thê
 | 14 | [DIAGRAM] | "Ba điều đáng nhớ" | Overlay 3 bullets: (1) AGENTS.md ≠ README (2) Lost in the Middle (3) Stale = bug | `scene-20b-three-takeaways.html` | 30s |
 | 14b | [IDE] | "Legacy code — pattern sai nhiều hơn pattern đúng" | Voice-over trên tree view hoặc diagram; nhấn mạnh legacy càng cần AGENTS.md | Voice-over | 15s |
 
-**Tổng: 445s ≈ 7:25 footage. Với khoảng nghỉ review/diff tự nhiên → ~8:30 runtime.**
+**Tổng: 465s ≈ 7:45 footage. Với khoảng nghỉ review/diff tự nhiên → ~8:50 runtime.**
 
 Scenes 2, 6, 9 có thể voice-over trên footage/diagram có sẵn — không cần quay mới. Scene 12b, 12c, 14, 14b là overlay/voice-over trong edit.
 
 ### Scene 1 — cách quay chi tiết
 
-Mục đích cảnh này: cho viewer **nhìn thấy bằng mắt** chuỗi dependency mà agent đọc được trong code — đúng lúc thoại nói "AI đọc code rất tốt...". Không cần nói gì thêm, chỉ để code tự nói.
+Mục đích cảnh này: cho viewer **nhìn thấy bằng mắt** chuỗi dependency mà agent đọc được trong code — đúng lúc thoại nói "AI đọc được code rất tốt". Không cần nói gì thêm, chỉ để code tự nói. Câu tiếp theo ("Nhưng convention không nằm trong source code") sẽ dẫn thẳng sang scene 2.
 
 Thao tác khi bấm ghi (~15s, nói thoại song song):
 
-1. Mở sẵn `src/modules/users/users.service.ts`, con trỏ đặt tại constructor. Highlight dòng inject `UsersRepository` (kéo select bằng chuột, giữ 2 giây) — thoại: "AI đọc code rất tốt. Nó nhìn Users module..."
-2. `Cmd+Click` vào tên `UsersRepository` → editor nhảy sang `src/modules/users/users.repository.ts`. Scroll chậm qua các method của interface — thoại: "...thấy repository contract..."
-3. `Cmd+P` → gõ `prisma-users` → Enter, mở `src/database/prisma-users.repository.ts`. Highlight dòng `class PrismaUsersRepository implements UsersRepository` — thoại: "...thấy Prisma adapter, rồi bắt chước cho module tiếp theo."
+1. Mở sẵn `src/modules/users/users.service.ts`, con trỏ đặt tại constructor. Highlight dòng inject `UsersRepository` (kéo select bằng chuột, giữ 2 giây) — thoại: "AI đọc được code rất tốt."
+2. `Cmd+Click` vào tên `UsersRepository` → editor nhảy sang `src/modules/users/users.repository.ts`. Scroll chậm qua các method của interface — để khoảng lặng, code tự nói.
+3. `Cmd+P` → gõ `prisma-users` → Enter, mở `src/database/prisma-users.repository.ts`. Highlight dòng `class PrismaUsersRepository implements UsersRepository` — thoại: "Nhưng convention không nằm trong source code — nó nằm trong đầu bạn."
 
 Ba bước này chính là "đi theo dependency": service → contract → adapter. Đó là những gì CÓ TRONG CODE — agent đọc được. Cái KHÔNG có trong code (banned patterns, workflow, khi nào đọc file nào) là chủ đề của cả tập.
 

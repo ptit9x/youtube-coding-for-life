@@ -12,7 +12,7 @@
 
 ## PART 1 — SCRIPT
 
-Ở tập trước, cái Board trên Muse vừa chỉ thẳng mặt mình. Bốn video mới đăng đang flop vì tiêu đề quá dài và mô tả chưa tối ưu. Nghe thì đơn giản: vào YouTube Studio sửa từng tập là xong. Nhưng mở bốn tab lên, copy từng tiêu đề, dán từng mô tả, gắn lại hai mươi cái tag. Mới sửa một nửa đã muốn bỏ máy.
+Bốn video mới đăng đang flop — tiêu đề quá dài, mô tả chưa tối ưu. Ở tập trước, cái Board của Muse vừa chỉ thẳng mặt mình chuyện đó. Nghe thì đơn giản: vào YouTube Studio sửa từng tập là xong. Nhưng mở bốn tab lên, copy từng tiêu đề, dán từng mô tả, gắn lại hai mươi cái tag. Mới sửa một nửa đã muốn bỏ máy.
 
 Tối nào người làm kênh hay dân dev cũng kẹt giữa rừng tab như vậy. Tab đầu chỉnh YouTube Studio. Tab hai mở Facebook quản lý kênh, mò tìm trang cùng ngách chất lượng để follow mà toàn đụng nhóm rác. Tab ba mở Excel trực tuyến lỗi đỏ lòm. Tab cuối là web app localhost vỡ giao diện. Bạn chụp màn hình ném qua Chát-gi-pi-ti. Nó vẫn đoán sai vì không thấy cấu trúc trang thật.
 
@@ -145,7 +145,7 @@ Link cài bản chính chủ Muse from Meta và nhánh Git chứa bộ bốn pro
 
 | # | Thời lượng | Loại | Narration tương ứng | Footage / Thao tác cụ thể | Ghi chú pacing |
 |---|---:|---|---|---|---|
-| 1 | 28s | **[BROWSER]** | "Ở tập trước, cái Board trên Muse… Mới sửa một nửa đã muốn bỏ máy." | Mở liền 4 tab YouTube Studio của 4 video cần sửa, chuyển qua lại thao tác copy-paste tay mệt mỏi. | Cold open nối thẳng từ EP05 — tạo tension ngay câu đầu. |
+| 1 | 28s | **[BROWSER]** | "Bốn video mới đăng đang flop… Mới sửa một nửa đã muốn bỏ máy." | Mở liền 4 tab YouTube Studio của 4 video cần sửa, chuyển qua lại thao tác copy-paste tay mệt mỏi. | Cold open dẫn bằng pain (4 video flop) — khán giả mới không cần biết EP05; callback "Board chỉ mặt" sang câu 2. |
 | 2 | 34s | **[BROWSER]** | "Tối nào người làm kênh hay dân dev… không thấy cấu trúc trang thật." | Quick cuts 4 tab trên Chrome: YouTube Studio → Facebook tìm kênh bị ngập nhóm rác → Excel Online báo `#DIV/0!` → web app `localhost` đứng im → cắt sang cảnh chụp ảnh màn hình dán vào ChatGPT. | Beat 2 — leo thang nỗi đau đa nhiệm 4 tab thực tế. |
 | 3 | 36s | **[BROWSER + DIAGRAM]** | "Vấn đề không phải AI kém… Không login lại." | Mở Chrome Web Store trang `Muse from Meta` → sơ đồ Excalidraw nền tối minh họa: Side Panel ngồi cạnh Active Tab dùng chung phiên đăng nhập thật (không lộ password, không dính checkpoint máy ảo). | Beat 3 — bước ngoặt rõ ràng, giới thiệu Side Panel & Active/Current Tab. |
 | 4 | 42s | **[BROWSER]** | "Mình sẽ cài bản chính chủ… đường link dưới mô tả." | Quay thật thao tác tìm `Muse from Meta` trên Chrome Web Store: zoom cận cảnh dòng publisher **Meta Platforms, Inc.** và đoạn ID `jnakhhjmpmoohbjgfccbccfoifnmbdjd` trên URL → bấm Thêm vào Chrome. | Cảnh báo chống extension giả — giữ rõ 3–4s ở phần publisher. |
